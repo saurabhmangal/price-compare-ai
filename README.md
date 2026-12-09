@@ -13,6 +13,13 @@ It can match listings three ways, so you can compare plain code against AI on th
 
 Companion code for the article *AI Strategy — Without AI?*
 
+## Demo
+
+[![Watch the 70-second demo](docs/demo-poster.jpg)](docs/price-compare-ai-demo.mp4)
+
+[Watch the 70-second demo](docs/price-compare-ai-demo.mp4): the toolbar popup, Rules mode on four sites, Agent mode with its
+live token and cost meter, and the Usage & cost page. The demo replays listings and an agent run recorded on 8 Dec 2026.
+
 ## Quick start (Rules mode, no AI)
 
 1. Click **Code → Download ZIP** on this page and unzip it.
@@ -33,6 +40,11 @@ Live test on 8 Dec 2026: the same 50 everyday products, every answer checked by 
 
 The 95% confidence intervals of all three overlap, so this test does not show one mode to be clearly more accurate.
 The rules were tuned on these same products, so it is not a held-out test. Ajio was added later and tested with Rules only.
+
+**Meesho brand check.** Meesho listing titles are generic ("Voguish Men Backpacks"); the brand is often named only in the
+seller-written product name in the URL, which Meesho does not verify. In the table above such matches were counted as
+correct. The extension now shows them as **Brand unverified** and leaves them out of the lowest price. Counting them as not
+correct, the results are: Rules 88.0% (176/200), LLM pick 87.3% (131/150), Agent 89.3% (134/150).
 
 In every mode **prices and links come from the page, never from Claude**: Claude only returns a listing id, and the
 extension shows that listing's own price.
