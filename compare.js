@@ -124,10 +124,11 @@ function renderCard(site) {
     return;
   }
 
+  verifyBrand(a);
   const it = a.item;
   const cheapest = S.cheapest === site;
-  st.classList.add(cheapest ? 'cheapest' : 'found');
-  st.textContent = cheapest ? 'Lowest price' : 'Found';
+  st.classList.add(cheapest ? 'cheapest' : a.unverified ? 'missing' : 'found');
+  st.textContent = cheapest ? 'Lowest price' : a.unverified ? 'Brand unverified' : 'Found';
   node.classList.toggle('best', cheapest);
   visit.hidden = false;
   visit.href = it.url;
@@ -144,17 +145,34 @@ function renderCard(site) {
       it.sponsored ? el('span', { text: 'Sponsored' }) : null,
       el('span', { class: 'lid', text: a.id }))
   );
-  if (a.reason) body.append(el('p', { class: 'why' }, el('b', { text: 'Claude: ' }), a.reason));
+  if (a.reason) body.append(el('p', { class: 'why' }, el('b', { text: S.mode === 'rules' ? 'Rules: ' : 'Claude: ' }), a.reason));
   if (a.caveat) body.append(el('p', { class: 'caution', text: 'Heads-up: ' + a.caveat }));
   if (a.page && a.page.price && a.page.price !== it.price) {
     body.append(el('p', { class: 'note', text: 'Product page shows ' + inr(a.page.price) + (a.page.available === false ? ', out of stock' : '') + '.' }));
   }
 }
 
+// A pick whose brand appears only in the seller-written product name (URL slug), not the listing title,
+// is shown as unverified and never counted as the lowest price.
+function verifyBrand(a) {
+  if (!a || !a.item || a.brandChecked) return a;
+  a.brandChecked = true;
+  const bc = PCMatcher.brandCheck(S.query, a.item);
+  if (!bc.verified) {
+    a.unverified = true;
+    a.confidence = 'low';
+    const note = 'The brand appears only in the seller\'s product name, not the listing title, so it is not verified. ' +
+      'Listings like this are often unbranded. Open the listing before you buy.';
+    a.caveat = a.caveat ? a.caveat + ' ' + note : note;
+  }
+  return a;
+}
+
 function updateCheapest() {
   let best = null;
   for (const [site, a] of Object.entries(S.answer)) {
-    const p = a && a.item && a.item.price;
+    verifyBrand(a);
+    const p = a && a.item && !a.unverified && a.item.price;
     if (p && (!best || p < best.p)) best = { site, p };
   }
   S.cheapest = best && best.site;
@@ -166,8 +184,9 @@ function renderSummary(note) {
   const box = $('#summary');
   box.textContent = '';
   if (note) { box.append(...note); return; }
-  const found = S.sites.filter((s) => S.answer[s] && S.answer[s].item && S.answer[s].item.price)
+  const found = S.sites.filter((s) => S.answer[s] && S.answer[s].item && S.answer[s].item.price && !S.answer[s].unverified)
     .map((s) => ({ s, p: S.answer[s].item.price })).sort((a, b) => a.p - b.p);
+  const unverified = S.sites.filter((s) => S.answer[s] && S.answer[s].unverified && S.answer[s].item && S.answer[s].item.price);
   if (!S.finished) {
     box.append(el('h2', null, el('span', { class: 'spinner' }), 'Comparing “' + S.query + '”…'),
       el('p', { text: S.mode === 'rules' ? 'Reading the sites, then matching by rules — no AI needed.'
@@ -184,8 +203,12 @@ function renderSummary(note) {
     if (found.length > 1) {
       box.append(el('p', { text: 'Also on: ' + found.slice(1).map((f) => NAMES[f.s] + ' ' + inr(f.p) + ' (+' + inr(f.p - b.p) + ')').join(' · ') }));
     }
-    const missing = S.sites.filter((s) => !found.some((f) => f.s === s)).map((s) => NAMES[s]);
+    const missing = S.sites.filter((s) => !found.some((f) => f.s === s) && !unverified.includes(s)).map((s) => NAMES[s]);
     if (missing.length) box.append(el('p', { text: 'Not available on ' + missing.join(', ') + '.' }));
+  }
+  if (unverified.length) {
+    box.append(el('p', { class: 'caution', text: 'Brand not verified, so not counted: ' +
+      unverified.map((s) => NAMES[s] + ' ' + inr(S.answer[s].item.price)).join(' · ') + '.' }));
   }
   if (S.summaryText) box.append(el('p', { class: 'why' }, el('b', { text: 'Claude: ' }), S.summaryText));
 }

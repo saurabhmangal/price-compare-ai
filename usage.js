@@ -45,7 +45,7 @@ async function render() {
   for (const [k, list] of Object.entries(groups).sort((a, b) => b[1].length - a[1].length)) {
     const [mode, model] = k.split('|');
     const t = PCAI.totals(list);
-    tb.append(el('tr', null, el('td', { text: mode === 'llm' ? 'LLM pick' : 'Agent' }), el('td', { text: model }),
+    tb.append(el('tr', null, el('td', { text: mode === 'llm' ? 'LLM pick' : mode === 'rules' ? 'Rules' : 'Agent' }), el('td', { text: model }),
       el('td', { class: 'n', text: t.runs }), el('td', { class: 'n', text: num(t.total / t.runs) }),
       el('td', { class: 'n', text: usd(t.costUsd / t.runs) }), el('td', { class: 'n', text: dur(t.ms / t.runs) }),
       el('td', { class: 'n', text: usd(t.costUsd) })));
@@ -61,7 +61,7 @@ async function render() {
     body.append(el('tr', null,
       el('td', { text: new Date(r.ts).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) }),
       el('td', { class: 'q', title: r.query, text: r.query }),
-      el('td', { text: r.mode === 'llm' ? 'LLM' : 'Agent' }),
+      el('td', { text: r.mode === 'llm' ? 'LLM' : r.mode === 'rules' ? 'Rules' : 'Agent' }),
       el('td', { text: (r.model || '').replace(/^claude-/, '') }),
       el('td', null, el('span', { class: 'st ' + cls, text: label }), r.found ? ' ' + r.found : ''),
       el('td', { class: 'n', text: num(tk.input) }), el('td', { class: 'n', text: r.partial ? '?' : num(tk.output) }),

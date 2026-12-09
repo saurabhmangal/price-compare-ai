@@ -347,7 +347,30 @@
     };
   }
 
-  const PCMatcher = { MATCH_THRESHOLD, tokenize, analyzeQuery, scoreItem, pick };
+
+  /**
+   * Is the searched brand (the query's lead word) named in the listing's own title, or only in the
+   * seller-written product name / URL slug? Meesho titles are generic ("Voguish Men Backpacks") and the
+   * brand often appears only in the slug, which the marketplace does not check.
+   * Returns { verified, brand }: verified=false only when the brand is in the slug but not the title.
+   */
+  function brandCheck(query, item) {
+    const qa = analyzeQuery(query);
+    const lead = qa.toks.find((q) => q.role === 'lead');
+    if (!lead || !item) return { verified: true, brand: null };
+    const head = item.brand && !String(item.title || '').toLowerCase().includes(String(item.brand).toLowerCase())
+      ? item.brand + ' ' + item.title : String(item.title || '');
+    const tt = tokenize(head);
+    const has = (arr) => arr.includes(lead.t) || arr.some((t) => BRAND_ALIAS[t] === lead.t) ||
+      arr.some((x, i) => x + (arr[i + 1] || '') === lead.t);
+    if (has(tt)) return { verified: true, brand: lead.t };
+    let path = '';
+    try { path = new URL(item.url).pathname; } catch (e) { /* no url */ }
+    const ct = tokenize((item.context || '') + ' ' + path.replace(/[-_/]+/g, ' '));
+    return { verified: !has(ct), brand: lead.t };
+  }
+
+  const PCMatcher = { MATCH_THRESHOLD, tokenize, analyzeQuery, scoreItem, pick, brandCheck };
   root.PCMatcher = PCMatcher;
   if (typeof module !== 'undefined' && module.exports) module.exports = PCMatcher;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
