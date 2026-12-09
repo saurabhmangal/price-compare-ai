@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk4", "confidence": "high", "reason": "Wipro 9 W Basic Standard B22 LED bulb, the plain model; the lowest-priced basic Wipro 9 W.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "medium", "reason": "Myntra's Wipro 9 W listings are Wi-Fi smart, music and remote variants; no plain Wipro 9 W bulb.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho bulbs are unbranded or from other brands such as Philips, Goldmedal and Havells; none is Wipro.", "caveat": ""}
+  ],
+  "summary": "Plain Wipro 9 W LED bulb is on Flipkart; Myntra has only smart variants and Meesho has no Wipro listing."
+}

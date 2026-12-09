@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Price Compare AI – Accuracy test</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="aitest.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="28" height="28"><span>Price Compare <b>AI</b> · Accuracy test</span></div>
+    <nav class="links"><a href="compare.html">Compare</a><a href="usage.html">Usage &amp; cost</a><a href="options.html">Settings</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <header><h3>Run a list of products through Claude</h3><span id="state" class="state">Idle</span></header>
+      <p class="note">Each product is searched the normal way: a compare page opens in a background tab, runs, reports and closes.
+        Progress is saved after every product, so the test resumes after a browser restart. If Claude reports a usage or rate
+        limit, the test waits until the limit resets (or backs off 2 → 60 minutes) and retries the same product.</p>
+      <div class="grid2">
+        <label>Products (one per line, optional “| category”)<textarea id="products" rows="9" spellcheck="false">Samsung Galaxy S24 FE | Electronics
+Apple AirPods Pro 2 | Electronics
+OnePlus 12R | Electronics
+Realme Narzo 70 Pro 5G | Electronics
+boAt Wave Call 2 | Electronics
+Sony WH-1000XM5 | Electronics
+Amazfit Bip 5 | Electronics
+Logitech K380 Keyboard | Electronics
+Samsung 25W Travel Adapter | Electronics
+Kindle Paperwhite | Electronics
+Canon PG-47 Ink Cartridge | Electronics
+TP-Link Archer C6 Router | Electronics
+Philips GC1905 Steam Iron | Home & Kitchen
+Bajaj Rex 500W Mixer Grinder | Home & Kitchen
+Prestige PIC 20 Induction Cooktop | Home & Kitchen
+Milton Duo DLX 1000 Bottle | Home & Kitchen
+Cello Opalware Dinner Set | Home & Kitchen
+Hawkins Contura Pressure Cooker 3 Litre | Home & Kitchen
+Pigeon Non Stick Tawa | Home & Kitchen
+Wipro 9W LED Bulb | Home & Kitchen
+Signoraware Lunch Box | Home & Kitchen
+Godrej Aer Pocket Air Freshener | Home & Kitchen
+Wrangler Men Regular Fit Jeans | Fashion
+Peter England Men Formal Trousers | Fashion
+Van Heusen Men Formal Shirt | Fashion
+Jockey Men Briefs Pack of 3 | Fashion
+Woodland Men Leather Boots | Footwear
+Campus Men Running Shoes | Footwear
+Sparx Men Sandals | Footwear
+Red Tape Men Sneakers | Footwear
+Libas Women Kurta Set | Fashion
+Roadster Men Denim Jacket | Fashion
+HRX Men Track Pants | Fashion
+Aurelia Women Kurta | Fashion
+Casio A158WA Watch | Accessories
+Sonata Men Analog Watch | Accessories
+American Tourister Backpack | Bags
+Safari Pentagon 65 cm Trolley Bag | Bags
+Lavie Women Handbag | Bags
+Cetaphil Gentle Skin Cleanser 125ml | Beauty
+Dove Intense Repair Shampoo 340ml | Beauty
+Plum Green Tea Face Wash | Beauty
+Maybelline Colossal Kajal | Beauty
+Gillette Mach3 Razor | Personal care
+Park Avenue Voyage Deodorant | Personal care
+Ikigai Book | Books
+Rich Dad Poor Dad Book | Books
+LEGO Classic 10696 | Toys
+Kore PVC Dumbbells 5kg | Sports
+Parker Vector Pen | Stationery</textarea></label>
+        <div class="opts">
+          <label><input type="checkbox" id="mLlm" checked> LLM pick mode</label>
+          <label><input type="checkbox" id="mAgent" checked> Agent mode</label>
+          <label>Agent on the first <input type="number" id="agentN" min="1" value="50"> products</label>
+          <label>Pause between searches <input type="number" id="delay" min="0" value="4"> s</label>
+          <label>Stop the test at <input type="number" id="budget" min="0.5" step="0.5" value="10"> USD (CLI estimate)</label>
+          <p class="note">The usual per-search limits from Settings still apply; the daily limit does not.
+            Results are written to <code>test-results/ai-test-results.json</code> in the extension folder.</p>
+          <div class="btns">
+            <button id="start" class="primary" type="button">Start new test</button>
+            <button id="resume" class="ghost" type="button">Resume</button>
+            <button id="pause" class="ghost" type="button">Pause</button>
+            <button id="export" class="ghost" type="button">Export JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tiles" id="tiles"></section>
+    <p id="status" class="statusline"></p>
+    <section class="panel">
+      <header><h3>Results</h3><span id="count" class="note"></span></header>
+      <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>Product</th><th>Mode</th><th>Result</th>
+        <th>Flipkart</th><th>Myntra</th><th>Meesho</th><th>Ajio</th><th class="n">Tokens</th><th class="n">Cost</th><th class="n">Time</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+  </main>
+  <script src="shared.js"></script>
+  <script src="claude.js"></script>
+  <script src="aitest.js"></script>
+</body>
+</html>

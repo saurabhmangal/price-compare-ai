@@ -1,0 +1,23 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk24",
+   "confidence": "high",
+   "reason": "Sonata men's analog watch with silicone strap, lowest priced in-stock Sonata."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my14",
+   "confidence": "high",
+   "reason": "Sonata Poze quartz analog men's watch, lowest priced Sonata."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "medium",
+   "reason": "Sonata appears only as keyword spam in generic watch listings."
+  }
+ ],
+ "summary": "Sonata men's analog watches found on Flipkart and Myntra."
+}

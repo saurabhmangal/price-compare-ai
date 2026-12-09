@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk2", "confidence": "high", "reason": "Single Plum Green Tea face wash for oily, acne-prone skin; the lowest-priced single item on the page.", "caveat": ""},
+    {"site": "myntra", "match_id": "my2", "confidence": "high", "reason": "Plum Green Tea pore cleansing face wash, 50 ml; the lowest-priced single Green Tea face wash.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms3", "confidence": "high", "reason": "Plum Green Tea face wash for oily acne-prone skin, 50 ml; the lowest-priced single item, no combo.", "caveat": ""}
+  ],
+  "summary": "Each site has a single Plum Green Tea face wash; the lowest single-item price is chosen since no size was specified."
+}

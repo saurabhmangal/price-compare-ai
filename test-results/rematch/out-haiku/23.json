@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk2", "confidence": "high", "reason": "Wrangler Men Regular Mid Rise Black Jeans at ₹899, the lowest-priced regular-fit Wrangler listing.", "caveat": ""},
+    {"site": "myntra", "match_id": "my2", "confidence": "low", "reason": "Wrangler Mid-Rise stretchable jeans at ₹3699, the lowest Wrangler listing on Myntra.", "caveat": "Regular fit is not stated in the listing; only the brand and mid-rise match."},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Wrangler listing appears on Meesho; the results are unbranded or other brands.", "caveat": ""}
+  ],
+  "summary": "Matched Wrangler regular-fit jeans on Flipkart, with a low-confidence Myntra candidate; Meesho has no Wrangler listing."
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk7", "confidence": "high", "reason": "Milton Duo DLX 1000 ml 24-hour thermosteel flask, the same model; the lowest-priced match.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Milton Duo DLX silver 1 L vacuum flask, the same model and size.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho's 1000 ml Milton bottles are other lines such as Oceana, Pacific and Hector; none is Duo DLX.", "caveat": ""}
+  ],
+  "summary": "Milton Duo DLX 1000 ml is on Flipkart and Myntra; Meesho has no Duo DLX listing."
+}

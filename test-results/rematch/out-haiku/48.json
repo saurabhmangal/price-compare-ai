@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": null, "confidence": "high", "reason": "LEGO listings are other sets such as 11044 and Technic models; set 10696 is not listed.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "LEGO listings are themed sets such as Speed Champions, Ninjago and Friends; none is set 10696.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Only LEGO-compatible blocks and a different LEGO architect set; compatible brands are not matches.", "caveat": ""}
+  ],
+  "summary": "None of the three sites lists LEGO Classic 10696; the LEGO items found are other sets or compatible brands."
+}

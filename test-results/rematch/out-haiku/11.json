@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk1", "confidence": "high", "reason": "Listing is the Canon PG47 cartridge, matching PG-47; other Canon entries are combo packs or refills.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra results are razors and cartridges from Gillette, Schick and others, with no Canon ink.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho's Canon PG 47 matches are refill ink bottles, not the cartridge itself.", "caveat": ""}
+  ],
+  "summary": "Flipkart has a direct Canon PG47 cartridge; Myntra and Meesho have no match."
+}

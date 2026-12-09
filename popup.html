@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Price Compare AI</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img src="icons/icon32.png" alt="" width="22" height="22"><h1>Price Compare <b>AI</b></h1></header>
+
+  <form id="form" autocomplete="off">
+    <input id="q" type="search" placeholder="e.g. boAt Airdopes 141" maxlength="120" autofocus>
+    <button id="go" type="submit" class="primary">Compare</button>
+  </form>
+
+  <div class="modes" role="radiogroup" aria-label="How Claude works">
+    <label><input type="radio" name="mode" value="rules"> <span><b>Rules</b> – pure code matching, no AI. Free and instant. <em id="estRules"></em></span></label>
+    <label><input type="radio" name="mode" value="llm"> <span><b>LLM pick</b> – the extension reads the sites, Claude picks the listing in one call. <em id="estLlm"></em></span></label>
+    <label><input type="radio" name="mode" value="agent"> <span><b>Agent</b> – Claude searches the sites itself and can re-search or open pages. <em id="estAgent"></em></span></label>
+  </div>
+
+  <fieldset id="sites">
+    <legend>Search on</legend>
+    <label><input type="checkbox" value="flipkart"> Flipkart</label>
+    <label><input type="checkbox" value="myntra"> Myntra</label>
+    <label><input type="checkbox" value="meesho"> Meesho</label>
+    <label><input type="checkbox" value="ajio"> Ajio</label>
+  </fieldset>
+
+  <p id="today" class="today"></p>
+
+  <section id="recentWrap" hidden>
+    <h2>Recent</h2>
+    <ul id="recent"></ul>
+  </section>
+
+  <nav class="foot"><a href="usage.html" target="_blank">Usage &amp; cost</a><a href="options.html" target="_blank">Settings</a><a href="aitest.html" target="_blank">Accuracy test</a></nav>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

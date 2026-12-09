@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk14", "confidence": "medium", "reason": "Ikigai in Odia; the lowest-priced Ikigai book on the page at 147 rupees.", "caveat": "Odia-language edition; the search named no language, so any edition counts."},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra's results are wall art and decor pieces; no Ikigai book appears.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms1", "confidence": "high", "reason": "Listing URL is just 'ikigai' under Fiction Novels; the lowest-priced Ikigai book listing.", "caveat": ""}
+  ],
+  "summary": "Meesho has the lowest-priced plain Ikigai book, Flipkart has a cheaper Odia edition, and Myntra has no Ikigai book."
+}

@@ -1,0 +1,126 @@
+# Price Compare AI — Flipkart · Myntra · Meesho · Ajio
+
+![Price Compare AI on four sites](four-sites-banner.png)
+
+A Chrome extension that searches one product on Flipkart, Myntra, Meesho and Ajio and shows the prices side by side.
+It can match listings three ways, so you can compare plain code against AI on the same products:
+
+| Mode | How it matches | Setup | Cost |
+|---|---|---|---|
+| **Rules** | Plain code, no AI | None: install and go | Free |
+| **LLM pick** (default) | One Claude Sonnet call picks the right listing on each site | Claude Code + local helper | ≈ $30 per 1,000 searches |
+| **Agent** | Claude Sonnet searches, re-searches and opens product pages on its own | Claude Code + local helper | ≈ $42 per 1,000 searches |
+
+Companion code for the article *AI Strategy — Without AI?*
+
+## Quick start (Rules mode, no AI)
+
+1. Click **Code → Download ZIP** on this page and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Click the extension's toolbar button, pick **Rules**, type a product and press **Compare**.
+
+## Accuracy
+
+Live test on 8 Dec 2026: the same 50 everyday products, every answer checked by hand. Full details are in
+[`AI_TEST_REPORT.md`](AI_TEST_REPORT.md); every answer and judgment is in [`test-results/`](test-results).
+
+| Mode | Correct | Checks | AI cost per 1,000 searches |
+|---|---|---|---|
+| Rules | **93.5%** (187/200) | 4 sites | ~$0 |
+| LLM pick (Sonnet) | **94.0%** (141/150) | Flipkart, Myntra, Meesho | $30.49 |
+| Agent (Sonnet) | **96.0%** (144/150) | Flipkart, Myntra, Meesho | $41.85 |
+
+The 95% confidence intervals of all three overlap, so this test does not show one mode to be clearly more accurate.
+The rules were tuned on these same products, so it is not a held-out test. Ajio was added later and tested with Rules only.
+
+In every mode **prices and links come from the page, never from Claude**: Claude only returns a listing id, and the
+extension shows that listing's own price.
+
+## Token and cost tracking
+
+- **Live meter** on the compare page: input, output, cache-read and cache-write tokens, total, cost in $ and ₹, turns and time.
+  Input and cache tokens update as Claude works; output tokens and the final cost come from the CLI's end-of-run report.
+- **Source of the numbers**: the Claude CLI's own `result` event (`usage`, `modelUsage` per model, `total_cost_usd`).
+  These are the CLI's estimates from list prices.
+- **What the cost means** depends on how the CLI is signed in (shown in Settings):
+  with an **API key** it is roughly what you are billed; with a **Claude plan** login the run counts against your plan's
+  usage limits and the dollar figure is the API-equivalent value.
+- **Usage & cost page**: totals for today, 7 days, this month and all time; averages by mode and model; every search with
+  its tokens, cost, turns and time; **Export CSV**; clear history. Stored only in this browser.
+- **Limits**: a per-search cap passed to the CLI as `--max-budget-usd` (the run stops when it is reached), a turn cap
+  (`--max-turns`), and a daily limit the extension checks before each search. The popup shows the typical cost per
+  search for each mode, from your last runs.
+
+## Setup for the AI modes
+
+Not needed for Rules mode.
+
+1. **Claude Code**: install it (https://code.claude.com/docs/en/setup) and sign in once by running `claude` in a terminal
+   (or set `ANTHROPIC_API_KEY`).
+2. **Python 3.8+**: macOS `xcode-select --install` or python.org; Windows python.org (tick “Add python.exe to PATH”); Linux usually has it.
+3. **The extension**: unzip, open `chrome://extensions`, turn on *Developer mode*, *Load unpacked*, choose this folder.
+   Its ID is always `igcmfadgokmcnledogjhnfmdiipifkkl` (fixed by the key in `manifest.json`).
+4. **The local helper** (lets Chrome start the CLI), from this folder's `host` folder:
+   - macOS / Linux: `sh host/install.sh`
+   - Windows: double-click `host\install.bat`
+
+   It finds `claude` and Python, writes `host/host_config.json`, and registers the helper with Chrome, Chromium, Edge,
+   Brave and Vivaldi for the current user only. Options: `--claude /full/path/to/claude`, `--extension-id ID`,
+   `--uninstall`. Keep the folder where it is after installing (the registration points to it).
+5. Reload the extension and open **Settings**: “Connection to Claude” should say **Connected** and show your CLI
+   version and sign-in method.
+
+## Use
+
+- Toolbar button (or `Alt+Shift+L`): type a product, choose Rules, LLM pick or Agent, Compare.
+- Select text on any page → right-click → *Compare prices with Claude* or *Compare with the Claude agent*.
+- Address bar: type `pca`, a space, then the product.
+
+## How it works
+
+```
+compare page ──native messaging──► host/pc_host.py ──spawns──► claude -p --output-format stream-json …
+     ▲                                   ▲                                 │ (agent mode)
+     │ tool calls / results              │ 127.0.0.1 bridge                ▼
+     └────────── tabs + extractor ◄──────┴────────────── host/pc_mcp.py (MCP server the CLI starts)
+```
+
+- `pc_host.py` (native messaging host) checks the CLI (`claude --version`, `claude auth status`), runs one
+  `claude -p` per search in an empty temporary folder, streams the JSON events to the page, and stops a run on **Stop**
+  (SIGINT, so the CLI still reports usage) or when the page closes.
+- Every run uses `--tools ""` (no shell, file or web tools), `--permission-mode dontAsk`, `--strict-mcp-config`,
+  `--no-session-persistence`, `--disable-slash-commands`, a custom `--system-prompt-file`, and by default
+  `--setting-sources project` so your own hooks, plugins and CLAUDE.md files don't load or add tokens.
+- LLM pick adds `--json-schema` and reads `structured_output`.
+- Agent mode adds `--mcp-config` with `pc_mcp.py` and `--allowedTools mcp__pc`. The tools are `search_site`,
+  `open_listing` and `submit_comparison`. The extension runs them in your browser: it opens the site in a background tab,
+  reads it with the same extractor as the rule-based extension, and closes it. They only work on the four sites. An agent
+  can search each site at most twice and open at most 3 product pages.
+- Listing text is passed to Claude as data, and the prompts tell it to ignore instructions inside listings.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `compare.*` | Search page: all three modes, result cards, live token/cost meter, activity log, Stop |
+| `prompts.js` | System prompts, the LLM-mode JSON schema, agent tool definitions, listing formatting |
+| `claude.js` | Talks to the native host |
+| `shared.js` | Settings, formatting, usage ledger, token totals from CLI results |
+| `usage.*` / `options.*` / `popup.*` | Usage & cost, Settings, toolbar popup |
+| `extractor.js`, `sites.js`, `core.js` | Reading search pages (shared with the rule-based extension) |
+| `pageinfo.js` | Reads a product page for the agent's `open_listing` |
+| `host/` | Native host, MCP server, installers |
+| `aitest.*` | Accuracy test runner: runs a product list in the AI modes unattended, waits out usage limits, saves results to `test-results/` |
+| `setup-windows.bat` | One-click Windows setup: installs or finds Claude Code and Python, registers the helper |
+| `tests/mock_api.py`, `tests/host_test.py`, `tests/e2e.js` | Plumbing tests with the real CLI pointed at a stand-in API (no tokens spent) |
+| `tests/analyze_results.py` | Summarises a test run: tokens, cost and time, and each product's answers side by side |
+| `AI_TEST_REPORT.md`, `test-results/` | The 8 Dec 2026 accuracy test: report, every answer, and the judgments |
+
+## Troubleshooting
+
+- **“The local helper is not installed”**: run the installer, then reload the extension.
+- **“installed for a different extension ID”**: run the installer with `--extension-id <the ID on chrome://extensions>`.
+- **“Claude CLI not found”**: run the installer with `--claude "$(which claude)"`, or set the path in Settings.
+- **“not signed in”**: run `claude` in a terminal and log in. Minimal mode (`--bare`) needs `ANTHROPIC_API_KEY`.
+- The helper writes a log to your temp folder: `price-compare-ai-host.log`.

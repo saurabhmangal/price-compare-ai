@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk10", "confidence": "high", "reason": "Signoraware Slim plastic lunch box, the lowest-priced in-stock Signoraware lunch box; search gives no size or pack.", "caveat": ""},
+    {"site": "myntra", "match_id": "my8", "confidence": "high", "reason": "SignoraWare Blue 2026 plastic easy-to-clean lunch box, the lowest-priced SignoraWare lunch box listed.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms7", "confidence": "medium", "reason": "Signoraware crispy flat slim box in the Lunch Boxes category, the lowest Signoraware lunch box on Meesho.", "caveat": "Listing text says slim box; lunch box wording comes only from the category title."}
+  ],
+  "summary": "Matched a Signoraware lunch box on all three sites, choosing the lowest-priced listing on each."
+}

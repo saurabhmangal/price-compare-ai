@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk1", "confidence": "high", "reason": "Hawkins Contura HC30 3 L inner lid cooker, the lowest-priced 3 L Contura listing.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Hawkins Contura 3 Litre pressure cooker (HC30), the lowest-priced 3 L Contura on Myntra.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho's contura-shaped cookers are from other brands such as Awaaz, Blue Bird, Vansh and Krazy Win.", "caveat": ""}
+  ],
+  "summary": "Hawkins Contura 3 L is on Flipkart and Myntra; Meesho lists only contura-shaped cookers from other brands."
+}

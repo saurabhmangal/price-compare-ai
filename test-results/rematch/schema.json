@@ -1,0 +1,58 @@
+{
+ "type": "object",
+ "properties": {
+  "sites": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "site": {
+      "type": "string",
+      "enum": [
+       "flipkart",
+       "myntra",
+       "meesho"
+      ]
+     },
+     "match_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Listing id such as \"fk3\", or null if no listing is the product"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "caveat": {
+      "type": "string",
+      "description": "Pack/combo, unconfirmed detail, different size… or empty"
+     }
+    },
+    "required": [
+     "site",
+     "match_id",
+     "confidence",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "summary": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "sites",
+  "summary"
+ ],
+ "additionalProperties": false
+}

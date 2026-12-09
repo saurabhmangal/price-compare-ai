@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+host/host_config.json
+.DS_Store

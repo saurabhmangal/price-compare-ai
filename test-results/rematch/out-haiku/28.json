@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk24", "confidence": "high", "reason": "CAMPUS CAMP DEAN Running Shoes For Men at ₹780, the lowest Campus running shoe listing on Flipkart.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Campus NORTH PLUS Men Lace-Up Running Shoes at ₹873, tied for the lowest Campus running shoe listing.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms12", "confidence": "low", "reason": "Campus mesh sports shoes at ₹1300, the only Campus shoe on Meesho.", "caveat": "The listing says sports shoes, not running shoes; running could not be confirmed."}
+  ],
+  "summary": "Matched Campus running shoes on Flipkart and Myntra; Meesho has only a Campus sports shoe, a low-confidence candidate."
+}

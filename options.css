@@ -1,0 +1,14 @@
+.wrap { max-width: 860px; margin: 0 auto; padding: 22px 24px 60px; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
+.row > label:first-child:not(:has(input)) { flex: 1; min-width: 260px; color: #344054; }
+.row input[type=number] { width: 110px; }
+.row input:not([type]), .row input[type=text], #claudePath { flex: 1; min-width: 220px; }
+input, select { padding: 6px 8px; border: 1px solid #c9ced8; border-radius: 8px; font: inherit; }
+input[type=checkbox] { accent-color: var(--accent); }
+.checks { gap: 20px; }
+.row label:has(input[type=checkbox]) { display: flex; gap: 8px; align-items: flex-start; }
+#setup { background: var(--warnbg); border-radius: 10px; padding: 10px 14px; margin-top: 10px; }
+#setup ol { padding-left: 20px; }
+#setup li { margin: 4px 0; }
+#recheck, #reset { margin-top: 12px; }
+.saved { position: fixed; bottom: 18px; right: 22px; background: var(--good); color: #fff; padding: 6px 12px; border-radius: 8px; font-weight: 600; }

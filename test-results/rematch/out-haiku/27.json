@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk10", "confidence": "medium", "reason": "Woodland Outdoor High Ankle Boots For Men at ₹2294, the lowest-priced Woodland boot listing on Flipkart.", "caveat": "Leather is not stated in the listing title."},
+    {"site": "myntra", "match_id": "my9", "confidence": "high", "reason": "Woodland Men Leather Mid-Top Chunky Boots at ₹2747, the lowest Woodland leather boot listing on Myntra.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Woodland boot appears on Meesho; the boots shown are unbranded or other brands.", "caveat": ""}
+  ],
+  "summary": "Matched Woodland boots on Myntra as a leather listing and on Flipkart with lower confidence; Meesho has none."
+}

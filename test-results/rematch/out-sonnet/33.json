@@ -1,0 +1,23 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk13",
+   "confidence": "high",
+   "reason": "HRX men's striped black track pants, lowest price."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my19",
+   "confidence": "high",
+   "reason": "HRX men's rapid-dry running track pants, lowest-priced track pants."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "No HRX-branded listing on Meesho."
+  }
+ ],
+ "summary": "HRX men's track pants found on Flipkart and Myntra."
+}

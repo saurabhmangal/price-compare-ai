@@ -1,0 +1,56 @@
+#form { display: flex; gap: 8px; flex: 1; max-width: 760px; min-width: 320px; }
+#q { flex: 1; padding: 9px 12px; border: 1px solid #c9ced8; border-radius: 10px; font-size: 14px; min-width: 160px; }
+#q:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.layout { max-width: 1320px; margin: 0 auto; padding: 20px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+.side { position: sticky; top: 76px; }
+
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; min-height: 64px; }
+.summary h2 { margin: 0 0 2px; font-size: 18px; }
+.summary p { margin: 2px 0 0; color: var(--muted); }
+.summary .big { color: var(--good); }
+.summary .steps { margin: 8px 0; padding-left: 20px; }
+.summary .steps li { margin: 4px 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; }
+.card.best { border-color: var(--good); box-shadow: 0 0 0 2px var(--goodbg); }
+.card > header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.site { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.site::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--site, #999); }
+.body { padding: 14px 16px; flex: 1; }
+.card > footer { display: flex; gap: 10px; padding: 10px 16px 14px; align-items: center; }
+.visit { font-size: 12px; text-decoration: none; }
+.visit[hidden] { display: none; }
+.title { font-weight: 600; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.price { font-size: 26px; font-weight: 750; letter-spacing: -.3px; }
+.mrp { color: var(--muted); text-decoration: line-through; margin-left: 8px; font-size: 14px; }
+.off { color: var(--good); margin-left: 6px; font-weight: 600; font-size: 13px; }
+.meta { color: var(--muted); font-size: 12px; margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.conf { padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+.conf-high { background: var(--goodbg); color: var(--good); }
+.conf-medium { background: #eff8ff; color: #175cd3; }
+.conf-low { background: var(--warnbg); color: var(--warn); }
+.lid { font-family: ui-monospace, monospace; }
+.msg { margin: 0; }
+.why { margin: 10px 0 0; font-size: 12.5px; color: #344054; }
+.why b { color: var(--accent); }
+.caution { margin: 10px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--warnbg); color: var(--warn); font-size: 12px; }
+.foot { color: var(--muted); font-size: 12px; margin-top: 20px; }
+
+.meter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.meter div { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column; }
+.meter .wide { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: baseline; }
+.meter span { color: var(--muted); font-size: 11px; }
+.meter b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.meter .cost { background: #f4f0ff; border-color: #e3d7ff; }
+.meter .cost b { color: var(--accent); }
+#stop { margin-top: 10px; width: 100%; padding: 8px; color: var(--bad); border-color: #fecdca; }
+.log { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.log li { display: flex; gap: 8px; padding: 5px 8px; border-bottom: 1px solid #f2f4f7; }
+.log li:last-child { border-bottom: 0; }
+.log time { color: var(--muted); min-width: 38px; font-variant-numeric: tabular-nums; }
+.log .tool span { color: #175cd3; }
+.log .claude span { color: var(--accent); }
+.log .warn span { color: var(--warn); }
+.log .err span { color: var(--bad); font-weight: 600; }

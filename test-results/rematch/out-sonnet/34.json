@@ -1,0 +1,24 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk15",
+   "confidence": "high",
+   "reason": "Aurelia women's floral print pure cotton straight kurta, cheapest single kurta.",
+   "caveat": "fk3 is a pack of 2, skipped."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my12",
+   "confidence": "high",
+   "reason": "AURELIA ethnic motifs printed straight kurta, lowest priced."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "medium",
+   "reason": "Aurelia appears only as keywords in generic listings by other sellers; no genuine Aurelia kurta."
+  }
+ ],
+ "summary": "Aurelia kurtas found on Flipkart and Myntra; Meesho has no genuine listing."
+}

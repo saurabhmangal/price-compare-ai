@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Price Compare AI – Usage &amp; cost</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="usage.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="28" height="28"><span>Price Compare <b>AI</b> · Usage &amp; cost</span></div>
+    <nav class="links"><a href="aitest.html">Accuracy test</a><a href="compare.html">Compare</a><a href="options.html">Settings</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="tiles" id="tiles"></section>
+    <p id="meaning" class="note"></p>
+
+    <section class="panel">
+      <header><h3>By mode and model</h3></header>
+      <table id="breakdown"><thead><tr><th>Mode</th><th>Model</th><th class="n">Searches</th><th class="n">Avg tokens</th>
+        <th class="n">Avg cost</th><th class="n">Avg time</th><th class="n">Total cost</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="panel">
+      <header><h3>Every search</h3>
+        <div class="actions"><button id="csv" type="button" class="ghost">Export CSV</button><button id="clear" type="button" class="ghost danger">Clear history</button></div>
+      </header>
+      <div class="scroll">
+        <table id="runs"><thead><tr><th>When</th><th>Product</th><th>Mode</th><th>Model</th><th>Result</th>
+          <th class="n">Input</th><th class="n">Output</th><th class="n">Cache read</th><th class="n">Cache write</th>
+          <th class="n">Total</th><th class="n">Cost</th><th class="n">Turns</th><th class="n">Time</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p id="empty" class="note" hidden>No Claude runs yet. Every search you make is recorded here with its tokens and cost.</p>
+    </section>
+    <p class="note">Token counts and costs come from the Claude CLI's own report for each run (<code>usage</code>,
+      <code>modelUsage</code> and <code>total_cost_usd</code>). They are client-side estimates from list prices.
+      Input = new prompt tokens, Cache read / write = prompt tokens served from or written to the prompt cache
+      (cheaper to read, slightly dearer to write), Output = tokens Claude wrote. Stored only in this browser.</p>
+  </main>
+  <script src="shared.js"></script>
+  <script src="usage.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk3",
+   "confidence": "medium",
+   "reason": "Cetaphil Gentle Skin Cleanser face wash, lowest priced single.",
+   "caveat": "Size not stated; 125 ml unconfirmed."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my1",
+   "confidence": "low",
+   "reason": "Only 125 ml Gentle Skin Cleanser listing, but a set of 2.",
+   "caveat": "Pack of 2; no single 125 ml listed."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "medium",
+   "reason": "Gentle cleanser listings are 118 ml, 1000 ml or pack of 2, not 125 ml."
+  }
+ ],
+ "summary": "Cetaphil Gentle Skin Cleanser found on Flipkart; Myntra only as a pack of 2."
+}

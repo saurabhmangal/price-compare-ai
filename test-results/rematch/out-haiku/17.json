@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk13", "confidence": "high", "reason": "Cello Opalware Dazzle dinner set; the search named no size, so the lowest-priced set counts.", "caveat": "Set of 10 pieces; the search named no piece count."},
+    {"site": "myntra", "match_id": "my18", "confidence": "high", "reason": "Cello Dazzle Series Opalware dinner set; the lowest-priced Cello set on Myntra.", "caveat": "Set of 10 pieces; the search named no piece count."},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Meesho listing names Cello; the opalware plate and dinner sets are unbranded or other brands.", "caveat": ""}
+  ],
+  "summary": "Cello Opalware dinner sets are on Flipkart and Myntra; Meesho has no Cello listing."
+}

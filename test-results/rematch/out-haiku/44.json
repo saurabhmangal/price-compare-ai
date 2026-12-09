@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk20", "confidence": "medium", "reason": "Gillette Mach3 3-bladed razor for men; the lowest-priced single Mach3 razor on the page.", "caveat": "Listing does not say whether cartridges are included or how many."},
+    {"site": "myntra", "match_id": "my1", "confidence": "medium", "reason": "Gillette Mach3 Hercules New Blade razor, 1 piece; the lowest-priced single Mach3 razor.", "caveat": "Edition wording differs from the search; whether this is the standard Mach3 handle was not confirmed."},
+    {"site": "meesho", "match_id": "ms9", "confidence": "high", "reason": "Gillette Mach3 Razor; the title names the Mach3 razor directly and is the lowest-priced such listing.", "caveat": ""}
+  ],
+  "summary": "Each site has a Mach3 razor; cartridge-only packs were excluded as refills, and Flipkart and Myntra listings leave the pack contents partly unconfirmed."
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Price Compare AI – Claude for Flipkart · Myntra · Meesho · Ajio",
+  "short_name": "Price Compare AI",
+  "version": "1.0.0",
+  "description": "Search a product on Flipkart, Myntra, Meesho and Ajio; Claude (through your Claude Code CLI) picks the matching listings and compares prices. Tracks tokens and cost.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5Pv2cO/li34BbHhKIeBEqDaNaabD5DllOrwxvK3V/TGuAqF2NolxJn666p4YdB2EdXUFd5SPbrivbL+g/Zv7USOxj26yBGaH4zMK1oKBeDdI6DVlH2sMLad7QfCaxLl3tv5kkjifxFwiEB6LQHc/SEsi+ae7aukgte7ixqK6hv5VD+Ucbj6M2kF5LNQ/wLwVJNiq1k+aO2m36i+USclwzY1hs4BXJrJijAcVqWtk3teOkEJ2A21msN2cMCcdK1JEj8m589Jpt9ulKRejmKNdKumCJom7nUHo9XInsibMlAIvgwFY00Dvu5azCBEyr0vjWmGs3RhDtrBR0FpU6CBhBwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Price Compare AI"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "scripting",
+    "storage",
+    "tabGroups",
+    "contextMenus",
+    "nativeMessaging",
+    "activeTab",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.flipkart.com/*",
+    "https://www.myntra.com/*",
+    "https://www.meesho.com/*",
+    "https://www.ajio.com/*"
+  ],
+  "omnibox": {
+    "keyword": "pca"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open Price Compare AI"
+    }
+  }
+}

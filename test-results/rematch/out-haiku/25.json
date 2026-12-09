@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk24", "confidence": "high", "reason": "Van Heusen Regular Fit Self Design Formal Shirt at ₹781, the lowest-priced Van Heusen formal shirt, in stock.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Van Heusen Pure Cotton Slim Fit Micro Checked Formal Shirt at ₹959, tied for the lowest Van Heusen formal shirt.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Van Heusen listing appears on Meesho; the shirts shown are unbranded.", "caveat": ""}
+  ],
+  "summary": "Matched Van Heusen formal shirts on Flipkart and Myntra; Meesho has no Van Heusen listing."
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk5", "confidence": "high", "reason": "Pigeon non-stick forged flat 27 cm tawa; the lowest-priced Pigeon listing stating non-stick.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra tawas are from JUDGE, Prestige, Milton, Borosil and others; no Pigeon listing.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Meesho listing names Pigeon; its non-stick tawas are unbranded or from other brands.", "caveat": ""}
+  ],
+  "summary": "Pigeon non-stick tawa is on Flipkart only; Myntra and Meesho have no Pigeon listing."
+}

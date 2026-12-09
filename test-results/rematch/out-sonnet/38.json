@@ -1,0 +1,23 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "Safari 65 cm listings are Stealth 65 only; no Pentagon model."
+  },
+  {
+   "site": "myntra",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "No Safari Pentagon among listed Safari trolley bags."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "No Safari or Pentagon listing."
+  }
+ ],
+ "summary": "No Safari Pentagon 65 cm trolley bag found on any site."
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": null, "confidence": "medium", "reason": "No Flipkart title names the PIC 20 model; the Prestige 1600 W push-button cooktops cannot be identified.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "medium", "reason": "Prestige PIC 20 model at 1600 W, listed as the Neo variant; the lowest-priced PIC 20 listing.", "caveat": "Neo variant; the search named no variant. PIC 20 WIZ (Rs 2685) and PIC 20.0 Plus (Rs 2950) are also listed."},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho results are height gauges, mixer jars and cookware accessories, not the PIC 20 cooktop.", "caveat": ""}
+  ],
+  "summary": "Prestige PIC 20 is found on Myntra as a Neo variant; Flipkart and Meesho have no confirmed match."
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Price Compare AI – Settings</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="28" height="28"><span>Price Compare <b>AI</b> · Settings</span></div>
+    <nav class="links"><a href="aitest.html">Accuracy test</a><a href="compare.html">Compare</a><a href="usage.html">Usage &amp; cost</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="panel" id="conn">
+      <header><h3>Connection to Claude</h3><span id="connState" class="state">Checking…</span></header>
+      <dl id="connInfo" class="kv"></dl>
+      <div id="setup" hidden>
+        <p>The extension runs Claude through the <b>Claude Code CLI</b> on this computer, using a small local helper
+          that Chrome starts. Set it up once:</p>
+        <ol>
+          <li>Install Claude Code and sign in: run <code>claude</code> in a terminal and log in with your Claude account
+            (or set <code>ANTHROPIC_API_KEY</code>).</li>
+          <li>Install Python 3.8 or newer if you don't have it (macOS: <code>xcode-select --install</code>; Windows: python.org).</li>
+          <li>In the extension's folder, open <code>host</code> and run the installer:
+            <ul>
+              <li>macOS / Linux: <code>sh install.sh</code></li>
+              <li>Windows: double-click <code>install.bat</code></li>
+            </ul>
+          </li>
+          <li>Reload the extension on <code>chrome://extensions</code>, then press <b>Check again</b>.</li>
+        </ol>
+        <p class="note">This extension's ID is <code id="extId"></code>. The installer allows this ID by default.</p>
+      </div>
+      <button id="recheck" type="button" class="ghost">Check again</button>
+    </section>
+
+    <section class="panel">
+      <header><h3>Models</h3></header>
+      <div class="row">
+        <label for="llmModel">LLM pick mode</label>
+        <select id="llmModel" data-key="llmModel"></select>
+        <input id="llmModelCustom" placeholder="or a full model name" data-custom="llmModel">
+      </div>
+      <div class="row">
+        <label for="agentModel">Agent mode</label>
+        <select id="agentModel" data-key="agentModel"></select>
+        <input id="agentModelCustom" placeholder="or a full model name" data-custom="agentModel">
+      </div>
+      <div class="row">
+        <label>Default mode</label>
+        <select data-key="mode"><option value="llm">LLM pick</option><option value="agent">Agent</option></select>
+      </div>
+      <p class="note">Aliases (haiku, sonnet, opus) always mean the newest model of that family in your Claude CLI.</p>
+    </section>
+
+    <section class="panel">
+      <header><h3>Cost limits</h3></header>
+      <div class="row"><label>Max cost per search – LLM pick (USD)</label><input type="number" min="0.005" step="0.01" data-key="llmBudgetUsd" data-num></div>
+      <div class="row"><label>Max cost per search – Agent (USD)</label><input type="number" min="0.01" step="0.05" data-key="agentBudgetUsd" data-num></div>
+      <div class="row"><label>Daily limit for all searches (USD, 0 = none)</label><input type="number" min="0" step="0.5" data-key="dailyBudgetUsd" data-num></div>
+      <div class="row"><label>Max turns – LLM pick</label><input type="number" min="3" max="10" step="1" data-key="llmMaxTurns" data-num></div>
+      <div class="row"><label>Max turns – Agent</label><input type="number" min="4" max="40" step="1" data-key="agentMaxTurns" data-num></div>
+      <div class="row"><label>Listings sent to Claude per site</label><input type="number" min="5" max="50" step="1" data-key="listingsPerSite" data-num></div>
+      <div class="row"><label>1 USD in rupees (for ₹ display)</label><input type="number" min="1" step="0.5" data-key="usdToInr" data-num></div>
+      <p class="note">The per-search limit is enforced by the Claude CLI (<code>--max-budget-usd</code>); a run stops when it is
+        reached. The daily limit is checked by the extension before each search. Fewer listings per site means fewer input tokens.</p>
+    </section>
+
+    <section class="panel">
+      <header><h3>Searching</h3></header>
+      <div class="row checks">
+        <label><input type="checkbox" data-site="flipkart"> Flipkart</label>
+        <label><input type="checkbox" data-site="myntra"> Myntra</label>
+        <label><input type="checkbox" data-site="meesho"> Meesho</label>
+        <label><input type="checkbox" data-site="ajio"> Ajio</label>
+      </div>
+      <div class="row"><label><input type="checkbox" data-key="keepTabs" data-bool> <span>Keep the site tabs open after a search</span></label></div>
+    </section>
+
+    <section class="panel">
+      <header><h3>Advanced</h3></header>
+      <div class="row"><label><input type="checkbox" data-key="isolate" data-bool> <span>Ignore my Claude Code settings, hooks, plugins and CLAUDE.md files (recommended: fewer tokens, nothing else runs)</span></label></div>
+      <div class="row"><label><input type="checkbox" data-key="bare" data-bool> <span>Minimal mode (<code>--bare</code>): fastest start, but works only with <code>ANTHROPIC_API_KEY</code>, not with a Claude plan login</span></label></div>
+      <div class="row"><label for="claudePath">Path to the claude executable (leave empty to use the one the installer found)</label>
+        <input id="claudePath" data-key="claudePath" placeholder="/Users/you/.local/bin/claude"></div>
+      <p class="note">Every run uses: <code>claude -p --output-format stream-json --tools "" --permission-mode dontAsk --no-session-persistence</code>.
+        Claude gets no shell, file or web tools. In agent mode it gets only this extension's three browser tools
+        (search a site, open a listing, submit the answer), which work only on Flipkart, Myntra and Meesho.</p>
+      <button id="reset" type="button" class="ghost">Reset all settings</button>
+    </section>
+    <p id="saved" class="saved" hidden>Saved</p>
+  </main>
+  <script src="shared.js"></script>
+  <script src="claude.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk17", "confidence": "high", "reason": "Sparx Men SS 414 Sports Sandal at ₹509, the lowest-priced Sparx sandal listing on Flipkart.", "caveat": ""},
+    {"site": "myntra", "match_id": "my9", "confidence": "high", "reason": "Sparx Men Sandals at ₹499, the lowest-priced Sparx sandal listing on Myntra.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms13", "confidence": "high", "reason": "Sparx casual wear lightweight sports sandals at ₹566, the lowest Sparx sandal listing on Meesho.", "caveat": ""}
+  ],
+  "summary": "Matched Sparx men's sandals on all three sites, choosing the lowest-priced listing on each."
+}

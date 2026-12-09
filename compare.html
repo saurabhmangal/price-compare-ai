@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Price Compare AI</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="28" height="28"><span>Price Compare <b>AI</b></span></div>
+    <form id="form" autocomplete="off">
+      <input id="q" type="search" maxlength="120" placeholder="Search a product, e.g. boAt Airdopes 141">
+      <div class="seg" role="radiogroup" aria-label="How Claude works">
+        <button type="button" role="radio" data-mode="rules" title="Pure code matching — free, instant, no AI needed.">Rules</button>
+        <button type="button" role="radio" data-mode="llm" title="The extension reads each site's results; Claude picks the matching listing in one call. Cheapest.">LLM pick</button>
+        <button type="button" role="radio" data-mode="agent" title="Claude drives the searches itself: it can re-search, open product pages and check details. Costs more.">Agent</button>
+      </div>
+      <button type="submit" class="primary">Compare</button>
+    </form>
+    <nav class="links"><a href="aitest.html">Accuracy test</a><a href="usage.html">Usage &amp; cost</a><a href="options.html">Settings</a></nav>
+  </header>
+
+  <main class="layout">
+    <div class="results">
+      <section id="summary" class="summary" aria-live="polite"></section>
+      <section id="grid" class="grid"></section>
+      <p class="foot">Listings and prices are read from each site's own search page in your browser. Claude only chooses
+        which listing is the product; the price shown always comes from the page, never from Claude. Offers, coupons and
+        delivery charges can change the final price.</p>
+    </div>
+
+    <aside class="side">
+      <section class="panel" id="runPanel">
+        <header><h3>Claude run</h3><span id="runState" class="state">Idle</span></header>
+        <dl id="runMeta" class="kv"></dl>
+        <div class="meter">
+          <div><span>Input</span><b id="mIn">—</b></div>
+          <div><span>Output</span><b id="mOut">—</b></div>
+          <div><span>Cache read</span><b id="mCr">—</b></div>
+          <div><span>Cache write</span><b id="mCw">—</b></div>
+          <div class="wide"><span>Total tokens</span><b id="mTot">—</b></div>
+          <div class="wide cost"><span id="costLabel">Estimated cost</span><b id="mCost">—</b></div>
+          <div><span>Turns</span><b id="mTurns">—</b></div>
+          <div><span>Time</span><b id="mTime">—</b></div>
+        </div>
+        <p id="costNote" class="note"></p>
+        <button id="stop" type="button" class="ghost" hidden>Stop</button>
+        <h4>Activity</h4>
+        <ol id="log" class="log"></ol>
+        <p id="today" class="note"></p>
+      </section>
+    </aside>
+  </main>
+
+  <template id="cardTpl">
+    <article class="card">
+      <header><span class="site"></span><span class="state"></span></header>
+      <div class="body"></div>
+      <footer><button class="open ghost" type="button">Open search</button><a class="visit" target="_blank" rel="noopener">View listing ↗</a></footer>
+    </article>
+  </template>
+
+  <script src="sites.js"></script>
+  <script src="core.js"></script>
+  <script src="matcher.js"></script>
+  <script src="shared.js"></script>
+  <script src="prompts.js"></script>
+  <script src="claude.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

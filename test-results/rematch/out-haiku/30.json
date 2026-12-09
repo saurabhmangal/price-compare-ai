@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk4", "confidence": "high", "reason": "RED TAPE Stylish Everyday Comfort Sneakers For Men at ₹773, tied for the lowest Red Tape sneaker listing.", "caveat": ""},
+    {"site": "myntra", "match_id": "my8", "confidence": "high", "reason": "Red Tape Men Colourblocked ETPU Sneakers at ₹887, the lowest Red Tape sneaker listing on Myntra.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho shows only Red Tape sliders, crocs, clogs and flip flops; no sneakers.", "caveat": ""}
+  ],
+  "summary": "Matched Red Tape sneakers on Flipkart and Myntra; Meesho lists only Red Tape sandals and clogs, not sneakers."
+}

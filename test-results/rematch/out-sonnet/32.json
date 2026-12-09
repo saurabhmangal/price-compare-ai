@@ -1,0 +1,24 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk3",
+   "confidence": "high",
+   "reason": "Roadster men's denim jacket per URL, lowest priced in-stock."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my15",
+   "confidence": "high",
+   "reason": "Roadster Men Blue Solid Denim Jacket, lowest priced among explicit Roadster Men denim jackets.",
+   "caveat": "The Roadster Life Co. listings do not state men, so were not chosen."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "No listing names Roadster; only generic denim jackets."
+  }
+ ],
+ "summary": "Roadster Men denim jackets found on Flipkart and Myntra only."
+}

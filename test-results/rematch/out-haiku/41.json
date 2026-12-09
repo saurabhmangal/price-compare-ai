@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk11", "confidence": "low", "reason": "Only DOVE Intense Repair Shampoo on Flipkart; brand and product line match.", "caveat": "340 ml size not stated; price is well above the 340 ml listings, so pack size could differ."},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Dove Intense Repair Shampoo appears only as 180 ml, 650 ml, 1 l or sets; no single 340 ml item.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms1", "confidence": "high", "reason": "Dove 340 ml shampoo; URL names Intense Repair with bio protein care, with 'instense' a seller misspelling.", "caveat": ""}
+  ],
+  "summary": "Meesho has the 340 ml Dove Intense Repair Shampoo; Flipkart has only an unsized Dove match and Myntra has no 340 ml single."
+}

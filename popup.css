@@ -1,0 +1,24 @@
+body { width: 360px; padding: 14px 16px 12px; font-size: 13px; background: #fff; }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+h1 { font-size: 15px; margin: 0; }
+h1 b { color: var(--accent); }
+form { display: flex; gap: 6px; }
+#q { flex: 1; padding: 8px 10px; border: 1px solid #c9ced8; border-radius: 8px; font-size: 13px; }
+#q:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+#go { padding: 8px 12px; border-radius: 8px; }
+.modes { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 4px; }
+.modes label { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 12px; color: #344054; }
+.modes label:has(input:checked) { border-color: var(--accent); background: #faf7ff; }
+.modes input { margin-top: 2px; accent-color: var(--accent); }
+.modes em { color: var(--muted); font-style: normal; display: block; margin-top: 2px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 6px 10px 8px; display: flex; gap: 14px; }
+legend { color: var(--muted); font-size: 11px; padding: 0 4px; }
+fieldset label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.today { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 12px 0 4px; }
+#recent { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#recent button { border: 1px solid var(--line); background: #f8f9fb; border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; color: var(--ink); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#recent button:hover { border-color: var(--accent); }
+.foot { display: flex; gap: 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.foot a { text-decoration: none; font-weight: 600; }
+.err { color: var(--bad); font-size: 12px; margin-top: 6px; }

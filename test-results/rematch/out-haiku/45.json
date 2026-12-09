@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk4", "confidence": "high", "reason": "PARK AVENUE Voyage Deodorant Spray for men; the lowest-priced single Voyage item.", "caveat": ""},
+    {"site": "myntra", "match_id": "my2", "confidence": "medium", "reason": "Park Avenue Men Mega Voyage 190 ml; the lowest-priced single Voyage item on the page.", "caveat": "Listed as a perfume spray rather than a deodorant; form and size could not be fully confirmed."},
+    {"site": "meesho", "match_id": "ms2", "confidence": "high", "reason": "Park Avenue Voyage body spray for men, 150 ml, pack of 1; matches the Voyage deodorant.", "caveat": ""}
+  ],
+  "summary": "Flipkart and Meesho have clear single Voyage deodorant or body spray listings; Myntra's lowest single Voyage item is a perfume spray, so its match is less certain."
+}

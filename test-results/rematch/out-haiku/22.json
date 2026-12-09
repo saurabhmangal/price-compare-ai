@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk10", "confidence": "medium", "reason": "Godrej Aer Power Pocket lavender and lemon blocks, the lowest-priced Godrej Aer pocket listing on Flipkart.", "caveat": "Pack count not stated; the listing title is garbled."},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "The only Godrej Aer listing is a room spray, not pocket blocks; the pocket fresheners are another brand.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms2", "confidence": "high", "reason": "Godrej Aer Berry Rush power pocket blocks, 10g, the lowest-priced Godrej Aer pocket listing on Meesho.", "caveat": ""}
+  ],
+  "summary": "Found Godrej Aer Power Pocket blocks on Flipkart and Meesho; Myntra has only a Godrej spray, so no match there."
+}

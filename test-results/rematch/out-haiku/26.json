@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk9", "confidence": "high", "reason": "Jockey Pack of 3 8035 Super Combed Cotton Solid Men Brief at ₹220, the lowest Jockey 3-pack brief listing.", "caveat": "The price is far below the other Jockey 3-packs, so confirm it before relying on it."},
+    {"site": "myntra", "match_id": "my4", "confidence": "high", "reason": "Jockey Pack of 3 Super Combed Cotton Solid Brief 8035 at ₹549, tied for the lowest Jockey 3-pack brief.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Jockey briefs appear on Meesho; the results are other brands or unbranded.", "caveat": ""}
+  ],
+  "summary": "Matched Jockey 3-pack briefs on Flipkart and Myntra; Meesho has no Jockey listing."
+}

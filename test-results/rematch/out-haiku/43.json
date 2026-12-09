@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk11", "confidence": "high", "reason": "MAYBELLINE NEW YORK The Colossal Kajal; the lowest-priced single kajal listing on the page.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Maybelline Colossal Kajal, 0.35 g, deep black; the lowest-priced single kajal listing.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms1", "confidence": "high", "reason": "Maybelline Colossal Kajal; URL states black 0.35 g, matching the Colossal Kajal line.", "caveat": ""}
+  ],
+  "summary": "All three sites have the Maybelline Colossal Kajal; the lowest-priced single kajal is chosen on each."
+}

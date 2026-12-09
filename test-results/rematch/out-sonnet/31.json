@@ -1,0 +1,25 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk8",
+   "confidence": "medium",
+   "reason": "Cheapest LIBAS women kurta set listed (kurta and pant set).",
+   "caveat": "Kurta with pant; no dupatta."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my7",
+   "confidence": "medium",
+   "reason": "Libas-branded kurta, trousers and dupatta set, lowest priced among plain Libas listings.",
+   "caveat": "Gerua By Libas and Extra Love By Libas lines excluded as different sub-brands."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "high",
+   "reason": "No listing names Libas; all are other sellers' generic kurta sets."
+  }
+ ],
+ "summary": "Libas kurta sets found on Flipkart and Myntra; none on Meesho."
+}

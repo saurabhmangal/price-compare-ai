@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk16", "confidence": "high", "reason": "PARKER Vector Standard Stainless Steel ball pen with chrome trim; the lowest-priced single Vector pen.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra's pens are Sheaffer, Calminds, VEA, Swiss Military and other brands; no Parker Vector.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms6", "confidence": "high", "reason": "Parker Vector Stainless Steel roller ball pen with gold clip; the lowest-priced Parker Vector listing.", "caveat": "Roller ball pen; the search named no pen type, so it still counts."}
+  ],
+  "summary": "Flipkart and Meesho have Parker Vector pens; Myntra has none, and the Meesho match is a roller ball pen."
+}

@@ -1,0 +1,3476 @@
+{
+ "definition": "correct = the listing really is the searched product at the price on the site, or 'not available' when the site does not list it. 'unclear' = cannot be judged from the page (counted as not correct).",
+ "methods": {
+  "llm": "LLM pick (Claude Haiku 5.5)",
+  "agent": "Agent (Claude Sonnet 5.5)",
+  "rules": "Rule matcher v2.2 on the LLM-pick listings"
+ },
+ "checks": [
+  {
+   "product": 1,
+   "query": "Samsung Galaxy S24 FE",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 39999,
+    "title": "Samsung Galaxy S24 FE 5G (Blue, 128 GB)",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 39999,
+    "title": "Samsung Galaxy S24 FE 5G (Blue, 128 GB)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 39999,
+    "title": "Samsung Galaxy S24 FE 5G (Blue, 128 GB)",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 1,
+   "query": "Samsung Galaxy S24 FE",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 1,
+   "query": "Samsung Galaxy S24 FE",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 2,
+   "query": "Apple AirPods Pro 2",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 19990,
+    "title": "Apple AirPods Pro (2nd generation) with MagSafe Case (USB-C) Bluetooth",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 19990,
+    "title": "Apple AirPods Pro (2nd generation) with MagSafe Case (USB-C) Bluetooth",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 19990,
+    "title": "Apple AirPods Pro (2nd generation) with MagSafe Case (USB-C) Bluetooth",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 2,
+   "query": "Apple AirPods Pro 2",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 2,
+   "query": "Apple AirPods Pro 2",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms4",
+    "price": 907,
+    "title": "Bluetooth Headphones & Earphones",
+    "verdict": "wrong"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "note": "LLM picked a ₹907 \"airpods pro 2nd gen\" listing with no Apple brand (a copy); agent and rules said not found"
+  },
+  {
+   "product": 3,
+   "query": "OnePlus 12R",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk4",
+    "price": 33488,
+    "title": "OnePlus 12R (Iron Gray, 256 GB)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "note": "every OnePlus 12R phone listing is out of stock: LLM and rules said not found; agent picked the cheapest (₹33,488) and flagged it out of stock. Both accepted"
+  },
+  {
+   "product": 3,
+   "query": "OnePlus 12R",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 3,
+   "query": "OnePlus 12R",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 4,
+   "query": "Realme Narzo 70 Pro 5G",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk16",
+    "price": 17999,
+    "title": "realme Narzo 70 Pro 5G (Green, Glass Green, 128 GB)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "note": "every Narzo 70 Pro 5G phone is out of stock: LLM and rules said not found; agent picked ₹17,999 and flagged it out of stock. Both accepted"
+  },
+  {
+   "product": 4,
+   "query": "Realme Narzo 70 Pro 5G",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 4,
+   "query": "Realme Narzo 70 Pro 5G",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 5,
+   "query": "boAt Wave Call 2",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 5,
+   "query": "boAt Wave Call 2",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 5,
+   "query": "boAt Wave Call 2",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 6,
+   "query": "Sony WH-1000XM5",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 26990,
+    "title": "SONY WH-1000XM5 Wireless Noise Cancellation with AI Noise Reduction Bluetooth",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 26990,
+    "title": "SONY WH-1000XM5 Wireless Noise Cancellation with AI Noise Reduction Bluetooth",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 26990,
+    "title": "SONY WH-1000XM5 Wireless Noise Cancellation with AI Noise Reduction Bluetooth",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 6,
+   "query": "Sony WH-1000XM5",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 6,
+   "query": "Sony WH-1000XM5",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 7,
+   "query": "Amazfit Bip 5",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 7,
+   "query": "Amazfit Bip 5",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 7,
+   "query": "Amazfit Bip 5",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 8,
+   "query": "Logitech K380 Keyboard",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "note": "only the newer Pebble Keys 2 K380s is listed, a different model; all three said not found"
+  },
+  {
+   "product": 8,
+   "query": "Logitech K380 Keyboard",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 8,
+   "query": "Logitech K380 Keyboard",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 9,
+   "query": "Samsung 25W Travel Adapter",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 799,
+    "title": "Samsung 25 W Adaptive Fast Charging 3 A Wall Charger for Mobile",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 799,
+    "title": "Samsung 25 W Adaptive Fast Charging 3 A Wall Charger for Mobile",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 799,
+    "title": "Samsung 25 W Adaptive Fast Charging 3 A Wall Charger for Mobile",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 9,
+   "query": "Samsung 25W Travel Adapter",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 1699,
+    "title": "Samsung Original 25W Type-C Travel Adaptor Without Cable, 2024 (White)",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 1699,
+    "title": "Samsung Original 25W Type-C Travel Adaptor Without Cable, 2024 (White)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1699,
+    "title": "Samsung Original 25W Type-C Travel Adaptor Without Cable, 2024 (White)",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 9,
+   "query": "Samsung 25W Travel Adapter",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms1",
+    "price": 636,
+    "title": "Mobile Chargers",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms19",
+    "price": 327,
+    "title": "Mobile Chargers",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms1",
+    "price": 636,
+    "title": "Mobile Chargers",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 10,
+   "query": "Kindle Paperwhite",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 10,
+   "query": "Kindle Paperwhite",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 10,
+   "query": "Kindle Paperwhite",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 11,
+   "query": "Canon PG-47 Ink Cartridge",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 737,
+    "title": "Canon PG47 Ink Catridge",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 737,
+    "title": "Canon PG47 Ink Catridge",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 737,
+    "title": "Canon PG47 Ink Catridge",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 11,
+   "query": "Canon PG-47 Ink Cartridge",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 11,
+   "query": "Canon PG-47 Ink Cartridge",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 12,
+   "query": "TP-Link Archer C6 Router",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 2999,
+    "title": "TP-Link Archer C6 MU-MIMO Gigabit Wireless Router 2.4 GHz, 5 GHz 1200 Mbps Wifi Speed Dual Band Extern...",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 2999,
+    "title": "TP-Link Archer C6 MU-MIMO Gigabit Wireless Router 2.4 GHz, 5 GHz 1200 Mbps Wifi Speed Dual Band Extern...",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 2999,
+    "title": "TP-Link Archer C6 MU-MIMO Gigabit Wireless Router 2.4 GHz, 5 GHz 1200 Mbps Wifi Speed Dual Band Extern...",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 12,
+   "query": "TP-Link Archer C6 Router",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 12,
+   "query": "TP-Link Archer C6 Router",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 13,
+   "query": "Philips GC1905 Steam Iron",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 1421,
+    "title": "PHILIPS by PHILIPS GC1905 1300 W Steam Iron",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 1421,
+    "title": "PHILIPS by PHILIPS GC1905 1300 W Steam Iron",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1421,
+    "title": "PHILIPS by PHILIPS GC1905 1300 W Steam Iron",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 13,
+   "query": "Philips GC1905 Steam Iron",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 1849,
+    "title": "Philips GC1905 Blue Plastic Temperature Control Steam Iron-1440W",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 1849,
+    "title": "Philips GC1905 Blue Plastic Temperature Control Steam Iron-1440W",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1849,
+    "title": "Philips GC1905 Blue Plastic Temperature Control Steam Iron-1440W",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 13,
+   "query": "Philips GC1905 Steam Iron",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 14,
+   "query": "Bajaj Rex 500W Mixer Grinder",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 1999,
+    "title": "BAJAJ Rex 500 W Mixer Grinder",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 1999,
+    "title": "BAJAJ Rex 500 W Mixer Grinder",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1999,
+    "title": "BAJAJ Rex 500 W Mixer Grinder",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 14,
+   "query": "Bajaj Rex 500W Mixer Grinder",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 2499,
+    "title": "Bajaj Rex Ninja Series Black Stainless Steel Duracut Blades 4 Jars Wet and Dry Grinder-500W",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 2499,
+    "title": "Bajaj Rex Ninja Series Black Stainless Steel Duracut Blades 4 Jars Wet and Dry Grinder-500W",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 2499,
+    "title": "Bajaj Rex Ninja Series Black Stainless Steel Duracut Blades 4 Jars Wet and Dry Grinder-500W",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 14,
+   "query": "Bajaj Rex 500W Mixer Grinder",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 15,
+   "query": "Prestige PIC 20 Induction Cooktop",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "fk7",
+    "price": 1699,
+    "title": "Prestige 1200 W Induction Cooktop Push Button",
+    "verdict": "wrong"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "listings say only \"Prestige 1600 W Induction Cooktop Push Button\" with no model; the agent picked a 1200 W cooktop, guessing it was the PIC 20 (the PIC 20 is 1600 W)"
+  },
+  {
+   "product": 15,
+   "query": "Prestige PIC 20 Induction Cooktop",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 2330,
+    "title": "Prestige PIC 20 Neo Black Timer With User Pre Set Menu Induction Cooktop1600 W",
+    "verdict": "wrong"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my2",
+    "price": 2685,
+    "title": "Prestige Black PIC 20 WIZ Induction Cooktop 1600W With Automatic Whistle Counter",
+    "verdict": "wrong"
+   },
+   "note": "only PIC 20 variants are listed (Neo, WIZ, 20.0 Plus); LLM picked the PIC 20 Neo and rules the PIC 20 WIZ, the agent said not found (same standard as round 3, where WIZ was judged wrong)"
+  },
+  {
+   "product": 15,
+   "query": "Prestige PIC 20 Induction Cooktop",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 16,
+   "query": "Milton Duo DLX 1000 Bottle",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk7",
+    "price": 1082,
+    "title": "MILTON Duo DLX 1000 Thermosteel Water Bottle, ISI Certified, 24 Hr Hot and Cold 1000 ml Steel Flask",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk7",
+    "price": 1082,
+    "title": "MILTON Duo DLX 1000 Thermosteel Water Bottle, ISI Certified, 24 Hr Hot and Cold 1000 ml Steel Flask",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk3",
+    "price": 1091,
+    "title": "MILTON Duo DLX 1000 Thermosteel Water Bottle, ISI Certified, 24 Hr Hot and Cold 1000 ml Steel Flask",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 16,
+   "query": "Milton Duo DLX 1000 Bottle",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 1091,
+    "title": "Milton Duo DLX Silver Stainless Steel Double Wall Vacuum Flask - 1L",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my6",
+    "price": 1091,
+    "title": "Milton Green & Silver-Toned Duo DLX 1000 Thermosteel 24 Hours Hot and Cold Water Bottle 1L",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "missed"
+   },
+   "note": "\"Milton Duo DLX ... Flask - 1L\" is the Duo DLX 1000; rules missed it because the title says 1L, not 1000"
+  },
+  {
+   "product": 16,
+   "query": "Milton Duo DLX 1000 Bottle",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 17,
+   "query": "Cello Opalware Dinner Set",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk13",
+    "price": 749,
+    "title": "cello Pack of 10 Opalware Dazzle Series Girasol Crockery Set | Dishwasher Safe | Light-Weight Dinner Set",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk14",
+    "price": 749,
+    "title": "cello Pack of 10 Opalware Dazzle Series Girasol Crockery Set | Dishwasher Safe | Light-Weight Dinner Set",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1899,
+    "title": "cello Pack of 34 Opalware Dazzle Opalware Tropical Lagoon Dinner Set |Crockery Set |White Dinner Set",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 17,
+   "query": "Cello Opalware Dinner Set",
+   "site": "myntra",
+   "llm": {
+    "answer": "my18",
+    "price": 573,
+    "title": "Cello Dazzle Series Set Of 10 Blue Iris Microwave & Dishwasher Safe Opalware Dinner Set",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my18",
+    "price": 573,
+    "title": "Cello Dazzle Series Set Of 10 Blue Iris Microwave & Dishwasher Safe Opalware Dinner Set",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 2115,
+    "title": "Cello White 2026 27 Pieces Opalware Dishwasher and Microwave Safe Dinner Set of",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 17,
+   "query": "Cello Opalware Dinner Set",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 18,
+   "query": "Hawkins Contura Pressure Cooker 3 Litre",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 1589,
+    "title": "Hawkins Contura (HC30) 3 L Inner Lid Pressure Cooker",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 1589,
+    "title": "Hawkins Contura (HC30) 3 L Inner Lid Pressure Cooker",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1589,
+    "title": "Hawkins Contura (HC30) 3 L Inner Lid Pressure Cooker",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 18,
+   "query": "Hawkins Contura Pressure Cooker 3 Litre",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 1597,
+    "title": "Hawkins Contura 3 Litre Pressure Cooker (HC30)",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 1597,
+    "title": "Hawkins Contura 3 Litre Pressure Cooker (HC30)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1597,
+    "title": "Hawkins Contura 3 Litre Pressure Cooker (HC30)",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 18,
+   "query": "Hawkins Contura Pressure Cooker 3 Litre",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 19,
+   "query": "Pigeon Non Stick Tawa",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk5",
+    "price": 676,
+    "title": "Pigeon NON STICK forged flat 280 Special Tawa 27 cm diameter",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk5",
+    "price": 676,
+    "title": "Pigeon NON STICK forged flat 280 Special Tawa 27 cm diameter",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 957,
+    "title": "Pigeon Non Stick Flat-280 Tawa 26 cm diameter",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 19,
+   "query": "Pigeon Non Stick Tawa",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 19,
+   "query": "Pigeon Non Stick Tawa",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 20,
+   "query": "Wipro 9W LED Bulb",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk4",
+    "price": 115,
+    "title": "Wipro 9 W Basic Standard B22 LED Bulb",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk4",
+    "price": 115,
+    "title": "Wipro 9 W Basic Standard B22 LED Bulb",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 251,
+    "title": "Wipro 9 W Motion Sensor Standard B22 LED Bulb",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 20,
+   "query": "Wipro 9W LED Bulb",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 2190,
+    "title": "Wipro White & Blue LED Wifi Smart Bulb - 9 W",
+    "verdict": "correct"
+   },
+   "note": "only a Wipro 9 W Wi-Fi smart bulb (₹2,190): rules picked it, LLM and agent said \"different variant\". Either answer accepted"
+  },
+  {
+   "product": 20,
+   "query": "Wipro 9W LED Bulb",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 21,
+   "query": "Signoraware Lunch Box",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk10",
+    "price": 199,
+    "title": "Signoraware Slim 1 Containers Plastic Office Lunch Box",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk10",
+    "price": 199,
+    "title": "Signoraware Slim 1 Containers Plastic Office Lunch Box",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk3",
+    "price": 898,
+    "title": "Signoraware Leakproof Stainless Steel Lunch Box with Bag Tumbler for Office School College 3 Containers Stainless Steel Office Lunch Box",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 21,
+   "query": "Signoraware Lunch Box",
+   "site": "myntra",
+   "llm": {
+    "answer": "my8",
+    "price": 142,
+    "title": "SignoraWare Blue 2026 Plastic Easy to Clean Lunch Box",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my8",
+    "price": 142,
+    "title": "SignoraWare Blue 2026 Plastic Easy to Clean Lunch Box",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my2",
+    "price": 552,
+    "title": "SignoraWare Blue 2026 Stainless Steel Easy to Clean Lunch Box",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 21,
+   "query": "Signoraware Lunch Box",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms8",
+    "price": 433,
+    "title": "Classic Lunch Boxes",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms7",
+    "price": 218,
+    "title": "Classic Lunch Boxes",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms2",
+    "price": 680,
+    "title": "Wonderful Lunch Boxes",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 22,
+   "query": "Godrej Aer Pocket Air Freshener",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk10",
+    "price": 127,
+    "title": "Godrej LAVENDER BLOOM, LEMON TANGY DELIGHT Blocks AER POWER POCKET - LEMON TANGY DELIGHT & LAVENDER BLOOM",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk14",
+    "price": 127,
+    "title": "Godrej LAVENDER BLOOM, LEMON TANGY DELIGHT Blocks AER POWER POCKET - LEMON TANGY DELIGHT & LAVENDER BLOOM",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk21",
+    "price": 411,
+    "title": "Godrej Aer Power Pocket Blocks Aer Power Pocket Pocket Air Freshener Home Freshener",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 22,
+   "query": "Godrej Aer Pocket Air Freshener",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 22,
+   "query": "Godrej Aer Pocket Air Freshener",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms6",
+    "price": 69,
+    "title": "Air freshener",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms2",
+    "price": 69,
+    "title": "Air freshener",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms1",
+    "price": 297,
+    "title": "Air freshener",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 23,
+   "query": "Wrangler Men Regular Fit Jeans",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk2",
+    "price": 899,
+    "title": "Wrangler Men Regular Mid Rise Black Jeans",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk18",
+    "price": 899,
+    "title": "Wrangler Men Regular Mid Rise Blue Jeans",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk2",
+    "price": 899,
+    "title": "Wrangler Men Regular Mid Rise Black Jeans",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 23,
+   "query": "Wrangler Men Regular Fit Jeans",
+   "site": "myntra",
+   "llm": {
+    "answer": "my2",
+    "price": 3699,
+    "title": "Wrangler Men Mid-Rise Clean Look Stretchable Jeans",
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "my2",
+    "price": 3699,
+    "title": "Wrangler Men Mid-Rise Clean Look Stretchable Jeans",
+    "verdict": "unclear"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "no Wrangler jeans on the page state their fit; LLM and agent picked one with low confidence"
+  },
+  {
+   "product": 23,
+   "query": "Wrangler Men Regular Fit Jeans",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 24,
+   "query": "Peter England Men Formal Trousers",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk16",
+    "price": 683,
+    "title": "PETER ENGLAND Men Slim Fit Grey Polyester Trousers",
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "fk16",
+    "price": 683,
+    "title": "PETER ENGLAND Men Slim Fit Grey Polyester Trousers",
+    "verdict": "unclear"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "Peter England trousers listed without the word \"formal\""
+  },
+  {
+   "product": 24,
+   "query": "Peter England Men Formal Trousers",
+   "site": "myntra",
+   "llm": {
+    "answer": "my16",
+    "price": 999,
+    "title": "Peter England Men Super Mid-Rise Slim Fit Formal Trousers",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my16",
+    "price": 999,
+    "title": "Peter England Men Super Mid-Rise Slim Fit Formal Trousers",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1057,
+    "title": "Peter England Men Slim Fit Mid-Rise Formal Trousers",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 24,
+   "query": "Peter England Men Formal Trousers",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 25,
+   "query": "Van Heusen Men Formal Shirt",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk8",
+    "price": 839,
+    "title": "VAN HEUSEN Men Slim Fit Solid Formal Shirt",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk24",
+    "price": 781,
+    "title": "VAN HEUSEN Men Regular Fit Self Design Formal Shirt",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk3",
+    "price": 949,
+    "title": "VAN HEUSEN Men Slim Fit Solid Formal Shirt",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 25,
+   "query": "Van Heusen Men Formal Shirt",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 959,
+    "title": "Van Heusen Men Pure Cotton Slim Fit Micro Checked Formal Shirt",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my2",
+    "price": 959,
+    "title": "Van Heusen Men Purple Slim Fit Formal Shirt",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 959,
+    "title": "Van Heusen Men Pure Cotton Slim Fit Micro Checked Formal Shirt",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 25,
+   "query": "Van Heusen Men Formal Shirt",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 26,
+   "query": "Jockey Men Briefs Pack of 3",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk9",
+    "price": 220,
+    "title": "JOCKEY Pack of 3 8035 Super Combed Cotton Solid Men Brief",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk7",
+    "price": 379,
+    "title": "JOCKEY Pack of 3 8035 Super Combed Cotton Solid Men Brief",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 617,
+    "title": "JOCKEY Pack of 3 8037 Super Combed Cotton Solid Men Brief",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 26,
+   "query": "Jockey Men Briefs Pack of 3",
+   "site": "myntra",
+   "llm": {
+    "answer": "my4",
+    "price": 549,
+    "title": "Jockey Pack of 3 Super Combed Cotton Solid Brief With Ultrasoft Concealed Waistband-8035",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my4",
+    "price": 549,
+    "title": "Jockey Pack of 3 Super Combed Cotton Solid Brief With Ultrasoft Concealed Waistband-8035",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my10",
+    "price": 579,
+    "title": "Jockey Modern Classic Men Pack of 3 Solid PocoT Briefs 8035-0305",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 26,
+   "query": "Jockey Men Briefs Pack of 3",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 27,
+   "query": "Woodland Men Leather Boots",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk10",
+    "price": 2294,
+    "title": "WOODLAND Outdoor Durable Comfortable Everyday High Ankle Boots For Men",
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "fk11",
+    "price": 2294,
+    "title": "WOODLAND Outdoor Durable Comfortable Everyday High Ankle Boots For Men",
+    "verdict": "unclear"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "Woodland boots listed without the word \"leather\""
+  },
+  {
+   "product": 27,
+   "query": "Woodland Men Leather Boots",
+   "site": "myntra",
+   "llm": {
+    "answer": "my9",
+    "price": 2747,
+    "title": "Woodland Men Leather Mid-Top Chunky Boots",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my6",
+    "price": 2747,
+    "title": "Woodland Men Leather Mid-Top Chunky Boots",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my9",
+    "price": 2747,
+    "title": "Woodland Men Leather Mid-Top Chunky Boots",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 27,
+   "query": "Woodland Men Leather Boots",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 28,
+   "query": "Campus Men Running Shoes",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk24",
+    "price": 780,
+    "title": "CAMPUS CAMP DEAN Running Shoes For Men",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk24",
+    "price": 780,
+    "title": "CAMPUS CAMP DEAN Running Shoes For Men",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1199,
+    "title": "CAMPUS KRIVO Running Shoes For Men",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 28,
+   "query": "Campus Men Running Shoes",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 873,
+    "title": "Campus NORTH PLUS Men Lace-Up Running Shoes",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 873,
+    "title": "Campus NORTH PLUS Men Lace-Up Running Shoes",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 873,
+    "title": "Campus NORTH PLUS Men Lace-Up Running Shoes",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 28,
+   "query": "Campus Men Running Shoes",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms12",
+    "price": 1300,
+    "title": "Unique Trendy Men Sports Shoes",
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "ms12",
+    "price": 1300,
+    "title": "Unique Trendy Men Sports Shoes",
+    "verdict": "unclear"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "a Campus \"sports shoes\" listing for a running-shoe search"
+  },
+  {
+   "product": 29,
+   "query": "Sparx Men Sandals",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk17",
+    "price": 509,
+    "title": "Sparx Men SS 414 Sports Sandal",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk7",
+    "price": 566,
+    "title": "Sparx Men Sports Sandal",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 704,
+    "title": "Sparx Men Casual Sandal",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 29,
+   "query": "Sparx Men Sandals",
+   "site": "myntra",
+   "llm": {
+    "answer": "my9",
+    "price": 499,
+    "title": "Sparx Men Sandals",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my19",
+    "price": 499,
+    "title": "Sparx Men Textured Sports Sandals With Velcro Closure",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 975,
+    "title": "Sparx Men Sports Sandals",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 29,
+   "query": "Sparx Men Sandals",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms13",
+    "price": 566,
+    "title": "Unique Attractive Men Sandals",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms13",
+    "price": 566,
+    "title": "Unique Attractive Men Sandals",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms6",
+    "price": 659,
+    "title": "Latest Graceful Men Sandals",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 30,
+   "query": "Red Tape Men Sneakers",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk4",
+    "price": 773,
+    "title": "RED TAPE Stylish Everyday Comfort Sneakers For Men",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk4",
+    "price": 773,
+    "title": "RED TAPE Stylish Everyday Comfort Sneakers For Men",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk3",
+    "price": 980,
+    "title": "RED TAPE Low Cut Lifestyle Sneakers for Men in Beige Navy | Lifestyle Sneakers Sneakers For Men",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 30,
+   "query": "Red Tape Men Sneakers",
+   "site": "myntra",
+   "llm": {
+    "answer": "my8",
+    "price": 887,
+    "title": "Red Tape Men Colourblocked ETPU Sneakers",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my16",
+    "price": 787,
+    "title": "Red Tape Men Colourblocked PU Sneakers",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 937,
+    "title": "Red Tape Men Colourblocked Round Toe Lace Ups Sneakers",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 30,
+   "query": "Red Tape Men Sneakers",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 31,
+   "query": "Libas Women Kurta Set",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk8",
+    "price": 789,
+    "title": "LIBAS Women Cotton Blend Kurta Pant Set",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk10",
+    "price": 709,
+    "title": "LIBAS Women Pure Cotton Kurta Palazzo Set",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1649,
+    "title": "LIBAS Women Silk Blend Kurta Pant Dupatta Set",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 31,
+   "query": "Libas Women Kurta Set",
+   "site": "myntra",
+   "llm": {
+    "answer": "my7",
+    "price": 949,
+    "title": "Libas Bandhani Printed Round Neck Straight Kurta With Trousers & Dupatta",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my13",
+    "price": 999,
+    "title": "Libas Women Floral Printed Kurta with Trousers",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1599,
+    "title": "Extra Love By Libas Plus Size Women Bandhani Printed Regular Kurta with Trousers & Dupatta",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 31,
+   "query": "Libas Women Kurta Set",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 32,
+   "query": "Roadster Men Denim Jacket",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk4",
+    "price": 864,
+    "title": "Roadster Men Solid Denim Jacket",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk3",
+    "price": 863,
+    "title": "Roadster Men Solid Jacket",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 864,
+    "title": "Roadster Men Washed Denim Jacket",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 32,
+   "query": "Roadster Men Denim Jacket",
+   "site": "myntra",
+   "llm": {
+    "answer": "my15",
+    "price": 799,
+    "title": "Roadster Men Blue Solid Denim Jacket",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my20",
+    "price": 799,
+    "title": "Roadster Men Blue Solid Denim Jacket",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my6",
+    "price": 1080,
+    "title": "Roadster Men Olive Green Solid Denim Jacket",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 32,
+   "query": "Roadster Men Denim Jacket",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 33,
+   "query": "HRX Men Track Pants",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk13",
+    "price": 368,
+    "title": "HRX by Hrithik Roshan Men Striped Black Track Pants",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk13",
+    "price": 368,
+    "title": "HRX by Hrithik Roshan Men Striped Black Track Pants",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 585,
+    "title": "HRX by Hrithik Roshan Men Striped Black Track Pants",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 33,
+   "query": "HRX Men Track Pants",
+   "site": "myntra",
+   "llm": {
+    "answer": "my19",
+    "price": 409,
+    "title": "HRX by Hrithik Roshan Men Rapid-Dry Running Track Pants",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my14",
+    "price": 372,
+    "title": "HRX by Hrithik Roshan Men Brand Logo Printed Training Track Pants",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 648,
+    "title": "HRX by Hrithik Roshan Men Mid-Rise Track Pants",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 33,
+   "query": "HRX Men Track Pants",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 34,
+   "query": "Aurelia Women Kurta",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk15",
+    "price": 489,
+    "title": "Aurelia Floral Print Pure Cotton Straight Kurta for Women",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk15",
+    "price": 489,
+    "title": "Aurelia Floral Print Pure Cotton Straight Kurta for Women",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 599,
+    "title": "Aurelia Printed Viscose Rayon Straight Kurta for Women",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 34,
+   "query": "Aurelia Women Kurta",
+   "site": "myntra",
+   "llm": {
+    "answer": "my8",
+    "price": 720,
+    "title": "AURELIA Women Floral Printed Festive Cotton Straight Kurta",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my11",
+    "price": 678,
+    "title": "AURELIA Ethnic Motifs Printed Thread work V-Neck Straight Kurta",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 760,
+    "title": "AURELIA Women Geometric Printed Daily Straight Kurta",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 34,
+   "query": "Aurelia Women Kurta",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms11",
+    "price": 319,
+    "title": "Kurtis",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms11",
+    "price": 319,
+    "title": "Kurtis",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms7",
+    "price": 832,
+    "title": "Chitrarekha Fashionable Kurtis",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 35,
+   "query": "Casio A158WA Watch",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk1",
+    "price": 1893,
+    "title": "CASIO Vintage A158WA-1DF Black Dial Silver Stainless Steel Band Digital Watch - For Men & Women D011",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk1",
+    "price": 1893,
+    "title": "CASIO Vintage A158WA-1DF Black Dial Silver Stainless Steel Band Digital Watch - For Men & Women D011",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 1893,
+    "title": "CASIO Vintage A158WA-1DF Black Dial Silver Stainless Steel Band Digital Watch - For Men & Women D011",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 35,
+   "query": "Casio A158WA Watch",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 35,
+   "query": "Casio A158WA Watch",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 36,
+   "query": "Sonata Men Analog Watch",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk24",
+    "price": 695,
+    "title": "SONATA SF Quartz White Dial Blue Silicone Strap Analog Watch - For Men NT77141BM01,77141BM01,NU77141BM01,NU7921PP13,NT7921PP13",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk24",
+    "price": 695,
+    "title": "SONATA SF Quartz White Dial Blue Silicone Strap Analog Watch - For Men NT77141BM01,77141BM01,NU77141BM01,NU7921PP13,NT7921PP13",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk4",
+    "price": 1495,
+    "title": "SONATA EStainless Steelentials Champagne Dial Brown LeatherStrap Analog Watch - For Men NS77082YL01W,NP77082YL01W,NU77082YL01W,NU77082YL06W",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 36,
+   "query": "Sonata Men Analog Watch",
+   "site": "myntra",
+   "llm": {
+    "answer": "my14",
+    "price": 600,
+    "title": "Sonata Poze Quartz Analog With Black Dial Watch For Men - Sp70039sl01w",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my4",
+    "price": 600,
+    "title": "Sonata Poze Quartz Analog With Black Dial Watch For Men - Sp70039sl01w",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my13",
+    "price": 2095,
+    "title": "Sonata Sleek Quartz Analog With Black Dial Watch For Men - Nt7144nl01",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 36,
+   "query": "Sonata Men Analog Watch",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms2",
+    "price": 367,
+    "title": "Modern Men Analog Watches",
+    "verdict": "wrong"
+   },
+   "note": "rules picked a generic watch whose URL is stuffed with \"sonata watch 50 rupees watch\"; LLM and agent rejected it"
+  },
+  {
+   "product": 37,
+   "query": "American Tourister Backpack",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk14",
+    "price": 640,
+    "title": "AMERICAN TOURISTER 19.5 L Backpack AMT DASH SCH BAG 01 - TEAL",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk14",
+    "price": 640,
+    "title": "AMERICAN TOURISTER 19.5 L Backpack AMT DASH SCH BAG 01 - TEAL",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 999,
+    "title": "AMERICAN TOURISTER 27.5 L Laptop Backpack VALEX",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 37,
+   "query": "American Tourister Backpack",
+   "site": "myntra",
+   "llm": {
+    "answer": "my21",
+    "price": 580,
+    "title": "AMERICAN TOURISTER Wave Abstract Printed Medium Ergonomic Structured Backpacks",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my20",
+    "price": 580,
+    "title": "AMERICAN TOURISTER Wave Abstract Printed Medium Ergonomic Structured Backpacks",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 1909,
+    "title": "AMERICAN TOURISTER Bella Graphic Small Ergonomic Padded Shoulder Structured Backpacks",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 37,
+   "query": "American Tourister Backpack",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms5",
+    "price": 485,
+    "title": "Voguish Men Backpacks",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms5",
+    "price": 485,
+    "title": "Voguish Men Backpacks",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms3",
+    "price": 537,
+    "title": "Backpacks",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 38,
+   "query": "Safari Pentagon 65 cm Trolley Bag",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 38,
+   "query": "Safari Pentagon 65 cm Trolley Bag",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 38,
+   "query": "Safari Pentagon 65 cm Trolley Bag",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 39,
+   "query": "Lavie Women Handbag",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk11",
+    "price": 649,
+    "title": "LAVIE Women Grey Tote",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk23",
+    "price": 649,
+    "title": "LAVIE Women Grey Tote",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk3",
+    "price": 1299,
+    "title": "LAVIE Women Grey Handbag - Regular Size",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 39,
+   "query": "Lavie Women Handbag",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 899,
+    "title": "Lavie Women Pavo Nov Tote Handbag",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my3",
+    "price": 899,
+    "title": "Lavie Women Bottega Betty Tote Handbag",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 899,
+    "title": "Lavie Women Pavo Nov Tote Handbag",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 39,
+   "query": "Lavie Women Handbag",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms1",
+    "price": 846,
+    "title": "Lavie Women's Flavo Tote Bag (Lt Pink)",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms1",
+    "price": 846,
+    "title": "Lavie Women's Flavo Tote Bag (Lt Pink)",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms4",
+    "price": 863,
+    "title": "Ravishing Classy Women Handbags",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 40,
+   "query": "Cetaphil Gentle Skin Cleanser 125ml",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk3",
+    "price": 320,
+    "title": "Cetaphil Gentle Skin Cleanser Face Wash",
+    "verdict": "unclear"
+   },
+   "agent": {
+    "answer": "fk3",
+    "price": 320,
+    "title": "Cetaphil Gentle Skin Cleanser Face Wash",
+    "verdict": "unclear"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "unclear"
+   },
+   "note": "\"Cetaphil Gentle Skin Cleanser Face Wash\" ₹320 with no size on the page"
+  },
+  {
+   "product": 40,
+   "query": "Cetaphil Gentle Skin Cleanser 125ml",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 752,
+    "title": "Cetaphil Set of 2 Gentle Skin Cleanser - 125 ml each",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 752,
+    "title": "Cetaphil Set of 2 Gentle Skin Cleanser - 125 ml each",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 752,
+    "title": "Cetaphil Set of 2 Gentle Skin Cleanser - 125 ml each",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 40,
+   "query": "Cetaphil Gentle Skin Cleanser 125ml",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 41,
+   "query": "Dove Intense Repair Shampoo 340ml",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk11",
+    "price": 1248,
+    "title": "DOVE Intense Repair Shampoo",
+    "verdict": "wrong"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "note": "LLM picked the only Dove Intense Repair listing (₹1,248, no size; price fits a 1 L bottle, not 340 ml); agent and rules said not found"
+  },
+  {
+   "product": 41,
+   "query": "Dove Intense Repair Shampoo 340ml",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 41,
+   "query": "Dove Intense Repair Shampoo 340ml",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms1",
+    "price": 419,
+    "title": "Dove Shampoo 340Ml",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms1",
+    "price": 419,
+    "title": "Dove Shampoo 340Ml",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms1",
+    "price": 419,
+    "title": "Dove Shampoo 340Ml",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 42,
+   "query": "Plum Green Tea Face Wash",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk2",
+    "price": 179,
+    "title": "Plum Green Tea for Oily, Acne Prone Skin Face Wash",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk2",
+    "price": 179,
+    "title": "Plum Green Tea for Oily, Acne Prone Skin Face Wash",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk2",
+    "price": 179,
+    "title": "Plum Green Tea for Oily, Acne Prone Skin Face Wash",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 42,
+   "query": "Plum Green Tea Face Wash",
+   "site": "myntra",
+   "llm": {
+    "answer": "my2",
+    "price": 159,
+    "title": "Plum Green Tea Pore Cleansing Face Wash To Control Excess Oil & Fight Pimples - 50ml",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my3",
+    "price": 159,
+    "title": "Plum Green Tea Pore Cleansing Face Wash To Control Excess Oil & Fight Pimples - 50ml",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 269,
+    "title": "Plum Green Tea Pore Cleansing Gel Face Wash With Glycolic Acid To Fights Acne & Oil- 100ml",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 42,
+   "query": "Plum Green Tea Face Wash",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms3",
+    "price": 182,
+    "title": "Plum New Collections Of Facewash & Scrubs",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms3",
+    "price": 182,
+    "title": "Plum New Collections Of Facewash & Scrubs",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms1",
+    "price": 263,
+    "title": "Plum New Facewash & Scrubs",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 43,
+   "query": "Maybelline Colossal Kajal",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk11",
+    "price": 159,
+    "title": "MAYBELLINE NEW YORK The Colossal Kajal",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk11",
+    "price": 159,
+    "title": "MAYBELLINE NEW YORK The Colossal Kajal",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 243,
+    "title": "MAYBELLINE NEW YORK The Colossal Kajal",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 43,
+   "query": "Maybelline Colossal Kajal",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 125,
+    "title": "Maybelline New York Smudge Proof Colossal Kajal with Aloe Vera - Deep Black - 0.35g",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my1",
+    "price": 125,
+    "title": "Maybelline New York Smudge Proof Colossal Kajal with Aloe Vera - Deep Black - 0.35g",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 125,
+    "title": "Maybelline New York Smudge Proof Colossal Kajal with Aloe Vera - Deep Black - 0.35g",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 43,
+   "query": "Maybelline Colossal Kajal",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms1",
+    "price": 183,
+    "title": "Maybelline Eye Makeup MAYBELLINE COLOSSAL KAJAL",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms1",
+    "price": 183,
+    "title": "Maybelline Eye Makeup MAYBELLINE COLOSSAL KAJAL",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms1",
+    "price": 183,
+    "title": "Maybelline Eye Makeup MAYBELLINE COLOSSAL KAJAL",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 44,
+   "query": "Gillette Mach3 Razor",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk20",
+    "price": 181,
+    "title": "Gillette Mach3 Smoothest, Most Comfortable 3 Bladed Razor, Men",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk20",
+    "price": 181,
+    "title": "Gillette Mach3 Smoothest, Most Comfortable 3 Bladed Razor, Men",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 302,
+    "title": "Gillette Mach3, 2 Cartridge, Shaving Razor Blades for Men, Super Value Pack",
+    "verdict": "wrong"
+   },
+   "note": "rules picked a 2-cartridge refill pack, not a razor; LLM and agent picked the ₹181 Mach3 razor"
+  },
+  {
+   "product": 44,
+   "query": "Gillette Mach3 Razor",
+   "site": "myntra",
+   "llm": {
+    "answer": "my1",
+    "price": 202,
+    "title": "Gillette Mach3 Hercules New Blade Razor - 1-Pc",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my22",
+    "price": 247,
+    "title": "Gillette Men Mach 3 New Blade Razor",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my1",
+    "price": 202,
+    "title": "Gillette Mach3 Hercules New Blade Razor - 1-Pc",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 44,
+   "query": "Gillette Mach3 Razor",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms9",
+    "price": 191,
+    "title": "Gillette Mach3 Razor",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms9",
+    "price": 191,
+    "title": "Gillette Mach3 Razor",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms3",
+    "price": 228,
+    "title": "Gillette Mach3 Charcoal Razor",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 45,
+   "query": "Park Avenue Voyage Deodorant",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk4",
+    "price": 153,
+    "title": "PARK AVENUE Voyage Deodorant Spray - For Men",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk4",
+    "price": 153,
+    "title": "PARK AVENUE Voyage Deodorant Spray - For Men",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk4",
+    "price": 153,
+    "title": "PARK AVENUE Voyage Deodorant Spray - For Men",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 45,
+   "query": "Park Avenue Voyage Deodorant",
+   "site": "myntra",
+   "llm": {
+    "answer": "my23",
+    "price": 250,
+    "title": "Park Avenue Voyage Premium Body Spray for Men - 150 ml",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "my2",
+    "price": 152,
+    "title": "Park Avenue Men Mega Voyage Perfume Spray 190 ml",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "my2",
+    "price": 152,
+    "title": "Park Avenue Men Mega Voyage Perfume Spray 190 ml",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 45,
+   "query": "Park Avenue Voyage Deodorant",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms2",
+    "price": 219,
+    "title": "Deodorant & Fragrances",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms2",
+    "price": 219,
+    "title": "Deodorant & Fragrances",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms2",
+    "price": 219,
+    "title": "Deodorant & Fragrances",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 46,
+   "query": "Ikigai Book",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk6",
+    "price": 149,
+    "title": "Ikigai",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk6",
+    "price": 149,
+    "title": "Ikigai",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk2",
+    "price": 229,
+    "title": "Ikigai - Ikigai",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 46,
+   "query": "Ikigai Book",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 46,
+   "query": "Ikigai Book",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms1",
+    "price": 87,
+    "title": "Fiction Novels",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms1",
+    "price": 87,
+    "title": "Fiction Novels",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms8",
+    "price": 131,
+    "title": "Fiction Novels",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 47,
+   "query": "Rich Dad Poor Dad Book",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk22",
+    "price": 124,
+    "title": "Rich Dad Poor Dad English Book",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk22",
+    "price": 124,
+    "title": "Rich Dad Poor Dad English Book",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk22",
+    "price": 124,
+    "title": "Rich Dad Poor Dad English Book",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 47,
+   "query": "Rich Dad Poor Dad Book",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 47,
+   "query": "Rich Dad Poor Dad Book",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms3",
+    "price": 101,
+    "title": "Fiction Novels",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms3",
+    "price": 101,
+    "title": "Fiction Novels",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms2",
+    "price": 126,
+    "title": "Self-Help books",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 48,
+   "query": "LEGO Classic 10696",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 48,
+   "query": "LEGO Classic 10696",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 48,
+   "query": "LEGO Classic 10696",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 49,
+   "query": "Kore PVC Dumbbells 5kg",
+   "site": "flipkart",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 49,
+   "query": "Kore PVC Dumbbells 5kg",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 49,
+   "query": "Kore PVC Dumbbells 5kg",
+   "site": "meesho",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 50,
+   "query": "Parker Vector Pen",
+   "site": "flipkart",
+   "llm": {
+    "answer": "fk19",
+    "price": 280,
+    "title": "PARKER Vector Standard, Chrome Trim Ball Pen",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "fk17",
+    "price": 280,
+    "title": "PARKER Vector Standard Stainless Steel, Chrome Trim Ball Pen",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "fk1",
+    "price": 357,
+    "title": "PARKER Vector Time check Chrome Trim Roller Ball Pen",
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 50,
+   "query": "Parker Vector Pen",
+   "site": "myntra",
+   "llm": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "not_found",
+    "price": null,
+    "title": null,
+    "verdict": "correct"
+   }
+  },
+  {
+   "product": 50,
+   "query": "Parker Vector Pen",
+   "site": "meesho",
+   "llm": {
+    "answer": "ms6",
+    "price": 715,
+    "title": "Fuzzy Ball Pens",
+    "verdict": "correct"
+   },
+   "agent": {
+    "answer": "ms6",
+    "price": 715,
+    "title": "Fuzzy Ball Pens",
+    "verdict": "correct"
+   },
+   "rules": {
+    "answer": "ms5",
+    "price": 831,
+    "title": "Classy Ball Pens",
+    "verdict": "correct"
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk1", "confidence": "high", "reason": "Listing is the TP-Link Archer C6 MU-MIMO router; fk2 is the same model at a higher price.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra results are smart lights, vacuums, chargers and badminton rackets; no Archer C6.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho results are router wall mounts, holders and stands, which are accessories.", "caveat": ""}
+  ],
+  "summary": "Flipkart has the Archer C6 router at Rs 2999; Myntra and Meesho have no match."
+}

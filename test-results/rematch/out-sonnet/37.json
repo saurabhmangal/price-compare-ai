@@ -1,0 +1,24 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk14",
+   "confidence": "high",
+   "reason": "American Tourister 19.5 L backpack, lowest priced American Tourister.",
+   "caveat": "Smallest size; none specified in search."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my21",
+   "confidence": "high",
+   "reason": "American Tourister Wave abstract printed medium backpack, lowest priced."
+  },
+  {
+   "site": "meesho",
+   "match_id": null,
+   "confidence": "medium",
+   "reason": "American Tourister appears only in keyword text of generic listings; likely not genuine."
+  }
+ ],
+ "summary": "American Tourister backpacks found on Flipkart and Myntra."
+}

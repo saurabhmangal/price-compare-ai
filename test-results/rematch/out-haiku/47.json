@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk22", "confidence": "high", "reason": "Rich Dad Poor Dad English Book; the lowest-priced single copy on the page.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "Myntra's results are colouring, children's and activity books; no Rich Dad Poor Dad appears.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms3", "confidence": "medium", "reason": "Rich Dad Poor Dad Hindi listing; the lowest-priced single copy on Meesho at 101 rupees.", "caveat": "Hindi edition; the search named no language, so any edition counts."}
+  ],
+  "summary": "Flipkart has the cheapest single English copy, Meesho's lowest is a Hindi edition, and Myntra has no Rich Dad Poor Dad book."
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": null, "confidence": "high", "reason": "The 5 kg PVC dumbbell listings are sold under other brands such as AMAN FIT, STARX and Fit World; none is Kore.", "caveat": ""},
+    {"site": "myntra", "match_id": null, "confidence": "high", "reason": "The 5 kg PVC dumbbell listings are HackerX or other brands; none is Kore.", "caveat": ""},
+    {"site": "meesho", "match_id": "ms6", "confidence": "low", "reason": "5 kg pair of hex PVC dumbbells for home gym; the lowest-priced listing of that type.", "caveat": "Kore brand is not stated in the listing text, so the brand could not be confirmed."}
+  ],
+  "summary": "Only Meesho has a 5 kg pair of hex PVC dumbbells that could fit, with an unconfirmed brand; Flipkart and Myntra list other brands."
+}

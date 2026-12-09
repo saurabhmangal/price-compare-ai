@@ -1,0 +1,1193 @@
+{
+  "products": [],
+  "results": {
+    "0": {
+      "query": "Samsung Galaxy S24 FE",
+      "itemCount": 3,
+      "best": {
+        "title": "Samsung Galaxy Buds3 Fe With Ai - Black",
+        "price": 9023,
+        "mrp": 14999,
+        "score": 0.778
+      },
+      "top5": [
+        {
+          "title": "Samsung Galaxy Buds3 Fe With Ai - Black",
+          "price": 9023,
+          "mrp": 14999,
+          "score": 0.778
+        },
+        {
+          "title": "Samsung Unisex Galaxy Smart Watch-Ultra 2 47MM LTE",
+          "price": 48117,
+          "mrp": 69999,
+          "score": 0.711
+        },
+        {
+          "title": "Bellend Graphic Print Mobile Cover For Samsung Galaxy A10",
+          "price": 584,
+          "mrp": 899,
+          "score": 0.556
+        }
+      ],
+      "status": "match"
+    },
+    "1": {
+      "query": "Apple AirPods Pro 2",
+      "itemCount": 6,
+      "best": null,
+      "top5": [
+        {
+          "title": "Apple Airpods Pro - 3Rd Gen With Magsafe Charging Case Active Noise Cancellation Usb Type-C Charging White",
+          "price": 24191,
+          "mrp": 25900,
+          "score": 0.583
+        },
+        {
+          "title": "Apple AirPods 5 Wireless Earbuds",
+          "price": 14900,
+          "mrp": null,
+          "score": 0.417
+        },
+        {
+          "title": "Apple Mme73Hn/A 3Rd Generation Airpods With Mic And Wireless Charging Case White",
+          "price": 18605,
+          "mrp": 20900,
+          "score": 0.417
+        },
+        {
+          "title": "Apple Water-Resistant Earpods-AirPods 3rd Generation",
+          "price": 19900,
+          "mrp": null,
+          "score": 0.367
+        },
+        {
+          "title": "Noise Sound By Bose (2026)51dB Adaptive Earpods-Master Buds",
+          "price": 6199,
+          "mrp": 9999,
+          "score": 0.292
+        }
+      ],
+      "status": "no_match"
+    },
+    "2": {
+      "query": "OnePlus 12R",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "4": {
+      "query": "boAt Wave Call 2",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "Noise Pulse 2 Max Bluetooth Calling Smart Watch",
+          "price": 1349,
+          "mrp": 5999,
+          "score": 0.533
+        },
+        {
+          "title": "boAt Vivid Wave Play Smartwatch Dust and Water Resistance",
+          "price": 5391,
+          "mrp": 5990,
+          "score": 0.417
+        }
+      ],
+      "status": "no_match"
+    },
+    "5": {
+      "query": "Sony WH-1000XM5",
+      "itemCount": 5,
+      "best": {
+        "title": "Sony WH-1000XM5 Wireless NC Headphones with Mic 8 Mics Alexa Google Fast Pair Black",
+        "price": 22163,
+        "mrp": 34990,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Sony WH-1000XM5 Wireless NC Headphones with Mic 8 Mics Alexa Google Fast Pair Black",
+          "price": 22163,
+          "mrp": 34990,
+          "score": 1.0
+        },
+        {
+          "title": "Sony Wh-1000Xm5 Wireless Industry Leading Active Noise Cancelling Headphones Silver",
+          "price": 22163,
+          "mrp": 34990,
+          "score": 1.0
+        },
+        {
+          "title": "Sony Unisex Best Active Wireless Bluetooth Headphones with Mic-WH-1000XM5",
+          "price": 22163,
+          "mrp": 34990,
+          "score": 0.88
+        },
+        {
+          "title": "Sony Wh1000Xm5 Headphones",
+          "price": 22163,
+          "mrp": 34990,
+          "score": 0.6
+        },
+        {
+          "title": "Sony Wh-1000Xm6 The Best Wireless Noise Canceling Headphones",
+          "price": 31949,
+          "mrp": 49990,
+          "score": 0.6
+        }
+      ],
+      "status": "match"
+    },
+    "6": {
+      "query": "Amazfit Bip 5",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "SnapUp Horizon Pro Bluetooth Calling Smartwatch",
+          "price": 1000,
+          "mrp": 9999,
+          "score": 0.0
+        },
+        {
+          "title": "SANTA BARBARA Men Water-Resistant Analogue Watch",
+          "price": 22500,
+          "mrp": 25000,
+          "score": 0.0
+        }
+      ],
+      "status": "no_match"
+    },
+    "3": {
+      "query": "Realme Narzo 70 Pro 5G",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "match": false,
+      "note": "No exact match - only fashion results shown"
+    },
+    "7": {
+      "query": "Logitech K380 Keyboard",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "match": false,
+      "note": "No exact match - other keyboard brands only"
+    },
+    "8": {
+      "query": "Samsung 25W Travel Adapter",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "Samsung 25 W Adapter Type-C Fast Charging Zero Standby Power Consumption Gan Technology Without Cable White",
+          "price": 873,
+          "mrp": 1699,
+          "score": 0.708
+        },
+        {
+          "title": "Samsung Galaxy 45 W Travel Adaptor Without Cable Super Fast Charging 2.0 Usb Type C Pd 3.0 Smart Ic Technology",
+          "price": 1399,
+          "mrp": 2199,
+          "score": 0.708
+        }
+      ],
+      "status": "no_match"
+    },
+    "10": {
+      "query": "Canon PG-47 Ink Cartridge",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "MUJI Fountain Pen Ink Cartridges",
+          "price": 320,
+          "mrp": null,
+          "score": 0.378
+        }
+      ],
+      "status": "no_match"
+    },
+    "11": {
+      "query": "TP-Link Archer C6 Router",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "12": {
+      "query": "Philips GC1905 Steam Iron",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "Philips BHS522/00 Nourish Care Hair Straightener",
+          "price": 1887,
+          "mrp": 3145,
+          "score": 0.333
+        }
+      ],
+      "status": "no_match"
+    },
+    "13": {
+      "query": "Bajaj Rex 500W Mixer Grinder",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "Wonderchef Nutri Blend 500 Watt Mixer Grinder with 3 Unbreakable Jars",
+          "price": 3099,
+          "mrp": 6700,
+          "score": 0.536
+        }
+      ],
+      "status": "no_match"
+    },
+    "14": {
+      "query": "Prestige PIC 20 Induction Cooktop",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "Wonderchef Vista 1600W Induction Cooktop",
+          "price": 2099,
+          "mrp": 5000,
+          "score": 0.286
+        }
+      ],
+      "status": "no_match"
+    },
+    "15": {
+      "query": "Milton Duo DLX 1000 Bottle",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "MILTON Duo Dlx Thermosteel Vacuum Insulated Water Bottle 1500 ml",
+          "price": 2099,
+          "mrp": 2125,
+          "score": 0.643
+        },
+        {
+          "title": "MILTON Stainless Steel Water Bottle",
+          "price": 450,
+          "mrp": null,
+          "score": 0.357
+        }
+      ],
+      "status": "no_match"
+    },
+    "16": {
+      "query": "Cello Opalware Dinner Set",
+      "itemCount": 2,
+      "best": {
+        "title": "CELLO Set of 7 Avenger Design Kids Dinner Set",
+        "price": 1349,
+        "mrp": 1399,
+        "score": 0.778
+      },
+      "top5": [
+        {
+          "title": "CELLO Set of 7 Avenger Design Kids Dinner Set",
+          "price": 1349,
+          "mrp": 1399,
+          "score": 0.778
+        },
+        {
+          "title": "CELLO Set of 7 Moon Mates Kids Dinner Set",
+          "price": 1349,
+          "mrp": 1399,
+          "score": 0.778
+        }
+      ],
+      "status": "match"
+    },
+    "17": {
+      "query": "Hawkins Contura Pressure Cooker 3 Litre",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "BERGNER Stainless Steel 3 L Inner Lid Pressure Cooker",
+          "price": 3036,
+          "mrp": 3995,
+          "score": 0.65
+        },
+        {
+          "title": "Wonderchef Stainless Steel Outer Lid Pressure Cooker 3L",
+          "price": 1399,
+          "mrp": 2530,
+          "score": 0.469
+        }
+      ],
+      "status": "no_match"
+    },
+    "18": {
+      "query": "Pigeon Non Stick Tawa",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "PIGEON Pack of 2 Peristaltic Nipple",
+          "price": 190,
+          "mrp": null,
+          "score": 0.333
+        }
+      ],
+      "status": "no_match"
+    },
+    "19": {
+      "query": "Wipro 9W LED Bulb",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "20": {
+      "query": "Signoraware Lunch Box",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "MILTON Set of 7-Piece Microwave-Safe Lunch Boxes with Fork & Spoon",
+          "price": 1099,
+          "mrp": 1999,
+          "score": 0.486
+        }
+      ],
+      "status": "no_match"
+    },
+    "21": {
+      "query": "Godrej Aer Pocket Air Freshener",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "GSB Jade Hanging Car Air Freshener-10 ml",
+          "price": 405,
+          "mrp": 899,
+          "score": 0.309
+        }
+      ],
+      "status": "no_match"
+    },
+    "22": {
+      "query": "Wrangler Men Regular Fit Jeans",
+      "itemCount": 4,
+      "best": {
+        "title": "WRANGLER Men Mid-Wash Slim Fit Jeans",
+        "price": 2474,
+        "mrp": 4499,
+        "score": 0.818
+      },
+      "top5": [
+        {
+          "title": "WRANGLER Men Mid-Wash Slim Fit Jeans",
+          "price": 2474,
+          "mrp": 4499,
+          "score": 0.818
+        },
+        {
+          "title": "WRANGLER Men Jeans",
+          "price": 2999,
+          "mrp": null,
+          "score": 0.636
+        },
+        {
+          "title": "FLYING MACHINE Men Slim Tapered Fit Authentics Jeans",
+          "price": 1008,
+          "mrp": 2799,
+          "score": 0.545
+        },
+        {
+          "title": "WRANGLER Stretchable Ankle-Length Jeans",
+          "price": 3024,
+          "mrp": 5499,
+          "score": 0.455
+        }
+      ],
+      "status": "match"
+    },
+    "23": {
+      "query": "Peter England Men Formal Trousers",
+      "itemCount": 4,
+      "best": {
+        "title": "PETER ENGLAND Men Checked Slim Fit Formal Trousers",
+        "price": 1139,
+        "mrp": 1999,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "PETER ENGLAND Men Checked Slim Fit Formal Trousers",
+          "price": 1139,
+          "mrp": 1999,
+          "score": 1.0
+        },
+        {
+          "title": "PETER ENGLAND Men Mid-Rise Flat-Front Formal Trousers",
+          "price": 1494,
+          "mrp": 2299,
+          "score": 1.0
+        },
+        {
+          "title": "PETER ENGLAND Men Slim Fit Flat-Front Trousers",
+          "price": 828,
+          "mrp": 1799,
+          "score": 0.818
+        },
+        {
+          "title": "PETER ENGLAND Men Flat-Front Slim Fit Trousers",
+          "price": 1139,
+          "mrp": 1999,
+          "score": 0.818
+        }
+      ],
+      "status": "match"
+    },
+    "24": {
+      "query": "Van Heusen Men Formal Shirt",
+      "itemCount": 2,
+      "best": {
+        "title": "VAN HEUSEN Men Custom Fit Full Sleeves Formal Shirt",
+        "price": 1724,
+        "mrp": 2299,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "VAN HEUSEN Men Custom Fit Full Sleeves Formal Shirt",
+          "price": 1724,
+          "mrp": 2299,
+          "score": 1.0
+        },
+        {
+          "title": "VAN HEUSEN Men Custom Fit Full Sleeves Formal Shirt",
+          "price": 2474,
+          "mrp": 3299,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "25": {
+      "query": "Jockey Men Briefs Pack of 3",
+      "itemCount": 2,
+      "best": {
+        "title": "Jockey Men Pack of 3 Super Combed Cotton Solid Brief with Ultrasoft Waistband",
+        "price": 749,
+        "mrp": null,
+        "score": 0.963
+      },
+      "top5": [
+        {
+          "title": "Jockey Men Pack of 3 Super Combed Cotton Solid Brief with Ultrasoft Waistband",
+          "price": 749,
+          "mrp": null,
+          "score": 0.963
+        },
+        {
+          "title": "Jockey Pack of 3 8009 Super Combed Cotton Boxers with Ultrasoft & Durable Waistband",
+          "price": 869,
+          "mrp": null,
+          "score": 0.75
+        }
+      ],
+      "status": "match"
+    },
+    "26": {
+      "query": "Woodland Men Leather Boots",
+      "itemCount": 3,
+      "best": {
+        "title": "WOODLAND Leather Lace-Up Ankle-Length Boots",
+        "price": 2299,
+        "mrp": 5895,
+        "score": 0.778
+      },
+      "top5": [
+        {
+          "title": "WOODLAND Leather Lace-Up Ankle-Length Boots",
+          "price": 2299,
+          "mrp": 5895,
+          "score": 0.778
+        },
+        {
+          "title": "WOODLAND Men High-Top Ankle-Length Boots",
+          "price": 3847,
+          "mrp": 6995,
+          "score": 0.778
+        },
+        {
+          "title": "WOODLAND Men Round Toe Ankle-Length Boots",
+          "price": 4871,
+          "mrp": 6495,
+          "score": 0.778
+        }
+      ],
+      "status": "match"
+    },
+    "27": {
+      "query": "Campus Men Running Shoes",
+      "itemCount": 3,
+      "best": {
+        "title": "Campus Men FYBER Sports Running Shoes",
+        "price": 1290,
+        "mrp": 2999,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Campus Men FYBER Sports Running Shoes",
+          "price": 1290,
+          "mrp": 2999,
+          "score": 1.0
+        },
+        {
+          "title": "Campus Men Round-Toe Lace-Up Running Shoes",
+          "price": 1349,
+          "mrp": 2499,
+          "score": 1.0
+        },
+        {
+          "title": "Campus Men TRASKO Sports Running Shoes",
+          "price": 1862,
+          "mrp": 3799,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "28": {
+      "query": "Sparx Men Sandals",
+      "itemCount": 2,
+      "best": {
+        "title": "SPARX Men Flat Heel Sandals with Velcro Fastening",
+        "price": 698,
+        "mrp": 775,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "SPARX Men Flat Heel Sandals with Velcro Fastening",
+          "price": 698,
+          "mrp": 775,
+          "score": 1.0
+        },
+        {
+          "title": "SPARX Men Logo Print Double-Strap Sandals",
+          "price": 1044,
+          "mrp": 1099,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "29": {
+      "query": "Red Tape Men Sneakers",
+      "itemCount": 2,
+      "best": {
+        "title": "RED TAPE Men Flat Lace Fastening Sneakers",
+        "price": 966,
+        "mrp": 6899,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "RED TAPE Men Flat Lace Fastening Sneakers",
+          "price": 966,
+          "mrp": 6899,
+          "score": 1.0
+        },
+        {
+          "title": "RED TAPE Men Colourblock Lace-Up Sneakers",
+          "price": 1078,
+          "mrp": 7699,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "30": {
+      "query": "Libas Women Kurta Set",
+      "itemCount": 5,
+      "best": {
+        "title": "Gerua By Libas Women Printed 3-Piece Kurta Suit Set",
+        "price": 693,
+        "mrp": 3849,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Gerua By Libas Women Printed 3-Piece Kurta Suit Set",
+          "price": 693,
+          "mrp": 3849,
+          "score": 1.0
+        },
+        {
+          "title": "Gerua By Libas Women Printed 3-Piece A-Line Kurta Set",
+          "price": 864,
+          "mrp": 3599,
+          "score": 1.0
+        },
+        {
+          "title": "Gerua By Libas Women Graphic Print Straight Kurta Set with Dupatta",
+          "price": 931,
+          "mrp": 4049,
+          "score": 1.0
+        },
+        {
+          "title": "Gerua By Libas Women Embroidery Straight Kurta Set",
+          "price": 1196,
+          "mrp": 4599,
+          "score": 1.0
+        },
+        {
+          "title": "Janasya Women Embellished V-Neck Straight Kurta Pant Set",
+          "price": 909,
+          "mrp": 3498,
+          "score": 0.667
+        }
+      ],
+      "status": "match"
+    },
+    "31": {
+      "query": "Roadster Men Denim Jacket",
+      "itemCount": 5,
+      "best": null,
+      "top5": [
+        {
+          "title": "YOUSTA Men Regular Fit Denim Jacket with Flap Pockets",
+          "price": 650,
+          "mrp": 1299,
+          "score": 0.667
+        },
+        {
+          "title": "YOUSTA Men Relaxed Fit Denim Trucker Jacket",
+          "price": 650,
+          "mrp": 1299,
+          "score": 0.667
+        },
+        {
+          "title": "DNMX Men Washed Regular Fit Denim Jacket",
+          "price": 1274,
+          "mrp": 2499,
+          "score": 0.667
+        },
+        {
+          "title": "DIVAWALK Men Regular Fit Denim Jacket",
+          "price": 1740,
+          "mrp": 5999,
+          "score": 0.667
+        },
+        {
+          "title": "The Indian Garage Co Slim Fit Denim Trucker Jacket",
+          "price": 845,
+          "mrp": 3249,
+          "score": 0.444
+        }
+      ],
+      "status": "no_match"
+    },
+    "32": {
+      "query": "HRX Men Track Pants",
+      "itemCount": 5,
+      "best": null,
+      "top5": [
+        {
+          "title": "NEONOMAD Men Mid Rise Fixed Waist Track Pants",
+          "price": 330,
+          "mrp": 1499,
+          "score": 0.667
+        },
+        {
+          "title": "NEONOMAD Men High-Rise Straight Track Pants",
+          "price": 449,
+          "mrp": 1599,
+          "score": 0.667
+        },
+        {
+          "title": "PERFORMAX Men Track Pants with Elasticated Waist",
+          "price": 695,
+          "mrp": 799,
+          "score": 0.667
+        },
+        {
+          "title": "PERFORMAX Men Striped Mid-Rise Straight Track Pants",
+          "price": 735,
+          "mrp": 1499,
+          "score": 0.667
+        },
+        {
+          "title": "Marks & Spencer Men High-Rise Joggers with Elasticated Drawstring Waist",
+          "price": 1296,
+          "mrp": 3160,
+          "score": 0.222
+        }
+      ],
+      "status": "no_match"
+    },
+    "33": {
+      "query": "Aurelia Women Kurta",
+      "itemCount": 6,
+      "best": {
+        "title": "AURELIA Women Embroidered Straight Kurta",
+        "price": 752,
+        "mrp": 1599,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "AURELIA Women Embroidered Straight Kurta",
+          "price": 752,
+          "mrp": 1599,
+          "score": 1.0
+        },
+        {
+          "title": "AURELIA Women Printed A-Line Kurta",
+          "price": 828,
+          "mrp": 1799,
+          "score": 1.0
+        },
+        {
+          "title": "AURELIA Women Geometric Print Straight Kurta",
+          "price": 846,
+          "mrp": 1799,
+          "score": 1.0
+        },
+        {
+          "title": "AURELIA Women Floral Print Straight Kurta",
+          "price": 874,
+          "mrp": 1899,
+          "score": 1.0
+        },
+        {
+          "title": "AURELIA Women Embroidered Straight Kurta",
+          "price": 874,
+          "mrp": 1899,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "34": {
+      "query": "Casio A158WA Watch",
+      "itemCount": 5,
+      "best": null,
+      "top5": [
+        {
+          "title": "Casio Men D011 Vintage A158WA-1DF Black Digital Dial Silver Stainless Steel Band",
+          "price": 1895,
+          "mrp": null,
+          "score": 0.629
+        },
+        {
+          "title": "Casio Unisex D169 Stainless Steel Strap Digital Watch-A168WG-9WDF",
+          "price": 2795,
+          "mrp": null,
+          "score": 0.629
+        },
+        {
+          "title": "Casio Men D338 Vintage A159WA-N1DF Black Digital Dial Silver Stainless Steel Band",
+          "price": 1995,
+          "mrp": null,
+          "score": 0.429
+        },
+        {
+          "title": "Casio Men D339 Vintage A159W-N1DF Black Digital Dial Silver Stainless Steel Band",
+          "price": 1995,
+          "mrp": null,
+          "score": 0.429
+        },
+        {
+          "title": "Casio Men D131 Vintage A168WA-1WDF Black Digital Dial Silver Stainless Steel Band",
+          "price": 2695,
+          "mrp": null,
+          "score": 0.429
+        }
+      ],
+      "status": "no_match"
+    },
+    "35": {
+      "query": "Sonata Men Analog Watch",
+      "itemCount": 5,
+      "best": {
+        "title": "SONATA Men Classique Analogue Watch - NU7987SM06W",
+        "price": 796,
+        "mrp": 995,
+        "score": 0.933
+      },
+      "top5": [
+        {
+          "title": "SONATA Men Classique Analogue Watch - NU7987SM06W",
+          "price": 796,
+          "mrp": 995,
+          "score": 0.933
+        },
+        {
+          "title": "SONATA Men Analogue Watch - SP70008WL01",
+          "price": 1001,
+          "mrp": 1430,
+          "score": 0.933
+        },
+        {
+          "title": "SONATA Men Round-Dial Analog Watch- SP70088SM02W",
+          "price": 1498,
+          "mrp": 2140,
+          "score": 0.933
+        },
+        {
+          "title": "SONATA Men Festive 2.0 Water-Resistant Analog Watch-77191WL01",
+          "price": 3827,
+          "mrp": 4045,
+          "score": 0.933
+        },
+        {
+          "title": "SONATA Men Vector Water-Resistant Analogue Watch-77197WM01",
+          "price": 2204,
+          "mrp": 2295,
+          "score": 0.867
+        }
+      ],
+      "status": "match"
+    },
+    "36": {
+      "query": "American Tourister Backpack",
+      "itemCount": 5,
+      "best": {
+        "title": "AMERICAN TOURISTER Aleo 3.0 School Backpack",
+        "price": 919,
+        "mrp": 1850,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "AMERICAN TOURISTER Aleo 3.0 School Backpack",
+          "price": 919,
+          "mrp": 1850,
+          "score": 1.0
+        },
+        {
+          "title": "AMERICAN TOURISTER Women Bella 3.0 Backpack",
+          "price": 1178,
+          "mrp": 2150,
+          "score": 1.0
+        },
+        {
+          "title": "AMERICAN TOURISTER Men 17 Sigma 3.0 Laptop Backpack",
+          "price": 1920,
+          "mrp": 3000,
+          "score": 1.0
+        },
+        {
+          "title": "ARISTOCRAT Unisex Lava Laptop Compatible Backpack for Office Use - 25L",
+          "price": 383,
+          "mrp": 1849,
+          "score": 0.286
+        },
+        {
+          "title": "Skybags Unisex Kids Printed Backpack",
+          "price": 449,
+          "mrp": 1599,
+          "score": 0.286
+        }
+      ],
+      "status": "match"
+    },
+    "37": {
+      "query": "Safari Pentagon 65 cm Trolley Bag",
+      "itemCount": 4,
+      "best": null,
+      "top5": [
+        {
+          "title": "SAFARI Unisex Trolley Bag with TSA Lock - M",
+          "price": 2499,
+          "mrp": 11999,
+          "score": 0.525
+        },
+        {
+          "title": "SAFARI Unisex Hold-All Premium Top-Open Trolley Bag - M",
+          "price": 8999,
+          "mrp": 12799,
+          "score": 0.525
+        },
+        {
+          "title": "SAFARI Unisex Trolley Bag with Combination Zipper Lock",
+          "price": 2530,
+          "mrp": 10999,
+          "score": 0.438
+        },
+        {
+          "title": "SAFARI Unisex Hold-All Premium Top-Open Trolley Bag - L",
+          "price": 9999,
+          "mrp": 14099,
+          "score": 0.438
+        }
+      ],
+      "status": "no_match"
+    },
+    "38": {
+      "query": "Lavie Women Handbag",
+      "itemCount": 5,
+      "best": {
+        "title": "Lavie Women Vincy Foldable Tote Handbag",
+        "price": 999,
+        "mrp": 2999,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Lavie Women Vincy Foldable Tote Handbag",
+          "price": 999,
+          "mrp": 2999,
+          "score": 1.0
+        },
+        {
+          "title": "LAVIE SIGNATURE Women Maryland Colourblock 13 Laptop Tote Handbag",
+          "price": 1999,
+          "mrp": 4999,
+          "score": 1.0
+        },
+        {
+          "title": "Lavie Luxe Women Cobs25 Medium Satchel Bag",
+          "price": 2399,
+          "mrp": 4799,
+          "score": 0.914
+        },
+        {
+          "title": "Lavie Luxe Women Mono Marsh 25 Satchel",
+          "price": 1749,
+          "mrp": 3499,
+          "score": 0.714
+        },
+        {
+          "title": "Dune London Women Delighto Sling Bag with Detachable Strap",
+          "price": 5500,
+          "mrp": 11000,
+          "score": 0.486
+        }
+      ],
+      "status": "match"
+    },
+    "39": {
+      "query": "Cetaphil Gentle Skin Cleanser 125ml",
+      "itemCount": 5,
+      "best": {
+        "title": "CETAPHIL Set of 2 Oily Skin Cleanser + SPF 50 Light Gel Combo",
+        "price": 2048,
+        "mrp": null,
+        "score": 0.75
+      },
+      "top5": [
+        {
+          "title": "CETAPHIL Set of 2 Oily Skin Cleanser + SPF 50 Light Gel Combo",
+          "price": 2048,
+          "mrp": null,
+          "score": 0.75
+        },
+        {
+          "title": "CETAPHIL Gentle Skin Cleanser",
+          "price": 199,
+          "mrp": 219,
+          "score": 0.643
+        },
+        {
+          "title": "CETAPHIL Gentle Skin Cleanser",
+          "price": 381,
+          "mrp": 459,
+          "score": 0.643
+        },
+        {
+          "title": "CETAPHIL Oily Skin Cleanser",
+          "price": 622,
+          "mrp": 749,
+          "score": 0.5
+        },
+        {
+          "title": "CETAPHIL Oily Skin Cleanser + SPF 50 Light Gel Combo",
+          "price": 1498,
+          "mrp": null,
+          "score": 0.5
+        }
+      ],
+      "status": "match"
+    },
+    "40": {
+      "query": "Dove Intense Repair Shampoo 340ml",
+      "itemCount": 3,
+      "best": null,
+      "top5": [
+        {
+          "title": "DOVE Intense Repair Shampoo",
+          "price": 326,
+          "mrp": 435,
+          "score": 0.643
+        },
+        {
+          "title": "DOVE Daily Shine Shampoo (80 ml)",
+          "price": 60,
+          "mrp": null,
+          "score": 0.607
+        },
+        {
+          "title": "DOVE Dandruff Clean Shampoo",
+          "price": 326,
+          "mrp": 435,
+          "score": 0.357
+        }
+      ],
+      "status": "no_match"
+    },
+    "41": {
+      "query": "Plum Green Tea Face Wash",
+      "itemCount": 4,
+      "best": {
+        "title": "Plum Green Tea Pore Cleansing Face Wash",
+        "price": 179,
+        "mrp": 199,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Plum Green Tea Pore Cleansing Face Wash",
+          "price": 179,
+          "mrp": 199,
+          "score": 1.0
+        },
+        {
+          "title": "Plum Green Tea Pore Cleansing Acne Face Wash",
+          "price": 281,
+          "mrp": 296,
+          "score": 1.0
+        },
+        {
+          "title": "Plum Green Tea Super Clarifying Face Wash",
+          "price": 310,
+          "mrp": 326,
+          "score": 1.0
+        },
+        {
+          "title": "Plum Green Tea Pore Cleansing Gel Face Wash with Glycolic Acid Fights Acne & Oil Clear Skin",
+          "price": 342,
+          "mrp": 360,
+          "score": 1.0
+        }
+      ],
+      "status": "match"
+    },
+    "42": {
+      "query": "Maybelline Colossal Kajal",
+      "itemCount": 4,
+      "best": {
+        "title": "Maybelline New York Colossal Kajal - Black",
+        "price": 220,
+        "mrp": null,
+        "score": 1.0
+      },
+      "top5": [
+        {
+          "title": "Maybelline New York Colossal Kajal - Black",
+          "price": 220,
+          "mrp": null,
+          "score": 1.0
+        },
+        {
+          "title": "Maybelline New York Colossal Bold Eyeliner - Black",
+          "price": 255,
+          "mrp": 319,
+          "score": 0.714
+        },
+        {
+          "title": "Maybelline New York New York Lasting Drama Gel Eyeliner 2.5 gm",
+          "price": 390,
+          "mrp": 650,
+          "score": 0.429
+        },
+        {
+          "title": "Maybelline New York Tattoo Smokey Kohl Gel Pencil - Smokey Black",
+          "price": 422,
+          "mrp": 649,
+          "score": 0.429
+        }
+      ],
+      "status": "match"
+    },
+    "43": {
+      "query": "Gillette Mach3 Razor",
+      "itemCount": 1,
+      "best": null,
+      "top5": [
+        {
+          "title": "GILLETTE Pack of 2 Manual Shaving Razor Blades Cartridges",
+          "price": 319,
+          "mrp": 425,
+          "score": 0.714
+        }
+      ],
+      "status": "no_match"
+    },
+    "44": {
+      "query": "Park Avenue Voyage Deodorant",
+      "itemCount": 2,
+      "best": null,
+      "top5": [
+        {
+          "title": "NAUTICA Men Voyage All Over Body Spray",
+          "price": 1330,
+          "mrp": 1900,
+          "score": 0.222
+        },
+        {
+          "title": "NAUTICA Men Midnight Voyage Body Spray",
+          "price": 1330,
+          "mrp": 1900,
+          "score": 0.222
+        }
+      ],
+      "status": "no_match"
+    },
+    "45": {
+      "query": "Ikigai Book",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "46": {
+      "query": "Rich Dad Poor Dad Book",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "47": {
+      "query": "LEGO Classic 10696",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "48": {
+      "query": "Kore PVC Dumbbells 5kg",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "49": {
+      "query": "Parker Vector Pen",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    },
+    "9": {
+      "query": "Kindle Paperwhite",
+      "itemCount": 0,
+      "best": null,
+      "top5": [],
+      "status": "no_match"
+    }
+  }
+}

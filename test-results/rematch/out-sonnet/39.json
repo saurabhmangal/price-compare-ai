@@ -1,0 +1,25 @@
+{
+ "sites": [
+  {
+   "site": "flipkart",
+   "match_id": "fk11",
+   "confidence": "medium",
+   "reason": "Lavie women's grey tote, lowest priced Lavie women's bag.",
+   "caveat": "Listed as tote, not labelled handbag."
+  },
+  {
+   "site": "myntra",
+   "match_id": "my1",
+   "confidence": "high",
+   "reason": "Lavie Women Pavo Nov Tote Handbag, lowest-priced listing titled handbag."
+  },
+  {
+   "site": "meesho",
+   "match_id": "ms1",
+   "confidence": "medium",
+   "reason": "Genuine Lavie Flavo tote, lowest priced Lavie listing.",
+   "caveat": "Listed as tote bag, not labelled handbag."
+  }
+ ],
+ "summary": "Lavie women's handbags found on all three sites."
+}

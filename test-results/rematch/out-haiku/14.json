@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk1", "confidence": "high", "reason": "Listing is the BAJAJ Rex 500 W mixer grinder; fk2 is a Rex Neo variant, not the same model.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "medium", "reason": "Titled Bajaj Rex in the Ninja Series line, 500 W with four jars; the only Rex listing.", "caveat": "Ninja Series sub-line is named in the title; the search did not name a line, so it is counted."},
+    {"site": "meesho", "match_id": null, "confidence": "medium", "reason": "The only Bajaj listing is a Ninja Series Grace model, not Rex; other items are other brands.", "caveat": ""}
+  ],
+  "summary": "Bajaj Rex 500 W is on Flipkart and Myntra (Myntra as a Ninja Series listing); Meesho has no match."
+}

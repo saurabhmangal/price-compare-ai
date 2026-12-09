@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk1", "confidence": "high", "reason": "Same model, Philips GC1905 steam iron; the lowest-priced matching listing on Flipkart.", "caveat": ""},
+    {"site": "myntra", "match_id": "my1", "confidence": "high", "reason": "Same model, Philips GC1905 steam iron; the only matching listing on Myntra.", "caveat": "Listed as 1440 W; the Flipkart listings say 1300 W. The search named no wattage."},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "Meesho results are steam press shoe covers and other accessories, not the GC1905 iron.", "caveat": ""}
+  ],
+  "summary": "Philips GC1905 steam iron is on Flipkart and Myntra; Meesho has no match."
+}

@@ -1,0 +1,8 @@
+{
+  "sites": [
+    {"site": "flipkart", "match_id": "fk16", "confidence": "medium", "reason": "Peter England Slim Fit grey trousers at ₹683, the lowest Peter England listing on Flipkart.", "caveat": "Listing says slim fit trousers; the formal wording is not confirmed."},
+    {"site": "myntra", "match_id": "my16", "confidence": "high", "reason": "Peter England Super Mid-Rise Slim Fit Formal Trousers at ₹999, the lowest formal Peter England listing.", "caveat": ""},
+    {"site": "meesho", "match_id": null, "confidence": "high", "reason": "No Peter England listing appears on Meesho; the trousers shown are unbranded.", "caveat": ""}
+  ],
+  "summary": "Matched Peter England formal trousers on Myntra and, with lower confidence, on Flipkart; Meesho has none."
+}
