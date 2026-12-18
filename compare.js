@@ -335,11 +335,19 @@ async function renderToday() {
 
 // ------------------------------------------------------------------ helper / errors
 function showSetup(err) {
+  if (err.api) {
+    renderSummary([el('h2', { text: 'API key needed' }), el('p', { text: err.text || String(err) }),
+      el('p', null, el('a', { href: 'options.html', text: 'Open Settings → Connection' }), ' to paste your key.')]);
+    setRunState('Not connected', 'error');
+    log(err.text || String(err), 'err');
+    return;
+  }
   const steps = el('ol', { class: 'steps' },
     el('li', null, 'Install Claude Code and sign in once: run ', el('code', { text: 'claude' }), ' in a terminal.'),
     el('li', null, 'Open the extension folder\'s ', el('code', { text: 'host' }), ' folder and run ',
       el('code', { text: 'install.sh' }), ' (macOS / Linux) or ', el('code', { text: 'install.bat' }), ' (Windows).'),
-    el('li', null, 'Come back and press Compare again.'));
+    el('li', null, 'Come back and press Compare again.'),
+    el('li', null, 'No Claude Code? Paste your own Anthropic or Gemini API key in ', el('a', { href: 'options.html', text: 'Settings' }), ' instead.'));
   renderSummary([el('h2', { text: 'Claude is not connected' }), el('p', { text: err.text || String(err) }), steps,
     el('p', null, el('a', { href: 'options.html', text: 'Open Settings to check the connection' }))]);
   setRunState('Not connected', 'error');
@@ -355,6 +363,7 @@ function describeFailure(done) {
   if (r.subtype === 'error_max_budget_usd') return 'Stopped at the per-search budget (' + usd(S.mode === 'llm' ? S.settings.llmBudgetUsd : S.settings.agentBudgetUsd) + ').';
   if (r.is_error) {
     const t = String(r.result || r.subtype || 'error');
+    if (S.useApi) return t;
     if (/log ?in|not logged|authenticat|api key/i.test(t)) return 'Claude CLI is not signed in: ' + t.slice(0, 200) + ' — run `claude` in a terminal and sign in.';
     return 'Claude reported an error: ' + t.slice(0, 300);
   }
@@ -376,7 +385,7 @@ function onEvent(ev) {
   if (!ev) return;
   if (ev.kind === 'system' && ev.subtype === 'init') {
     S.initModel = ev.model;
-    log('Claude Code ' + (ev.claude_code_version || '') + ' started · model ' + ev.model);
+    log(ev.api ? (ev.api === 'gemini' ? 'Gemini' : 'Anthropic') + ' API call started · model ' + ev.model : 'Claude Code ' + (ev.claude_code_version || '') + ' started · model ' + ev.model);
     renderMeta({ model: ev.model });
     for (const m of ev.mcp_servers || []) {
       if (m.status !== 'connected') log('Browser tools server: ' + m.status, 'err');
@@ -554,11 +563,11 @@ async function runLlm() {
   for (const s of usable) sitesRaw[s] = S.raw[s];
   const { prompt, idMap } = PCPrompts.buildLlmPrompt(S.query, sitesRaw, S.settings.listingsPerSite);
   Object.assign(S.idMap, idMap);
-  log('Sending ' + Object.keys(idMap).length + ' listings to Claude (' + (S.modelOverride || S.settings.llmModel) + ')');
+  log('Sending ' + Object.keys(idMap).length + ' listings to ' + (S.useApi ? PCApi.resolve(S.settings, S.modelOverride || S.settings.llmModel).model : 'Claude (' + (S.modelOverride || S.settings.llmModel) + ')'));
   for (const s of usable) setPhase(s, 'thinking', (S.raw[s].items || []).length + ' listings read · Claude is choosing…');
 
   // 4. v2: stream the reply, check it against the schema, and retry once with the validator's errors
-  const cliSchema = S.settings.jsonMode === 'cli';
+  const cliSchema = S.settings.jsonMode === 'cli' && !S.useApi;
   const runs = [];
   let attemptPrompt = prompt, out = null;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -573,6 +582,7 @@ async function runLlm() {
     runs.push(done);
     if (done.cancelled || !done.result || done.result.is_error) break;
     const r = done.result;
+    if (r.truncated) log('The reply hit the output limit and was cut off; the validator will reject it.', 'warn');
     let text = r.structured_output ? JSON.stringify(r.structured_output) : String(r.result || '');
     if (!S.stream.text && text) S.stream.text = text;           // no partial messages: show the whole reply at once
     if (attempt === 1 && S.settings.testBreakFirstReply && !S.test) {
@@ -772,9 +782,20 @@ async function start(query, mode) {
     return;
   }
 
-  // Rules mode does not need Claude CLI
+  // Rules mode needs no AI. LLM pick reaches the model either through Claude Code on this computer (local helper)
+  // or, v2.2, directly with the user's own Anthropic / Gemini API key (api.js).
+  S.useApi = mode === 'llm' && (S.settings.provider === 'anthropic' || S.settings.provider === 'gemini' || /^gemini/i.test(S.modelOverride || ''));
+  if (mode === 'agent' && S.settings.provider !== 'cli') {
+    renderSummary([el('h2', { text: 'Agent mode needs Claude Code' }),
+      el('p', { text: 'Agent mode lets Claude drive the searches with tools, which runs through Claude Code on this computer. ' +
+        'With an API key, use LLM pick (or Rules).' }),
+      el('p', null, el('a', { href: 'options.html', text: 'Open Settings' }))]);
+    setRunState('Not available', 'error');
+    await reportTest('helper_error', 'Agent mode needs Claude Code');
+    return;
+  }
   if (mode !== 'rules') {
-    S.bridge = new ClaudeBridge();
+    S.bridge = S.useApi ? new PCApi.ApiBridge(S.settings, S.modelOverride || S.settings.llmModel) : new ClaudeBridge();
     setRunState('Connecting…');
     try {
       S.hello = await S.bridge.hello(S.settings.claudePath);
@@ -783,7 +804,11 @@ async function start(query, mode) {
       await reportTest('helper_error', e.text || String(e));
       return;
     }
-    if (S.hello.error) { showSetup({ text: S.hello.error }); await reportTest('helper_error', S.hello.error); return; }
+    if (S.hello.error) { showSetup({ text: S.hello.error, api: S.useApi }); await reportTest('helper_error', S.hello.error); return; }
+    if (S.useApi) {
+      const r = PCApi.resolve(S.settings, S.modelOverride || S.settings.llmModel);
+      log('Using the ' + (r.provider === 'gemini' ? 'Gemini' : 'Anthropic') + ' API with your key · model ' + r.model);
+    }
     if (S.hello.auth && S.hello.auth.loggedIn === false && !S.settings.bare) {
       log('The Claude CLI reports it is not signed in; the run will fail unless an API key is set.', 'warn');
     }

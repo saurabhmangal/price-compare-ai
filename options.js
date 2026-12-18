@@ -85,10 +85,35 @@ document.addEventListener('change', async (e) => {
     v = parseFloat(v);
     if (!isFinite(v) || v < 0) { fill(); return; }
   }
-  if (key === 'claudePath') v = String(v).trim();
+  if (key === 'claudePath' || /ApiKey$|ModelName$/.test(key)) v = String(v).trim();
   await PCAI.saveSettings({ [key]: v });
   flash();
 });
+
+// v2.2: show the key fields for the chosen connection; the Claude Code panel only matters for 'cli' and Agent mode
+async function showProvider() {
+  const s = await PCAI.getSettings();
+  for (const d of document.querySelectorAll('.apiOnly')) d.hidden = !d.dataset.for.split(' ').includes(s.provider);
+  const st = $('#provState');
+  const key = s.provider === 'anthropic' ? s.anthropicApiKey : s.provider === 'gemini' ? s.geminiApiKey : null;
+  st.className = 'state' + (s.provider === 'cli' ? '' : key ? ' ok' : ' missing');
+  st.textContent = s.provider === 'cli' ? 'Claude Code' : key ? 'Key saved' : 'No key yet';
+}
+document.addEventListener('change', (e) => { if (['provider', 'anthropicApiKey', 'geminiApiKey'].includes(e.target.dataset.key)) setTimeout(showProvider, 50); });
+$('#checkKey').addEventListener('click', async () => {
+  const s = await PCAI.getSettings();
+  const out = $('#keyResult');
+  out.textContent = 'Checking…';
+  try {
+    const r = await PCApi.checkKey(s, s.provider);
+    out.textContent = r.text;
+    out.style.color = r.ok ? '#067647' : '#b42318';
+  } catch (e) {
+    out.textContent = 'Could not reach the API: ' + (e.message || e);
+    out.style.color = '#b42318';
+  }
+});
+showProvider();
 
 $('#recheck').addEventListener('click', check);
 $('#reset').addEventListener('click', async () => {

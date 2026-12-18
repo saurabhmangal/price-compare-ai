@@ -21,7 +21,13 @@
     testBreakFirstReply: false,  // demo/test only: spoil the first reply so the validator rejects it and the retry runs
     // v2.1
     rulesFirst: true,            // LLM pick: take the Rules answer where Rules is sure, ask Claude only about the other sites
-    cheapestSeller: true         // show a cheaper listing of exactly the same product on the same site, if there is one
+    cheapestSeller: true,        // show a cheaper listing of exactly the same product on the same site, if there is one
+    // v2.2: how LLM pick reaches the model
+    provider: 'cli',             // 'cli' = Claude Code on this computer (local helper); 'anthropic' / 'gemini' = your own API key
+    anthropicApiKey: '', geminiApiKey: '',   // kept in chrome.storage.local on this computer only
+    geminiModelName: 'gemini-flash-latest',
+    geminiPriceIn: 1.5, geminiPriceOut: 9,   // USD per million tokens, for the cost estimate; check Google's price page
+    apiBaseUrl: ''               // tests only: send API calls to a stand-in server
   };
 
   const MODELS = [

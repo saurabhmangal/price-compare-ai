@@ -13,6 +13,34 @@
     <nav class="links"><a href="aitest.html">Accuracy test</a><a href="compare.html">Compare</a><a href="usage.html">Usage &amp; cost</a></nav>
   </header>
   <main class="wrap">
+    <section class="panel" id="provider">
+      <header><h3>How LLM pick reaches the AI model</h3><span id="provState" class="state"></span></header>
+      <div class="row"><label>Connection</label>
+        <select data-key="provider">
+          <option value="cli">Claude Code on this computer (local helper, your Claude plan or key)</option>
+          <option value="anthropic">My Anthropic API key (Claude Haiku / Sonnet)</option>
+          <option value="gemini">My Google Gemini API key (Gemini Flash)</option>
+        </select></div>
+      <div class="apiOnly" data-for="anthropic">
+        <div class="row"><label>Anthropic API key</label><input type="password" data-key="anthropicApiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" size="44"></div>
+        <p class="note">Get one at console.anthropic.com → API keys. LLM pick uses the model chosen under Models (Haiku by default):
+          about $0.10 / $0.50 per million input / output tokens for Haiku 5.5, $2 / $10 for Sonnet 5.5.</p>
+      </div>
+      <div class="apiOnly" data-for="gemini">
+        <div class="row"><label>Gemini API key</label><input type="password" data-key="geminiApiKey" autocomplete="off" spellcheck="false" placeholder="AIza…" size="44"></div>
+        <div class="row"><label>Gemini model</label><input type="text" data-key="geminiModelName" spellcheck="false" size="26"></div>
+        <div class="row"><label>Price for the cost estimate (USD per 1M tokens)</label>
+          <span>in <input type="number" data-key="geminiPriceIn" data-num min="0" step="0.01" style="width:6em">
+          out <input type="number" data-key="geminiPriceOut" data-num min="0" step="0.01" style="width:6em"></span></div>
+        <p class="note">Get a key at aistudio.google.com → Get API key. Prices change, so check Google's Gemini API pricing page and enter the paid-tier text rates for your model.</p>
+      </div>
+      <div class="apiOnly" data-for="anthropic gemini">
+        <button id="checkKey" type="button" class="ghost">Check key</button> <span id="keyResult" class="note"></span>
+        <p class="note">The key is saved only in this browser profile (chrome.storage.local), never synced, and sent only to
+          the provider's own API. Replies stream in as they are written. Agent mode still needs Claude Code; LLM pick and Rules work with a key alone.</p>
+      </div>
+    </section>
+
     <section class="panel" id="conn">
       <header><h3>Connection to Claude</h3><span id="connState" class="state">Checking…</span></header>
       <dl id="connInfo" class="kv"></dl>
@@ -97,13 +125,14 @@
         <input id="claudePath" data-key="claudePath" placeholder="/Users/you/.local/bin/claude"></div>
       <p class="note">Every run uses: <code>claude -p --output-format stream-json --tools "" --permission-mode dontAsk --no-session-persistence</code>.
         Claude gets no shell, file or web tools. In agent mode it gets only this extension's three browser tools
-        (search a site, open a listing, submit the answer), which work only on Flipkart, Myntra and Meesho.</p>
+        (search a site, open a listing, submit the answer), which work on Flipkart, Myntra, Meesho and Ajio.</p>
       <button id="reset" type="button" class="ghost">Reset all settings</button>
     </section>
     <p id="saved" class="saved" hidden>Saved</p>
   </main>
   <script src="shared.js"></script>
   <script src="claude.js"></script>
+  <script src="api.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

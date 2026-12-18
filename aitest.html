@@ -19,62 +19,18 @@
         Progress is saved after every product, so the test resumes after a browser restart. If Claude reports a usage or rate
         limit, the test waits until the limit resets (or backs off 2 → 60 minutes) and retries the same product.</p>
       <div class="grid2">
-        <label>Products (one per line, optional “| category”)<textarea id="products" rows="9" spellcheck="false">Samsung Galaxy S24 FE | Electronics
-Apple AirPods Pro 2 | Electronics
-OnePlus 12R | Electronics
-Realme Narzo 70 Pro 5G | Electronics
-boAt Wave Call 2 | Electronics
-Sony WH-1000XM5 | Electronics
-Amazfit Bip 5 | Electronics
-Logitech K380 Keyboard | Electronics
-Samsung 25W Travel Adapter | Electronics
-Kindle Paperwhite | Electronics
-Canon PG-47 Ink Cartridge | Electronics
-TP-Link Archer C6 Router | Electronics
-Philips GC1905 Steam Iron | Home & Kitchen
-Bajaj Rex 500W Mixer Grinder | Home & Kitchen
-Prestige PIC 20 Induction Cooktop | Home & Kitchen
-Milton Duo DLX 1000 Bottle | Home & Kitchen
-Cello Opalware Dinner Set | Home & Kitchen
-Hawkins Contura Pressure Cooker 3 Litre | Home & Kitchen
-Pigeon Non Stick Tawa | Home & Kitchen
-Wipro 9W LED Bulb | Home & Kitchen
-Signoraware Lunch Box | Home & Kitchen
-Godrej Aer Pocket Air Freshener | Home & Kitchen
-Wrangler Men Regular Fit Jeans | Fashion
-Peter England Men Formal Trousers | Fashion
-Van Heusen Men Formal Shirt | Fashion
-Jockey Men Briefs Pack of 3 | Fashion
-Woodland Men Leather Boots | Footwear
-Campus Men Running Shoes | Footwear
-Sparx Men Sandals | Footwear
-Red Tape Men Sneakers | Footwear
-Libas Women Kurta Set | Fashion
-Roadster Men Denim Jacket | Fashion
-HRX Men Track Pants | Fashion
+        <label>Products (one per line, optional “| category”)<textarea id="products" rows="9" spellcheck="false">Sparx Men Sandals | Footwear
 Aurelia Women Kurta | Fashion
-Casio A158WA Watch | Accessories
-Sonata Men Analog Watch | Accessories
 American Tourister Backpack | Bags
-Safari Pentagon 65 cm Trolley Bag | Bags
 Lavie Women Handbag | Bags
-Cetaphil Gentle Skin Cleanser 125ml | Beauty
-Dove Intense Repair Shampoo 340ml | Beauty
-Plum Green Tea Face Wash | Beauty
-Maybelline Colossal Kajal | Beauty
-Gillette Mach3 Razor | Personal care
-Park Avenue Voyage Deodorant | Personal care
-Ikigai Book | Books
-Rich Dad Poor Dad Book | Books
-LEGO Classic 10696 | Toys
-Kore PVC Dumbbells 5kg | Sports
-Parker Vector Pen | Stationery</textarea></label>
+Plum Green Tea Face Wash | Beauty</textarea></label>
         <div class="opts">
+          <p class="note">Default: 5 products that the 8 Dec test found on all four sites. <button id="load50" type="button" class="ghost">Use the 50-product set</button> <button id="load5" type="button" class="ghost">Use the 5-product set</button></p>
           <label><input type="checkbox" id="mLlm" checked> LLM pick mode</label>
           <label>LLM pick models <input type="text" id="llmModels" value="haiku, sonnet" size="18"></label>
           <label title="Leave off to compare models on every site"><input type="checkbox" id="rulesFirst"> Rules first</label>
           <label><input type="checkbox" id="mAgent"> Agent mode</label>
-          <label>Agent on the first <input type="number" id="agentN" min="1" value="50"> products</label>
+          <label>Agent on the first <input type="number" id="agentN" min="1" value="5"> products</label>
           <label>Pause between searches <input type="number" id="delay" min="0" value="4"> s</label>
           <label>Stop the test at <input type="number" id="budget" min="0.5" step="0.5" value="10"> USD (CLI estimate)</label>
           <p class="note">The usual per-search limits from Settings still apply; the daily limit does not.
@@ -99,6 +55,7 @@ Parker Vector Pen | Stationery</textarea></label>
   </main>
   <script src="shared.js"></script>
   <script src="claude.js"></script>
+  <script src="api.js"></script>
   <script src="aitest.js"></script>
 </body>
 </html>

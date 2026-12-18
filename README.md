@@ -58,6 +58,16 @@ site answers, using the listings Claude saw, without spending tokens):
 Both new options are in Settings → *Matching (v2.1)*. The Accuracy test page has a *Rules first* box. Leave it
 off when you compare two models, so each model answers every site.
 
+### Version 2.2: your own API key, and a 5-product test
+
+- **Bring your own key.** Anyone can use LLM pick with their own **Anthropic** (Claude Haiku / Sonnet) or **Google Gemini**
+  (Gemini Flash) API key, set in Settings. `api.js` calls the Messages API / `streamGenerateContent` directly from the
+  extension with `stream: true`, so the JSON appears token by token in the *Live reply* panel; the same schema check and
+  one retry apply. Cost is worked out from the token counts the API returns. Agent mode still runs through Claude Code.
+- **5-product test set.** The Accuracy test page now starts with 5 products that the 8 Dec test found on all four sites
+  (Sparx sandals, Aurelia kurta, American Tourister backpack, Lavie handbag, Plum face wash). The 50-product set is one
+  click away. Models can be mixed, e.g. `haiku, gemini-flash-latest`.
+
 Settings → *Reply format (v2)* lets you switch to the CLI's own `--json-schema` mode (the reply is still validated here),
 turn streaming off, or spoil the first reply on purpose to watch the retry happen.
 Version 2 works with the version 1 helper too, but then the reply appears only when it is complete; run the installer
@@ -116,7 +126,16 @@ extension shows that listing's own price.
 
 ## Setup for the AI modes
 
-Not needed for Rules mode.
+Not needed for Rules mode. There are two ways to reach the model:
+
+**A. Your own API key (simplest; LLM pick only).** Load the extension (step 3 below), open **Settings → How LLM pick
+reaches the AI model**, choose *My Anthropic API key* or *My Google Gemini API key*, paste the key and press **Check key**
+(a free call that only lists models). No Python, helper or Claude Code is needed. Replies stream straight from the API.
+Get a key at console.anthropic.com (Claude Haiku 5.5: about $0.10 / $0.50 per million input / output tokens) or
+aistudio.google.com (Gemini Flash; enter its current price in Settings for the cost estimate). The key stays in this
+Chrome profile's local storage and is sent only to that provider.
+
+**B. Claude Code on this computer (needed for Agent mode).**
 
 1. **Claude Code**: install it (https://code.claude.com/docs/en/setup) and sign in once by running `claude` in a terminal
    (or set `ANTHROPIC_API_KEY`).
@@ -166,6 +185,7 @@ compare page ──native messaging──► host/pc_host.py ──spawns──�
 | File | What it does |
 |---|---|
 | `compare.*` | Search page: all three modes, result cards, live token/cost meter, activity log, Stop |
+| `api.js` | v2.2: direct, streamed calls to the Anthropic and Gemini APIs with the user's key (same interface as `claude.js`) |
 | `prompts.js` | System prompts, the LLM-mode JSON schema, the retry prompt, agent tool definitions, listing formatting |
 | `schema.js` | v2: validates each reply against the JSON Schema and the request; reads site picks from a reply still streaming in |
 | `claude.js` | Talks to the native host |
@@ -177,6 +197,7 @@ compare page ──native messaging──► host/pc_host.py ──spawns──�
 | `aitest.*` | Accuracy test runner: runs a product list in the AI modes unattended, waits out usage limits, saves results to `test-results/` |
 | `setup-windows.bat` | One-click Windows setup: installs or finds Claude Code and Python, registers the helper |
 | `tests/mock_api.py`, `tests/host_test.py`, `tests/e2e.js` | Plumbing tests with the real CLI pointed at a stand-in API (no tokens spent) |
+| `tests/e2e_api.js` | v2.2: API-key mode in Chrome (Anthropic and Gemini streaming, retry, wrong / missing key, key check) against the stand-in API |
 | `tests/variant.test.js`, `tests/simulate_v21.js` | v2.1: variant / same-product tests, and a replay of the new checks on the 8 Dec hand-judged test |
 | `tests/schema.test.js`, `tests/host_stream_test.py`, `tests/e2e_v2.js` | v2 tests: the validator, streamed deltas through the helper, and streaming + retry in Chrome |
 | `tests/make_results.py` | v2: builds `RESULTS.md` from an Accuracy test export |

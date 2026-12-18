@@ -14,6 +14,10 @@ const MAX_LIMIT_RETRIES = 8;
 const TIMEOUT = { llm: 5 * 60e3, agent: 10 * 60e3 };
 const BACKOFF_SCALE = Number(new URLSearchParams(location.search).get('backoffScale')) || 1;   // tests only
 
+const PRODUCTS_5 = "Sparx Men Sandals | Footwear\nAurelia Women Kurta | Fashion\nAmerican Tourister Backpack | Bags\nLavie Women Handbag | Bags\nPlum Green Tea Face Wash | Beauty";
+// the 50-product baseline set used for the 8 Dec accuracy test
+const PRODUCTS_50 = "Samsung Galaxy S24 FE | Electronics\nApple AirPods Pro 2 | Electronics\nOnePlus 12R | Electronics\nRealme Narzo 70 Pro 5G | Electronics\nboAt Wave Call 2 | Electronics\nSony WH-1000XM5 | Electronics\nAmazfit Bip 5 | Electronics\nLogitech K380 Keyboard | Electronics\nSamsung 25W Travel Adapter | Electronics\nKindle Paperwhite | Electronics\nCanon PG-47 Ink Cartridge | Electronics\nTP-Link Archer C6 Router | Electronics\nPhilips GC1905 Steam Iron | Home & Kitchen\nBajaj Rex 500W Mixer Grinder | Home & Kitchen\nPrestige PIC 20 Induction Cooktop | Home & Kitchen\nMilton Duo DLX 1000 Bottle | Home & Kitchen\nCello Opalware Dinner Set | Home & Kitchen\nHawkins Contura Pressure Cooker 3 Litre | Home & Kitchen\nPigeon Non Stick Tawa | Home & Kitchen\nWipro 9W LED Bulb | Home & Kitchen\nSignoraware Lunch Box | Home & Kitchen\nGodrej Aer Pocket Air Freshener | Home & Kitchen\nWrangler Men Regular Fit Jeans | Fashion\nPeter England Men Formal Trousers | Fashion\nVan Heusen Men Formal Shirt | Fashion\nJockey Men Briefs Pack of 3 | Fashion\nWoodland Men Leather Boots | Footwear\nCampus Men Running Shoes | Footwear\nSparx Men Sandals | Footwear\nRed Tape Men Sneakers | Footwear\nLibas Women Kurta Set | Fashion\nRoadster Men Denim Jacket | Fashion\nHRX Men Track Pants | Fashion\nAurelia Women Kurta | Fashion\nCasio A158WA Watch | Accessories\nSonata Men Analog Watch | Accessories\nAmerican Tourister Backpack | Bags\nSafari Pentagon 65 cm Trolley Bag | Bags\nLavie Women Handbag | Bags\nCetaphil Gentle Skin Cleanser 125ml | Beauty\nDove Intense Repair Shampoo 340ml | Beauty\nPlum Green Tea Face Wash | Beauty\nMaybelline Colossal Kajal | Beauty\nGillette Mach3 Razor | Personal care\nPark Avenue Voyage Deodorant | Personal care\nIkigai Book | Books\nRich Dad Poor Dad Book | Books\nLEGO Classic 10696 | Toys\nKore PVC Dumbbells 5kg | Sports\nParker Vector Pen | Stationery";
+
 let T = null;           // persisted test state
 let bridge = null;      // helper connection: keep-awake + saving files
 let looping = false;
@@ -317,6 +321,8 @@ $('#start').addEventListener('click', async () => {
   await persist();
   loop();
 });
+$('#load50').addEventListener('click', () => { $('#products').value = PRODUCTS_50; $('#agentN').value = 50; });
+$('#load5').addEventListener('click', () => { $('#products').value = PRODUCTS_5; $('#agentN').value = 5; });
 $('#resume').addEventListener('click', () => { if (T && !looping) loop(); });
 $('#pause').addEventListener('click', async () => {
   looping = false;
@@ -339,7 +345,10 @@ $('#export').addEventListener('click', () => {
   }
   render();
   ticker = setInterval(() => { if (T && T.waitUntil > Date.now()) render(); }, 5000);
-  const auto = new URLSearchParams(location.search).get('autorun');
+  const qp = new URLSearchParams(location.search);
+  const auto = qp.get('autorun');
+  if (qp.get('models')) $('#llmModels').value = qp.get('models');           // e.g. ?autorun=new&models=haiku,gemini-flash-latest
+  if (qp.get('set') === '50') { $('#products').value = PRODUCTS_50; $('#agentN').value = 50; }
   if (auto === 'new' || (auto && !T)) { T = newTest(); await persist(); loop(); }
   else if (auto && T && T.next < T.plan.length) loop();
   else if (T && T.running) loop();           // the page was reloaded or the browser restarted mid-test

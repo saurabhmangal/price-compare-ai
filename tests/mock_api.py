@@ -190,6 +190,21 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def end_headers(self):          # v2.2: the extension calls the API straight from its pages
+        self.send_header("access-control-allow-origin", "*")
+        self.send_header("access-control-allow-headers", "*")
+        self.send_header("access-control-allow-methods", "GET, POST, OPTIONS")
+        BaseHTTPRequestHandler.end_headers(self)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("content-length", "0")
+        self.end_headers()
+
+    def _bad_key(self):
+        k = self.headers.get("x-api-key") or self.headers.get("x-goog-api-key")
+        return k == "bad-key"
+
     def _json(self, code, obj):
         data = json.dumps(obj).encode()
         self.send_response(code)
@@ -199,9 +214,38 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if self._bad_key():
+            return self._json(401, {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})
         if self.path.startswith("/v1/models"):
-            return self._json(200, {"data": [], "has_more": False})
+            return self._json(200, {"data": [{"id": "claude-haiku-5-5"}, {"id": "claude-sonnet-5-5"}], "has_more": False})
+        if self.path.startswith("/v1beta/models"):
+            return self._json(200, {"models": [{"name": "models/gemini-flash-latest"}]})
         self._json(404, {"type": "error", "error": {"type": "not_found_error", "message": "not found"}})
+
+    def gemini(self, path, body):
+        """v2.2: Gemini streamGenerateContent (alt=sse), answered with the same logic as the Anthropic path."""
+        model = path.split("/models/")[1].split(":")[0]
+        system = " ".join(p.get("text", "") for p in (body.get("systemInstruction") or {}).get("parts", []))
+        prompt = " ".join(p.get("text", "") for c in body.get("contents", []) for p in c.get("parts", []))
+        blocks, _ = respond({"system": system, "messages": [{"role": "user", "content": prompt}]})
+        text = "".join(b.get("text", "") for b in blocks if b["type"] == "text")
+        in_tok = max(50, len(system + prompt) // 4)
+        log("gemini request", model, "in", in_tok)
+        self.send_response(200)
+        self.send_header("content-type", "text/event-stream")
+        self.send_header("connection", "close")
+        self.end_headers()
+        for k in range(0, len(text), 24):
+            chunk = {"candidates": [{"content": {"role": "model", "parts": [{"text": text[k:k + 24]}]}}],
+                     "usageMetadata": {"promptTokenCount": in_tok, "candidatesTokenCount": max(1, k // 4)},
+                     "modelVersion": model}
+            if k + 24 >= len(text):
+                chunk["candidates"][0]["finishReason"] = "STOP"
+                chunk["usageMetadata"]["candidatesTokenCount"] = max(10, len(text) // 4)
+            self.wfile.write(("data: %s\r\n\r\n" % json.dumps(chunk)).encode())
+            self.wfile.flush()
+            time.sleep(CHUNK_DELAY)
+        self.close_connection = True
 
     def do_HEAD(self):
         self.send_response(200)
@@ -212,6 +256,10 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("content-length", "0"))
         body = json.loads(self.rfile.read(n) or b"{}")
         path = self.path.split("?")[0]
+        if self._bad_key():
+            return self._json(401, {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})
+        if ":streamGenerateContent" in path:
+            return self.gemini(path, body)
         if path.endswith("/count_tokens"):
             return self._json(200, {"input_tokens": len(json.dumps(body)) // 4})
         if not path.endswith("/v1/messages"):
