@@ -240,6 +240,7 @@ async function loop() {
   clearInterval(lockTimer);
   await chrome.storage.local.remove('aitestLock');
   if (finished) note('Test finished.');
+  if (finished && T.demo) chrome.tabs.create({ url: 'usage.html', active: true }).catch(() => {});
   await persist();
   await saveFiles();
   try { await bridge.keepAwake(false); } catch (e) { /* ignore */ }
@@ -318,6 +319,30 @@ $('#start').addEventListener('click', async () => {
   if (T && T.results.length && T.next < T.plan.length && !confirm('Discard the unfinished test and start a new one?')) return;
   T = newTest();
   if (!T.plan.length) { setStatus('Choose at least one mode and one product.', 'err'); return; }
+  await persist();
+  loop();
+});
+// Demo for the assignment video: everything the assignment asks to show, started by one click.
+$('#demo').addEventListener('click', async () => {
+  if (looping) return;
+  const me = await chrome.tabs.getCurrent();
+  const runs = async () => ((await chrome.storage.local.get('usageLog')).usageLog || []).length;
+  const steps = [['Sparx Men Sandals', ''], ['American Tourister Backpack', '&demo=retry']];
+  for (let i = 0; i < steps.length; i++) {
+    const [q, extra] = steps[i];
+    setStatus('Demo step ' + (i + 1) + ' of 4: LLM pick on Haiku for “' + q + '”' + (extra ? ' (first reply spoiled on purpose to show the retry)' : ''));
+    const n0 = await runs();
+    await chrome.tabs.create({ url: 'compare.html?q=' + encodeURIComponent(q) + '&mode=llm&model=haiku&rf=0' + extra, active: true, windowId: me.windowId });
+    for (let s = 0; s < 150 && (await runs()) <= n0; s++) await sleep(1000);
+    await sleep(8000);                      // time to read the result on screen
+  }
+  await chrome.tabs.update(me.id, { active: true });
+  setStatus('Demo step 3 of 4: the 5-product test on Haiku and Sonnet');
+  $('#products').value = PRODUCTS_5; $('#agentN').value = 5;
+  $('#mLlm').checked = true; $('#mAgent').checked = false; $('#rulesFirst').checked = false;
+  $('#llmModels').value = 'haiku, sonnet';
+  T = newTest();
+  T.demo = true;                            // opens the usage page (step 4) when the test finishes
   await persist();
   loop();
 });
