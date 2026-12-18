@@ -585,7 +585,7 @@ async function runLlm() {
     if (r.truncated) log('The reply hit the output limit and was cut off; the validator will reject it.', 'warn');
     let text = r.structured_output ? JSON.stringify(r.structured_output) : String(r.result || '');
     if (!S.stream.text && text) S.stream.text = text;           // no partial messages: show the whole reply at once
-    if (attempt === 1 && S.settings.testBreakFirstReply && !S.test) {
+    if (attempt === 1 && (S.settings.testBreakFirstReply || S.demoRetry) && !S.test) {
       text = text.replace(/"confidence"\s*:\s*"(high|medium|low)"/, '"confidence":"very sure"');
       log('Test setting: the first reply was changed on purpose so the validator rejects it', 'warn');
     }
@@ -906,6 +906,7 @@ window.addEventListener('beforeunload', () => { if (S.bridge && S.runId && !S.fi
   const q = (params.get('q') || '').trim();
   S.test = params.get('test') || null;
   S.rulesFirstParam = params.get('rf');
+  S.demoRetry = params.get('demo') === 'retry';     // demo video: spoil the first reply so the retry shows (labelled in the log)
   S.modelOverride = /^[a-z0-9.-]+$/i.test(params.get('model') || '') ? params.get('model') : null;
   if (q) {
     start(q, mode).catch(async (e) => {
