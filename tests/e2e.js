@@ -40,7 +40,9 @@ setTimeout(function(){ document.getElementById('root').innerHTML =
 const ajio = `<!doctype html><html><head><title>AJIO</title></head><body><div class="grid">
 ${[
   ['469581234', 'boAt', 'Airdopes 141 TWS Earbuds with 42H Playtime', '₹999', '₹4,490'],
-  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599']
+  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599'],
+  ['469581377', 'boAt', 'Airdopes 141 Bluetooth TWS Earbuds 42H Playtime', '₹949', '₹4,490'],
+  ['469581400', 'boAt', 'Airdopes 141 TWS Earbuds (Pack of 2)', '₹1,799', '₹8,980']
 ].map(([id, b, n, p, m]) => `<div class="item rilrtl-products-list__item"><a class="rilrtl-products-list__link" href="/boat-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/p/${id}_black">
  <div class="brand"><strong>${b}</strong></div><div class="nameCls">${n}</div>
  <div class="price"><strong>${p}</strong></div><span class="orginal-price">${m}</span></a></div>`).join('\n')}
@@ -139,7 +141,7 @@ async function snapshot(page) {
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push('compare: ' + e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm`);
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm&rf=0`);
     await waitRun(page);
     results.llm = await snapshot(page);
     console.log('\nLLM MODE', JSON.stringify(results.llm, null, 1));
@@ -185,7 +187,7 @@ async function snapshot(page) {
     // daily limit blocks a new search
     await use.evaluate(() => chrome.storage.local.get('settings').then(({ settings }) =>
       chrome.storage.local.set({ settings: Object.assign({}, settings, { dailyBudgetUsd: 0.000001 }) })));
-    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm`);
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm&rf=0`);
     results.limit = await waitRun(page, 15000);
     console.log('\nDAILY LIMIT state:', results.limit);
 
@@ -222,13 +224,13 @@ async function snapshot(page) {
       llmFlipkart: has(L, 'Flipkart', /Found.*1,099/),
       llmMyntra: has(L, 'Myntra', /Lowest price.*849/),
       llmMeesho: has(L, 'Meesho', /Not found/),
-      llmAjio: has(L, 'Ajio', /999/),
+      llmAjio: has(L, 'Ajio', /949.*instead of ₹999/),
       llmCost: /\$0\.\d+/.test(L.meter) && !/mIn=—/.test(L.meter),
       agentDone: A.state === 'Done',
       agentTools: A.log.some((l) => /Searching Flipkart/.test(l)) && A.log.some((l) => /Opening product page/.test(l)) && A.log.some((l) => /submitted/.test(l)),
       agentPagePrice: has(A, 'Flipkart', /Product page shows ₹1,049/),
       agentMyntra: has(A, 'Myntra', /Lowest price.*849/),
-      agentAjio: has(A, 'Ajio', /999/),
+      agentAjio: has(A, 'Ajio', /949/),
       stopped: /Stopped|Problem/.test(results.stop.state),
       ledger: results.usageRows.length === 3,
       dailyLimit: results.limit === 'Limit reached',

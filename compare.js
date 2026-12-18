@@ -26,7 +26,8 @@ async function reportTest(status, failure) {
     const rec = { read: raw.status || null, onPage: (raw.items || []).length, status: a.status || (a.item ? 'found' : (S.answer[site] ? 'not_found' : 'no_answer')),
       id: a.id || null, title: a.item ? PCPrompts.fullTitle(a.item) : null, price: a.item ? a.item.price : null,
       url: a.item ? a.item.url : null, confidence: a.confidence || null, reason: a.reason || null, caveat: a.caveat || null,
-      pagePrice: a.page ? a.page.price : null };
+      pagePrice: a.page ? a.page.price : null, byRules: !!a.byRules, variantMismatch: a.variantMismatch || null,
+      cheaperFrom: a.cheaperFrom || null };
     if (S.mode === 'llm' && typeof PCMatcher !== 'undefined' && raw.items && raw.items.length) {
       const m = PCMatcher.pick(S.query, raw.items);       // rule-based pick on the very same listings, for comparison
       if (m.best) {
@@ -45,6 +46,7 @@ async function reportTest(status, failure) {
       costUsd: u.costUsd, turns: u.turns, apiMs: u.apiMs, partial: u.partial } : null,
     durationMs: S.endTs && S.startTs ? S.endTs - S.startTs : null, toolCalls: S.toolCalls, queries: S.queries,
     summary: S.summaryText || null, sites, listings,
+    rulesFirst: S.mode === 'llm' ? !!S.rulesFirst : null, claudeSites: S.mode === 'llm' ? (S.claudeSites || []) : null,
     requestedModel: S.mode === 'llm' ? (S.modelOverride || S.settings.llmModel) : null,
     validation: S.mode === 'llm' ? S.validation.map((v) => ({ attempt: v.attempt, ok: v.ok, errors: v.errors.slice(0, 6), ms: v.ms, ttftMs: v.ttftMs })) : null,
     log: [...document.querySelectorAll('#log li')].map((li) => li.innerText.replace(/\s+/g, ' ')).slice(-60)
@@ -126,11 +128,11 @@ function renderCard(site) {
     return;
   }
 
-  verifyBrand(a);
+  verifyAnswer(site, a);
   const it = a.item;
   const cheapest = S.cheapest === site;
-  st.classList.add(cheapest ? 'cheapest' : a.unverified ? 'missing' : 'found');
-  st.textContent = cheapest ? 'Lowest price' : a.unverified ? 'Brand unverified' : 'Found';
+  st.classList.add(cheapest ? 'cheapest' : excluded(a) ? 'missing' : 'found');
+  st.textContent = cheapest ? 'Lowest price' : a.variantMismatch ? 'Different variant' : a.unverified ? 'Brand unverified' : 'Found';
   node.classList.toggle('best', cheapest);
   visit.hidden = false;
   visit.href = it.url;
@@ -147,7 +149,11 @@ function renderCard(site) {
       it.sponsored ? el('span', { text: 'Sponsored' }) : null,
       el('span', { class: 'lid', text: a.id }))
   );
-  if (a.reason) body.append(el('p', { class: 'why' }, el('b', { text: S.mode === 'rules' ? 'Rules: ' : 'Claude: ' }), a.reason));
+  if (a.reason) body.append(el('p', { class: 'why' }, el('b', { text: S.mode === 'rules' || a.byRules ? 'Rules: ' : 'Claude: ' }), a.reason));
+  if (a.cheaperFrom) {
+    body.append(el('p', { class: 'note', text: 'Cheaper listing of the same product on ' + NAMES[site] + ': ' + inr(it.price) +
+      ' instead of ' + inr(a.cheaperFrom.price) + ' (' + a.cheaperFrom.id + ', the first pick).' }));
+  }
   if (a.caveat) body.append(el('p', { class: 'caution', text: 'Heads-up: ' + a.caveat }));
   if (a.page && a.page.price && a.page.price !== it.price) {
     body.append(el('p', { class: 'note', text: 'Product page shows ' + inr(a.page.price) + (a.page.available === false ? ', out of stock' : '') + '.' }));
@@ -170,11 +176,50 @@ function verifyBrand(a) {
   return a;
 }
 
+// v2.1: after any mode picks a listing, check its size / pack / version / colour against the search,
+// and if the same site has a cheaper listing of exactly the same product, show that one instead.
+function addCaveat(a, text) { a.caveat = a.caveat ? a.caveat + ' ' + text : text; }
+
+function verifyAnswer(site, a) {
+  if (!a || !a.item || a.checked) return a;
+  a.checked = true;
+  verifyBrand(a);
+  const vc = PCMatcher.variantCheck(S.query, a.item);
+  if (!vc.ok) {
+    a.variantMismatch = vc.hard;
+    a.confidence = 'low';
+    addCaveat(a, 'Different variant: ' + vc.hard.join('; ') + '. Not counted as a match.');
+  } else if (vc.soft.length) {
+    addCaveat(a, vc.soft.map((x) => x[0].toUpperCase() + x.slice(1)).join('; ') + '.');
+  }
+  if (!a.unverified && !a.variantMismatch && S.settings.cheapestSeller !== false) cheaperSameProduct(site, a);
+  return a;
+}
+
+function cheaperSameProduct(site, a) {
+  const qa = PCMatcher.analyzeQuery(S.query);
+  let best = null;
+  for (const [id, v] of Object.entries(S.idMap)) {
+    const it = v.item;
+    if (v.site !== site || it === a.item || !(it.price > 0) || it.available === false) continue;
+    if (it.price >= (best ? best.item.price : a.item.price)) continue;
+    if (!PCMatcher.scoreItem(qa, it).isMatch || !PCMatcher.brandCheck(S.query, it).verified) continue;
+    if (!PCMatcher.variantCheck(S.query, it).ok || !PCMatcher.sameProduct(S.query, a.item, it)) continue;
+    best = { id, item: it, page: v.page };
+  }
+  if (!best) return;
+  a.cheaperFrom = { id: a.id, price: a.item.price, title: PCPrompts.fullTitle(a.item) };
+  log(NAMES[site] + ': same product listed cheaper, ' + inr(best.item.price) + ' (' + best.id + ') instead of ' + inr(a.item.price) + ' (' + a.id + ')', 'ok');
+  Object.assign(a, { id: best.id, item: best.item, page: best.page });
+}
+
+const excluded = (a) => !!(a && (a.unverified || a.variantMismatch));
+
 function updateCheapest() {
   let best = null;
   for (const [site, a] of Object.entries(S.answer)) {
-    verifyBrand(a);
-    const p = a && a.item && !a.unverified && a.item.price;
+    verifyAnswer(site, a);
+    const p = a && a.item && !excluded(a) && a.item.price;
     if (p && (!best || p < best.p)) best = { site, p };
   }
   S.cheapest = best && best.site;
@@ -186,9 +231,9 @@ function renderSummary(note) {
   const box = $('#summary');
   box.textContent = '';
   if (note) { box.append(...note); return; }
-  const found = S.sites.filter((s) => S.answer[s] && S.answer[s].item && S.answer[s].item.price && !S.answer[s].unverified)
+  const found = S.sites.filter((s) => S.answer[s] && S.answer[s].item && S.answer[s].item.price && !excluded(S.answer[s]))
     .map((s) => ({ s, p: S.answer[s].item.price })).sort((a, b) => a.p - b.p);
-  const unverified = S.sites.filter((s) => S.answer[s] && S.answer[s].unverified && S.answer[s].item && S.answer[s].item.price);
+  const unverified = S.sites.filter((s) => excluded(S.answer[s]) && S.answer[s].item && S.answer[s].item.price);
   if (!S.finished) {
     box.append(el('h2', null, el('span', { class: 'spinner' }), 'Comparing “' + S.query + '”…'),
       el('p', { text: S.mode === 'rules' ? 'Reading the sites, then matching by rules — no AI needed.'
@@ -198,7 +243,7 @@ function renderSummary(note) {
   }
   if (!found.length) {
     box.append(el('h2', { text: 'No matching listing found' }),
-      el('p', { text: '“' + S.query + '” was not found on ' + S.sites.map((s) => NAMES[s]).join(', ') + '.' }));
+      el('p', { text: '“' + S.query + '” was not found on ' + (S.sites.filter((s) => !unverified.includes(s)).map((s) => NAMES[s]).join(', ') || 'any site') + '.' }));
   } else {
     const b = found[0];
     box.append(el('h2', null, 'Lowest price: ', el('span', { class: 'big', text: inr(b.p) }), ' on ' + NAMES[b.s]));
@@ -209,8 +254,13 @@ function renderSummary(note) {
     if (missing.length) box.append(el('p', { text: 'Not available on ' + missing.join(', ') + '.' }));
   }
   if (unverified.length) {
-    box.append(el('p', { class: 'caution', text: 'Brand not verified, so not counted: ' +
-      unverified.map((s) => NAMES[s] + ' ' + inr(S.answer[s].item.price)).join(' · ') + '.' }));
+    box.append(el('p', { class: 'caution', text: 'Not counted: ' + unverified.map((s) => NAMES[s] + ' ' + inr(S.answer[s].item.price) +
+      ' (' + (S.answer[s].variantMismatch ? S.answer[s].variantMismatch[0] : 'brand not verified') + ')').join(' · ') + '.' }));
+  }
+  const sure = S.sites.filter((s) => S.answer[s] && S.answer[s].byRules);
+  if (S.mode === 'llm' && sure.length) {
+    box.append(el('p', { class: 'note', text: sure.length === S.sites.length ? 'Rules was sure on every site, so Claude was not called.'
+      : 'Rules was sure on ' + sure.map((s) => NAMES[s]).join(', ') + ', so only the other sites went to Claude.' }));
   }
   if (S.summaryText) box.append(el('p', { class: 'why' }, el('b', { text: 'Claude: ' }), S.summaryText));
 }
@@ -479,7 +529,27 @@ async function runLlm() {
     log('No listings to send to Claude – no tokens used.');
     return null;
   }
-  // 2. one Claude call that picks a listing per site
+  // 2. v2.1 Rules first: where the no-AI matcher is sure, take its answer and do not ask Claude about that site
+  if (S.rulesFirst) {
+    for (const s of usable.slice()) {
+      const items = (S.raw[s].items || []).slice(0, S.settings.listingsPerSite);
+      const sure = surePick(items);
+      if (!sure) continue;
+      for (const it of items) registerListing(s, it);
+      const hit = Object.entries(S.idMap).find(([, v]) => v.site === s && v.item === items[sure.rank]);
+      S.answer[s] = { id: hit ? hit[0] : null, item: items[sure.rank], byRules: true, confidence: 'high',
+        reason: 'Rules is sure (score ' + sure.score + ', no other close listing), so Claude was not asked about this site.' };
+      usable.splice(usable.indexOf(s), 1);
+      log(NAMES[s] + ': Rules is sure (score ' + sure.score + ') – no Claude needed', 'ok');
+      renderCard(s);
+    }
+    if (!usable.length) {
+      log('Rules was sure on every site – no Claude call, no tokens used', 'ok');
+      return null;
+    }
+  }
+  S.claudeSites = usable.slice();
+  // 3. one Claude call that picks a listing per remaining site
   const sitesRaw = {};
   for (const s of usable) sitesRaw[s] = S.raw[s];
   const { prompt, idMap } = PCPrompts.buildLlmPrompt(S.query, sitesRaw, S.settings.listingsPerSite);
@@ -487,7 +557,7 @@ async function runLlm() {
   log('Sending ' + Object.keys(idMap).length + ' listings to Claude (' + (S.modelOverride || S.settings.llmModel) + ')');
   for (const s of usable) setPhase(s, 'thinking', (S.raw[s].items || []).length + ' listings read · Claude is choosing…');
 
-  // 3. v2: stream the reply, check it against the schema, and retry once with the validator's errors
+  // 4. v2: stream the reply, check it against the schema, and retry once with the validator's errors
   const cliSchema = S.settings.jsonMode === 'cli';
   const runs = [];
   let attemptPrompt = prompt, out = null;
@@ -529,6 +599,20 @@ async function runLlm() {
     for (const s of usable) S.answer[s] = { item: null, reason: 'Claude\'s reply was still invalid after one retry, so nothing is shown.' };
   }
   return mergeRuns(runs);
+}
+
+// Rules is "sure" when its best listing scores high, passes the brand and variant checks with nothing to flag,
+// and no different product scores close to it.
+const SURE_SCORE = 0.9;
+function surePick(items) {
+  const m = PCMatcher.pick(S.query, items);
+  const b = m.best;
+  if (!b || b.score < SURE_SCORE || b.sponsored || b.available === false) return null;
+  if (!PCMatcher.brandCheck(S.query, b).verified) return null;
+  const vc = PCMatcher.variantCheck(S.query, b);
+  if (!vc.ok || vc.soft.length) return null;
+  const rival = m.matches.some((x) => x !== b && x.score >= b.score - 0.1 && !PCMatcher.sameProduct(S.query, b, x));
+  return rival ? null : b;
 }
 
 // v2: problems the JSON Schema cannot see: wrong sites, made-up or cross-site listing ids, duplicates
@@ -621,12 +705,14 @@ async function runRules() {
     // register IDs
     for (const it of items) registerListing(site, it);
     const m = PCMatcher.pick(S.query, items);
-    if (m.best) {
-      const hit = Object.entries(S.idMap).find(([, v]) => v.site === site && v.item.url === m.best.url);
+    const best = m.matches.find((x) => PCMatcher.brandCheck(S.query, x).verified && PCMatcher.variantCheck(S.query, x).ok) || m.best;
+    if (best) {
+      const hit = Object.entries(S.idMap).find(([, v]) => v.site === site && v.item.url === best.url);
       S.answer[site] = {
-        id: hit ? hit[0] : null, item: m.best,
-        reason: 'Score ' + m.best.score + (m.best.penalties.length ? ' (penalties: ' + m.best.penalties.map((p) => p[0]).join(', ') + ')' : ''),
-        confidence: m.best.score >= 0.9 ? 'high' : m.best.score >= 0.75 ? 'medium' : 'low'
+        id: hit ? hit[0] : null, item: hit ? hit[1].item : best,
+        reason: 'Score ' + best.score + (best.penalties.length ? ' (penalties: ' + best.penalties.map((p) => p[0]).join(', ') + ')' : '') +
+          (best !== m.best ? '. Skipped a higher-scoring listing that is a different variant or brand.' : ''),
+        confidence: best.score >= 0.9 ? 'high' : best.score >= 0.75 ? 'medium' : 'low'
       };
     } else {
       const why = m.closest ? 'Closest: "' + PCPrompts.fullTitle(m.closest).slice(0, 80) + '" (score ' + m.closest.score + ', ' +
@@ -662,6 +748,7 @@ async function start(query, mode) {
   S.query = query;
   S.mode = mode;
   S.settings = await PCAI.getSettings();
+  S.rulesFirst = mode === 'llm' && (S.rulesFirstParam != null ? S.rulesFirstParam === '1' : S.settings.rulesFirst !== false);
   S.sites = PC_SITE_ORDER.filter((k) => S.settings.sites[k] !== false);
   S.live = PCAI.makeLiveMeter();
   S.me = await chrome.tabs.getCurrent();
@@ -793,6 +880,7 @@ window.addEventListener('beforeunload', () => { if (S.bridge && S.runId && !S.fi
   S.settings = settings;
   const q = (params.get('q') || '').trim();
   S.test = params.get('test') || null;
+  S.rulesFirstParam = params.get('rf');
   S.modelOverride = /^[a-z0-9.-]+$/i.test(params.get('model') || '') ? params.get('model') : null;
   if (q) {
     start(q, mode).catch(async (e) => {

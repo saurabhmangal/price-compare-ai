@@ -1,0 +1,26 @@
+// node tests/variant.test.js — v2.1 variant check and same-product test
+const assert = require('assert');
+const M = require('../matcher.js');
+const bad = (q, t, re) => { const v = M.variantCheck(q, { title: t }); assert(!v.ok && v.hard.some((h) => re.test(h)), q + ' | ' + t + ' ' + JSON.stringify(v)); };
+const good = (q, t) => { const v = M.variantCheck(q, { title: t }); assert(v.ok, q + ' | ' + t + ' ' + JSON.stringify(v)); return v; };
+bad('Dove Intense Repair Shampoo 650ml', 'Dove Intense Repair Shampoo 1 L', /size/);
+bad('Dove Intense Repair Shampoo 650ml', 'Dove Intense Repair Shampoo 650ml (Pack of 2)', /pack/);
+bad('Cetaphil Gentle Skin Cleanser 125ml', 'Cetaphil Set of 2 Gentle Skin Cleanser - 125 ml each', /pack/);
+bad('Samsung Galaxy S24 256GB', 'Samsung Galaxy S24 Ultra 256 GB', /ultra/);
+bad('Samsung Galaxy S24 256GB', 'Samsung Galaxy S24 128 GB', /size/);
+bad('Apple AirPods Pro 2', 'Apple AirPods (2nd generation)', /pro/);
+bad('Prestige PIC 20 Induction Cooktop', 'Prestige PIC 20 Neo Induction Cooktop', /neo/);
+bad('Puma Men Black Sneakers', 'Puma Men White Sneakers', /colour/);
+bad('Mi Power Bank 3i 20000mAh', 'Mi Power Bank 3i 10000mAh', /20000 mAh/);
+good('Fortune Sunflower Oil 1 L', 'Fortune Sunflower Oil 1000 ml');
+good('Cello Opalware Dinner Set', 'Cello Pack of 10 Opalware Dinner Set');
+good('Puma Men Black Sneakers', 'Puma Men Sneakers');
+assert(good('Campus Men Running Shoes', 'Campus NORTH PLUS Men Running Shoes').soft.length === 1);
+assert(good('boAt Airdopes 141', 'boAt Airdopes 141 Gen 2').soft.length === 1);
+const same = (a, b) => M.sameProduct('boAt Airdopes 141', { title: a }, { title: b });
+assert(same('boAt Airdopes 141 TWS Earbuds with 42H Playtime', 'boAt Airdopes 141 Bluetooth TWS Earbuds 42H Playtime'));
+assert(!same('boAt Airdopes 141 TWS Earbuds', 'boAt Airdopes 141 ANC TWS Earbuds'));
+assert(!M.sameProduct('Ikigai', { title: 'Ikigai' }, { title: 'Ikigai for Young readers' }));
+assert(!M.sameProduct('Van Heusen Formal Shirt', { title: 'VAN HEUSEN Men Slim Fit Solid Formal Shirt' }, { title: 'VAN HEUSEN Men Regular Fit Self Design Formal Shirt' }));
+assert(!M.sameProduct('Roadster Men Denim Jacket', { title: 'Roadster Men Solid Denim Jacket' }, { title: 'Roadster Men Solid Jacket' }));
+console.log('variant tests passed');

@@ -32,6 +32,32 @@ Version 1 is kept on the [`v1` branch](../../tree/v1). Version 2 changes how LLM
   `python tests/make_results.py test-results/ai-test-results.json RESULTS.md` turns that into the results table.
   See [RESULTS.md](RESULTS.md).
 
+### Version 2.1: smarter matching
+
+- **Variant check, in all three modes.** After any mode picks a listing, `PCMatcher.variantCheck()` compares size
+  (ml / l, g / kg, GB, mAh, W …), pack count, version words ("Pro", "Ultra", "Neo", "Gen 2") and colour with your search.
+  A listing that differs is shown as **Different variant** with the reason, and is not counted as the lowest price.
+  Small differences, such as a newer "Gen 2" when you did not name a generation, only add a heads-up.
+  In Rules mode the matcher now skips a higher-scoring listing that fails the check and takes the next one.
+- **Rules first (LLM pick).** Before calling Claude, the no-AI matcher answers any site where it is sure: the best listing
+  scores 0.9 or more, passes the brand and variant checks, and no *different* product scores close to it.
+  Only the other sites go to Claude, and if every site is clear, Claude is not called at all.
+- **Cheapest listing of the same product.** If the same site lists exactly the same product more than once, the
+  cheaper listing is shown, with a note naming the first pick. "Exactly the same" is strict: same size, pack, version
+  and model numbers, and the titles may differ only in filler words such as "Bluetooth" or "with".
+
+**What this changes on the 8 Dec test** (`node tests/simulate_v21.js` replays the new checks on the 150 hand-judged
+site answers, using the listings Claude saw, without spending tokens):
+
+| Change | Effect on the 8 Dec data |
+|---|---|
+| Variant check | Flags 3 Claude picks: 2 that were judged wrong (AirPods Pro on Meesho, Prestige "Neo" on Myntra) and the Cetaphil *set of 2*, which the old judgment counted as correct but which is not the single bottle searched for |
+| Rules first | Rules was sure on 12 of 150 sites and right on all 12; accuracy unchanged (141/150). No product had every site clear, so no whole Claude call was skipped on this deliberately hard set. The usual blocker is a vague search such as "Samsung Galaxy S24 FE" matching both 128 GB and 256 GB |
+| Cheapest same listing | 0 swaps. A looser first version would have made 3, and all 3 were wrong (Slim vs Regular fit, denim vs bomber jacket, *Ikigai* vs *Ikigai for Young Readers*), so the rule was made strict |
+
+Both new options are in Settings → *Matching (v2.1)*. The Accuracy test page has a *Rules first* box. Leave it
+off when you compare two models, so each model answers every site.
+
 Settings → *Reply format (v2)* lets you switch to the CLI's own `--json-schema` mode (the reply is still validated here),
 turn streaming off, or spoil the first reply on purpose to watch the retry happen.
 Version 2 works with the version 1 helper too, but then the reply appears only when it is complete; run the installer
@@ -151,6 +177,7 @@ compare page ──native messaging──► host/pc_host.py ──spawns──�
 | `aitest.*` | Accuracy test runner: runs a product list in the AI modes unattended, waits out usage limits, saves results to `test-results/` |
 | `setup-windows.bat` | One-click Windows setup: installs or finds Claude Code and Python, registers the helper |
 | `tests/mock_api.py`, `tests/host_test.py`, `tests/e2e.js` | Plumbing tests with the real CLI pointed at a stand-in API (no tokens spent) |
+| `tests/variant.test.js`, `tests/simulate_v21.js` | v2.1: variant / same-product tests, and a replay of the new checks on the 8 Dec hand-judged test |
 | `tests/schema.test.js`, `tests/host_stream_test.py`, `tests/e2e_v2.js` | v2 tests: the validator, streamed deltas through the helper, and streaming + retry in Chrome |
 | `tests/make_results.py` | v2: builds `RESULTS.md` from an Accuracy test export |
 | `tests/analyze_results.py` | Summarises a test run: tokens, cost and time, and each product's answers side by side |

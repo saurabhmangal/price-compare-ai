@@ -47,14 +47,14 @@ function newTest() {
     });
   }
   return {
-    id: 't' + Date.now().toString(36), createdAt: Date.now(), products, plan, next: 0, results: [],
+    id: 't' + Date.now().toString(36), createdAt: Date.now(), products, plan, next: 0, results: [], rulesFirst: $('#rulesFirst').checked,
     delayS: Math.max(0, parseFloat($('#delay').value) || 0), budgetUsd: parseFloat($('#budget').value) || 10,
     running: false, waitUntil: 0, attempts: 0, limitWaits: 0, stopReason: null, events: []
   };
 }
 
 const groupOf = (r) => (r.mode === 'llm' ? 'llm:' + (r.requestedModel || r.model || '?') : 'agent');
-const blank = () => ({ n: 0, ok: 0, tokens: 0, cost: 0, ms: 0, checked: 0, valid1: 0, valid: 0, retried: 0, ttft: 0, ttftN: 0 });
+const blank = () => ({ sites: 0, byRules: 0, n: 0, ok: 0, tokens: 0, cost: 0, ms: 0, checked: 0, valid1: 0, valid: 0, retried: 0, ttft: 0, ttftN: 0 });
 
 function totals() {
   const t = { llm: blank(), agent: blank(), groups: {} };
@@ -64,6 +64,7 @@ function totals() {
       if (r.status === 'ok') m.ok += 1;
       if (r.usage) { m.tokens += r.usage.total || 0; m.cost += r.usage.costUsd || 0; }
       m.ms += r.durationMs || 0;
+      for (const s of Object.values(r.sites || {})) { if (s.onPage) m.sites += 1; if (s.byRules) m.byRules += 1; }
       const v = r.validation;
       if (v && v.length) {
         m.checked += 1;
@@ -108,7 +109,7 @@ async function saveFiles() {
 function exportData() {
   const m = chrome.runtime.getManifest();
   return { meta: { id: T.id, createdAt: new Date(T.createdAt).toISOString(), extension: m.name + ' ' + m.version,
-    settings: T.settings || null, products: T.products.length, planned: T.plan.length, done: T.results.length,
+    settings: T.settings || null, rulesFirst: !!T.rulesFirst, products: T.products.length, planned: T.plan.length, done: T.results.length,
     stopReason: T.stopReason, limitWaits: T.limitWaits, totals: totals() }, products: T.products, results: T.results, events: T.events };
 }
 
@@ -117,7 +118,7 @@ async function runOne(step) {
   const p = T.products[step.i];
   const token = T.id + '-' + step.i + '-' + step.mode + (step.model ? '-' + step.model : '') + '-' + T.attempts;
   const url = chrome.runtime.getURL('compare.html') + '?q=' + encodeURIComponent(p.q) + '&mode=' + step.mode + '&test=' + token +
-    (step.model ? '&model=' + encodeURIComponent(step.model) : '');
+    (step.model ? '&model=' + encodeURIComponent(step.model) : '') + (step.mode === 'llm' ? '&rf=' + (T.rulesFirst ? 1 : 0) : '');
   const me = await chrome.tabs.getCurrent();
   const tab = await chrome.tabs.create({ url, active: false, windowId: me && me.windowId });
   const key = 'pcaiTest:' + token;
@@ -281,7 +282,8 @@ function render() {
     if (!g.startsWith('llm:')) continue;
     tile('LLM pick · ' + g.slice(4), m.n ? usd(m.cost / m.n) + ' / search' : '—',
       m.n + ' done · ' + m.ok + ' ok · valid JSON ' + pct(m.valid1, m.checked) + ' first try, ' + pct(m.valid, m.checked) + ' after retry · ' +
-      dur(m.n ? m.ms / m.n : null) + (m.ttftN ? ' · first words ' + dur(m.ttft / m.ttftN) : ''));
+      dur(m.n ? m.ms / m.n : null) + (m.ttftN ? ' · first words ' + dur(m.ttft / m.ttftN) : '') +
+      (m.byRules ? ' · Rules answered ' + pct(m.byRules, m.sites) + ' of sites' : ''));
   }
   tile('Agent', t.agent.n ? usd(t.agent.cost / t.agent.n) + ' / search' : '—',
     t.agent.n + ' done · ' + t.agent.ok + ' ok · ' + num(t.agent.n ? t.agent.tokens / t.agent.n : 0) + ' tokens · ' + dur(t.agent.n ? t.agent.ms / t.agent.n : null));

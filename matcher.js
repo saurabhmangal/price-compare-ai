@@ -370,7 +370,113 @@
     return { verified: !has(ct), brand: lead.t };
   }
 
-  const PCMatcher = { MATCH_THRESHOLD, tokenize, analyzeQuery, scoreItem, pick, brandCheck };
+  // ------------------------------------------------------------------ v2.1: variant check
+  // Most wrong picks are the right product line in the wrong size, pack, colour or version
+  // ("Gen 2", "Pro"). variantCheck() compares those parts of the query and a listing title;
+  // sameProduct() tells whether two listings on one site are the same thing (for the cheapest-seller step).
+  const COLOURS = new Set(['black', 'white', 'blue', 'red', 'green', 'yellow', 'pink', 'purple', 'orange', 'brown',
+    'gray', 'silver', 'gold', 'beige', 'navy', 'maroon', 'olive', 'teal', 'cream', 'khaki', 'violet', 'lavender',
+    'peach', 'mustard', 'charcoal', 'rose', 'magenta', 'turquoise', 'multicolor', 'multi']);
+  const VARIANT_MODS = Object.keys(MODIFIERS).filter((k) => k !== 'gen');
+  const BASE = { ml: ['vol', 1], l: ['vol', 1000], g: ['wt', 1], kg: ['wt', 1000], mb: ['mem', 1 / 1024], gb: ['mem', 1],
+    tb: ['mem', 1024], w: ['w', 1], mah: ['mah', 1], inch: ['inch', 1], cm: ['len', 1], mm: ['len', 0.1], ton: ['ton', 1],
+    mp: ['mp', 1], hz: ['hz', 1], v: ['v', 1] };
+
+  function signature(text) {
+    const tt = tokenize(text);
+    const sizes = {};
+    let pack = null, gen = null;
+    tt.forEach((t, i) => {
+      const u = t.match(/^(\d+(?:\.\d+)?)([a-z]+)$/);
+      if (u && u[2] === 'pc') { pack = pack || parseFloat(u[1]); return; }
+      if (u && BASE[u[2]]) {
+        const [grp, mul] = BASE[u[2]];
+        (sizes[grp] = sizes[grp] || []).push(Math.round(parseFloat(u[1]) * mul * 1000) / 1000);
+        return;
+      }
+      if ((t === 'pack' || t === 'set' || t === 'combo') && tt[i + 1] === 'of' && /^\d+$/.test(tt[i + 2] || '')) pack = parseInt(tt[i + 2], 10);
+      if (/^\d+$/.test(t) && (tt[i + 1] === 'pack' || tt[i + 1] === 'pair')) pack = parseInt(t, 10);
+      if (t === 'gen' && /^\d+$/.test(tt[i + 1] || '')) gen = parseInt(tt[i + 1], 10);
+    });
+    if (pack === 1) pack = null;
+    const mods = new Set(tt.filter((t) => VARIANT_MODS.includes(t)));
+    const colours = new Set(tt.filter((t) => COLOURS.has(t)));
+    const codes = new Set(tt.filter((t) => /\d/.test(t) && /[a-z]/.test(t) && !UNIT_TOKEN.test(t)));
+    return { sizes, pack, gen, mods, colours, codes, tokens: tt };
+  }
+
+  const fmtSize = (grp, v) => ({ vol: v >= 1000 ? v / 1000 + ' l' : v + ' ml', wt: v >= 1000 ? v / 1000 + ' kg' : v + ' g',
+    mem: v >= 1024 ? v / 1024 + ' TB' : v + ' GB', w: v + ' W', mah: v + ' mAh', inch: v + ' inch', len: v + ' cm',
+    ton: v + ' ton', mp: v + ' MP', hz: v + ' Hz', v: v + ' V' }[grp] || String(v));
+  // words sellers add to the same product's title that do not change what it is
+  const FILLER = new Set(['bluetooth', 'tws', 'true', 'wireless', 'earbud', 'earphone', 'headphone', 'headset', 'playtime', 'hour',
+    'fast', 'charging', 'original', 'genuine', 'new', 'latest', 'india', 'official', 'warranty', 'year', 'month', 'pack',
+    'best', 'quality', 'premium', 'buy', 'online', 'free', 'delivery', 'mrp', 'offer', 'deal', 'sale', 'combo', 'color',
+    'smart', 'portable', 'mobile', 'phone', 'device', 'brand', 'product', 'item', 'model', 'unisex']);
+  // words that make a different product even when the rest of two titles agree
+  const DIFF_WORDS = new Set(['anc', 'enc', '5g', '4g', 'wired', 'wireless', 'refill', 'kid', 'junior', 'sport', 'edge',
+    'combo', 'starter', 'trial', 'travel', 'sample', 'tester', 'renewed', 'refurbished', 'used']);
+
+  function headOf(item) {
+    const t = String(item && item.title || '');
+    return item && item.brand && !t.toLowerCase().includes(String(item.brand).toLowerCase()) ? item.brand + ' ' + t : t;
+  }
+
+  /**
+   * Compare size, pack count, version and colour of the query with a listing.
+   * hard: the listing is a different variant (do not count it). soft: worth a heads-up only.
+   */
+  function variantCheck(query, item) {
+    const q = signature(query), t = signature(headOf(item));
+    const hard = [], soft = [];
+    for (const [grp, qv] of Object.entries(q.sizes)) {
+      const tv = t.sizes[grp];
+      if (tv && !tv.some((v) => qv.includes(v))) hard.push('size: searched ' + qv.map((v) => fmtSize(grp, v)).join('/') + ', listing is ' + fmtSize(grp, tv[0]));
+    }
+    const setItem = q.tokens.some((x) => PACK_WORDS.has(x));          // "dinner set", "tool kit": the count is the set's contents
+    const model = q.tokens.some((x) => /\d/.test(x));               // the query names a model, so "Pro"/"Neo" etc. matter
+    if (setItem && !q.pack) { /* nothing to compare */ }
+    else if (q.pack && t.pack && q.pack !== t.pack) hard.push('pack: searched pack of ' + q.pack + ', listing is pack of ' + t.pack);
+    else if (!q.pack && t.pack) hard.push('pack: listing is a pack of ' + t.pack + ', you searched one item');
+    else if (q.pack && !t.pack) soft.push('the listing does not say it is a pack of ' + q.pack);
+    for (const md of t.mods) {
+      if (q.mods.has(md)) continue;
+      (model ? hard : soft).push(model ? 'version: listing is the "' + md + '" model' : 'listing is the "' + md + '" model');
+    }
+    for (const md of q.mods) if (!t.mods.has(md)) hard.push('version: listing is not the "' + md + '" model');
+    if (q.gen != null && t.gen != null && q.gen !== t.gen) hard.push('version: searched gen ' + q.gen + ', listing is gen ' + t.gen);
+    else if (q.gen == null && t.gen != null) soft.push('listing is the gen ' + t.gen + ' version');
+    if (q.colours.size && t.colours.size && ![...q.colours].some((c) => t.colours.has(c))) {
+      hard.push('colour: searched ' + [...q.colours].join('/') + ', listing is ' + [...t.colours].join('/'));
+    }
+    return { ok: !hard.length, hard, soft };
+  }
+
+  /** Are two listings (same site) the same product, so the cheaper one can be shown instead? */
+  function sameProduct(query, a, b) {
+    const qa = analyzeQuery(query);
+    const sa = signature(headOf(a)), sb = signature(headOf(b));
+    const eqSet = (x, y) => x.size === y.size && [...x].every((v) => y.has(v));
+    for (const grp of new Set([...Object.keys(sa.sizes), ...Object.keys(sb.sizes)])) {
+      if (String(sa.sizes[grp] || '') !== String(sb.sizes[grp] || '')) return false;
+    }
+    if (sa.pack !== sb.pack || sa.gen !== sb.gen || !eqSet(sa.mods, sb.mods) || !eqSet(sa.codes, sb.codes)) return false;
+    if (sa.colours.size && sb.colours.size && !eqSet(sa.colours, sb.colours)) return false;
+    // bare numbers that are not in the query (model numbers like "141" vs "131") must agree
+    const nums = (s) => new Set(s.tokens.filter((t) => /^\d+$/.test(t) && !qa.set.has(t)));
+    if (!eqSet(nums(sa), nums(sb))) return false;
+    const dw = (s) => new Set(s.tokens.filter((t) => DIFF_WORDS.has(t)));
+    if (!eqSet(dw(sa), dw(sb))) return false;
+    // every word that only one title has must be filler; a real word ("slim", "bomber", "young") means another product
+    const wa = new Set(sa.tokens.filter((t) => !STOP.has(t))), wb = new Set(sb.tokens.filter((t) => !STOP.has(t)));
+    const filler = (t) => FILLER.has(t) || /^\d+$/.test(t) || (COLOURS.has(t) && !(sa.colours.size && sb.colours.size)) ||
+      /^\d+(h|hr|hrs|hour|hours)$/.test(t);
+    for (const t of wa) if (!wb.has(t) && !filler(t)) return false;
+    for (const t of wb) if (!wa.has(t) && !filler(t)) return false;
+    return true;
+  }
+
+  const PCMatcher = { MATCH_THRESHOLD, tokenize, analyzeQuery, scoreItem, pick, brandCheck, variantCheck, sameProduct, signature };
   root.PCMatcher = PCMatcher;
   if (typeof module !== 'undefined' && module.exports) module.exports = PCMatcher;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -57,6 +57,10 @@
 
     <section class="panel">
       <header><h3>Cost limits</h3></header>
+      <h4>Matching (v2.1)</h4>
+      <div class="row"><label><input type="checkbox" data-key="rulesFirst" data-bool> <span>Rules first: in LLM pick, skip Claude for sites where the no-AI matcher is sure</span></label></div>
+      <div class="row"><label><input type="checkbox" data-key="cheapestSeller" data-bool> <span>Show the cheapest listing of the same product on each site (same size, pack and version)</span></label></div>
+      <p class="note">Every mode also checks size, pack count, version ("Pro", "Gen 2") and colour against your search. A listing that differs is shown as "Different variant" and is not counted.</p>
       <h4>Reply format (v2)</h4>
       <div class="row"><label>How LLM pick returns JSON</label>
         <select data-key="jsonMode"><option value="text">JSON as text – streams live, checked here, one retry with the error (recommended)</option>

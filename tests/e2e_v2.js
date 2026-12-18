@@ -41,7 +41,9 @@ setTimeout(function(){ document.getElementById('root').innerHTML =
 const ajio = `<!doctype html><html><head><title>AJIO</title></head><body><div class="grid">
 ${[
   ['469581234', 'boAt', 'Airdopes 141 TWS Earbuds with 42H Playtime', '₹999', '₹4,490'],
-  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599']
+  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599'],
+  ['469581377', 'boAt', 'Airdopes 141 Bluetooth TWS Earbuds 42H Playtime', '₹949', '₹4,490'],
+  ['469581400', 'boAt', 'Airdopes 141 TWS Earbuds (Pack of 2)', '₹1,799', '₹8,980']
 ].map(([id, b, n, p, m]) => `<div class="item rilrtl-products-list__item"><a class="rilrtl-products-list__link" href="/boat-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/p/${id}_black">
  <div class="brand"><strong>${b}</strong></div><div class="nameCls">${n}</div>
  <div class="price"><strong>${p}</strong></div><span class="orginal-price">${m}</span></a></div>`).join('\n')}
@@ -131,7 +133,7 @@ async function snapshot(page) {
     page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 
     // 1. a good reply, watched while it streams
-    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm`);
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm&rf=0`);
     let mid = null;
     for (let i = 0; i < 300 && !mid; i++) {
       const len = await page.$eval('#liveText', (e) => e.textContent.length).catch(() => 0);
@@ -147,7 +149,7 @@ async function snapshot(page) {
     checks.goodValidFirstTry = /Reply 1 valid/.test(s1.val) && !/Reply 2/.test(s1.val) && st1 === 'Done';
 
     // 2. first reply breaks the schema -> retry with the errors
-    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('badjson boAt Airdopes 141')}&mode=llm`);
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('badjson boAt Airdopes 141')}&mode=llm&rf=0`);
     const st2 = await waitRun(page);
     const s2 = await page.evaluate(() => ({ val: document.querySelector('#valState').innerText, title: document.querySelector('#liveTitle').textContent,
       cards: [...document.querySelectorAll('.card')].map((c) => c.innerText.replace(/\n+/g, ' / ').slice(0, 120)),
@@ -160,16 +162,46 @@ async function snapshot(page) {
     checks.cardsAnswered = s2.cards.length === 4 && s2.cards.every((c) => !/waiting|choosing/i.test(c));
 
     // 3. reply that is not even JSON -> retry
-    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('brokenjson boAt Airdopes 141')}&mode=llm`);
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('brokenjson boAt Airdopes 141')}&mode=llm&rf=0`);
     const st3 = await waitRun(page);
     const v3 = await page.$eval('#valState', (e) => e.innerText);
     console.log('BROKEN', st3, '|', v3.replace(/\n/g, ' | '));
     checks.brokenRetried = /not valid JSON|no JSON object/.test(v3) && /Reply 2 valid/.test(v3);
 
+    // 5. v2.1 Rules mode: two Ajio listings of the same earbuds -> the cheaper one is shown
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=rules`);
+    await waitRun(page);
+    const cards5 = await page.$$eval('.card', (cs) => cs.map((c) => c.innerText.replace(/\n+/g, ' / ')));
+    const aj5 = cards5.find((c) => c.startsWith('Ajio')) || '';
+    console.log('RULES Ajio:', aj5.slice(0, 260));
+    checks.cheaperSameProduct = /949/.test(aj5) && /instead of ₹999/.test(aj5);
+    checks.packNotPicked = !/Pack of 2/.test(aj5);
+
+    // 6. v2.1 Rules first: Ajio is clear-cut, so only the other sites go to Claude
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('boAt Airdopes 141')}&mode=llm&rf=1`);
+    const st6 = await waitRun(page);
+    const s6 = await page.evaluate(() => ({ log: [...document.querySelectorAll('#log li')].map((li) => li.innerText.replace(/\n/g, ' ')),
+      sum: document.querySelector('#summary').innerText, cards: [...document.querySelectorAll('.card')].map((c) => c.innerText.replace(/\n+/g, ' / ')) }));
+    console.log('RULES FIRST', st6, '|', s6.log.filter((l) => /Rules|Sending/.test(l)).join(' || '), '|', s6.sum.replace(/\n/g, ' '));
+    await page.screenshot({ path: OUT + '/v21-rules-first.png', fullPage: true });
+    checks.rulesFirstSkipsSure = s6.log.some((l) => /Ajio: Rules is sure/.test(l)) && /only the other sites went to Claude|not called/.test(s6.sum);
+    checks.ajioAnsweredByRules = (s6.cards.find((c) => c.startsWith('Ajio')) || '').includes('Rules:') && s6.log.some((l) => /^Sending|Sending \d+ listings/.test(l));
+
+    // 7. v2.1 a pick that is a multi-pack is shown as a different variant and not counted
+    await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('pickpack boAt Airdopes 141')}&mode=llm&rf=0`);
+    await waitRun(page);
+    const s7 = await page.evaluate(() => ({ sum: document.querySelector('#summary').innerText,
+      cards: [...document.querySelectorAll('.card')].map((c) => c.innerText.replace(/\n+/g, ' / ')) }));
+    const aj7 = s7.cards.find((c) => c.startsWith('Ajio')) || '';
+    console.log('VARIANT Ajio:', aj7.slice(0, 220), '| summary:', s7.sum.replace(/\n/g, ' '));
+    await page.screenshot({ path: OUT + '/v21-variant.png', fullPage: true });
+    checks.variantFlagged = /Different variant/.test(aj7) && /pack of 2/i.test(aj7) && /Not counted: Ajio/.test(s7.sum);
+
     // 4. test record carries the validation
     const usage = await sw.evaluate(async () => (await chrome.storage.local.get('usageLog'))['usageLog'] || []);
     console.log('ledger runs', usage.length, usage.slice(-1).map((r) => [r.query, r.model, r.costUsd, r.turns]));
-    checks.ledgerCountsBothCalls = usage.length >= 3 && usage[usage.length - 2].turns >= 2;
+    const badRun = usage.find((r) => /badjson/.test(r.query || ''));
+    checks.ledgerCountsBothCalls = !!badRun && badRun.turns >= 2;
   } catch (e) {
     errors.push('test: ' + (e.stack || e));
   } finally {

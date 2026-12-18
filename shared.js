@@ -18,7 +18,10 @@
     // v2
     jsonMode: 'text',            // 'text' = Claude writes JSON as text (streams live, checked by the extension); 'cli' = --json-schema
     streamReply: true,           // --include-partial-messages: show the reply while it arrives
-    testBreakFirstReply: false   // demo/test only: spoil the first reply so the validator rejects it and the retry runs
+    testBreakFirstReply: false,  // demo/test only: spoil the first reply so the validator rejects it and the retry runs
+    // v2.1
+    rulesFirst: true,            // LLM pick: take the Rules answer where Rules is sure, ask Claude only about the other sites
+    cheapestSeller: true         // show a cheaper listing of exactly the same product on the same site, if there is one
   };
 
   const MODELS = [

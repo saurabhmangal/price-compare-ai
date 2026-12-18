@@ -102,6 +102,8 @@ def llm_sites(prompt, product):
         lines = re.findall(r"\[(" + prefix + r"\d+)\]\s*(.+)", prompt)
         listings = [{"id": i, "title": t.split(" | ")[0]} for i, t in lines]
         hit = pick(product, listings)
+        if "pickpack" in product.lower():         # test hook: choose a multi-pack listing so the variant check must reject it
+            hit = next((x for x in listings if "pack of" in x["title"].lower()), None)
         if lines or site in prompt.lower():
             sites.append({"site": site, "match_id": hit["id"] if hit else None,
                           "confidence": "high" if hit else "medium",
