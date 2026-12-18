@@ -8,10 +8,34 @@ It can match listings three ways, so you can compare plain code against AI on th
 | Mode | How it matches | Setup | Cost |
 |---|---|---|---|
 | **Rules** | Plain code, no AI | None: install and go | Free |
-| **LLM pick** (default) | One Claude Sonnet call picks the right listing on each site | Claude Code + local helper | ≈ $30 per 1,000 searches |
+| **LLM pick** (default) | One Claude call (Haiku by default) picks the right listing on each site; the reply streams in and is checked against a JSON Schema | Claude Code + local helper | ≈ $1.50 per 1,000 searches on Haiku |
 | **Agent** | Claude Sonnet searches, re-searches and opens product pages on its own | Claude Code + local helper | ≈ $42 per 1,000 searches |
 
 Companion code for the article *AI Strategy — Without AI?*
+
+## What's new in version 2
+
+Version 1 is tagged [`v1.0.0`](../../tree/v1.0.0). Version 2 changes how LLM pick talks to the model:
+
+- **Streaming.** The helper runs the Claude CLI with `--include-partial-messages` and passes each new piece of text to the page.
+  A *Live reply* panel shows the JSON as it is written, and each site card shows its pick as soon as that part arrives
+  (marked *checking…* until the whole reply is validated).
+- **JSON that follows a schema, checked every time.** Claude writes one JSON object that must follow
+  `PCPrompts.LLM_SCHEMA` (`prompts.js`). `schema.js` checks every reply: it must parse, match the schema
+  (types, required fields, allowed values, no extra fields) and match the request (only the sites asked for, each once,
+  and every `match_id` a real listing id from that site).
+- **One retry with the error.** If a reply fails, the extension asks once more and puts the validator's error messages
+  and the rejected reply in the prompt. Both attempts are shown on the page and counted in tokens and cost.
+  If the retry also fails, nothing from that reply is shown.
+- **Two-model test.** The Accuracy test page runs LLM pick on several models (default `haiku, sonnet`) and records
+  success, valid-JSON rate (first try and after the retry), retries, latency, time to first words and cost.
+  `python tests/make_results.py test-results/ai-test-results.json RESULTS.md` turns that into the results table.
+  See [RESULTS.md](RESULTS.md).
+
+Settings → *Reply format (v2)* lets you switch to the CLI's own `--json-schema` mode (the reply is still validated here),
+turn streaming off, or spoil the first reply on purpose to watch the retry happen.
+Version 2 works with the version 1 helper too, but then the reply appears only when it is complete; run the installer
+again to get streaming.
 
 ## Demo
 
@@ -116,7 +140,8 @@ compare page ──native messaging──► host/pc_host.py ──spawns──�
 | File | What it does |
 |---|---|
 | `compare.*` | Search page: all three modes, result cards, live token/cost meter, activity log, Stop |
-| `prompts.js` | System prompts, the LLM-mode JSON schema, agent tool definitions, listing formatting |
+| `prompts.js` | System prompts, the LLM-mode JSON schema, the retry prompt, agent tool definitions, listing formatting |
+| `schema.js` | v2: validates each reply against the JSON Schema and the request; reads site picks from a reply still streaming in |
 | `claude.js` | Talks to the native host |
 | `shared.js` | Settings, formatting, usage ledger, token totals from CLI results |
 | `usage.*` / `options.*` / `popup.*` | Usage & cost, Settings, toolbar popup |
@@ -126,6 +151,8 @@ compare page ──native messaging──► host/pc_host.py ──spawns──�
 | `aitest.*` | Accuracy test runner: runs a product list in the AI modes unattended, waits out usage limits, saves results to `test-results/` |
 | `setup-windows.bat` | One-click Windows setup: installs or finds Claude Code and Python, registers the helper |
 | `tests/mock_api.py`, `tests/host_test.py`, `tests/e2e.js` | Plumbing tests with the real CLI pointed at a stand-in API (no tokens spent) |
+| `tests/schema.test.js`, `tests/host_stream_test.py`, `tests/e2e_v2.js` | v2 tests: the validator, streamed deltas through the helper, and streaming + retry in Chrome |
+| `tests/make_results.py` | v2: builds `RESULTS.md` from an Accuracy test export |
 | `tests/analyze_results.py` | Summarises a test run: tokens, cost and time, and each product's answers side by side |
 | `AI_TEST_REPORT.md`, `test-results/` | The 8 Dec 2026 accuracy test: report, every answer, and the judgments |
 

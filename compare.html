@@ -47,6 +47,11 @@
         </div>
         <p id="costNote" class="note"></p>
         <button id="stop" type="button" class="ghost" hidden>Stop</button>
+        <div id="liveBox" class="live" hidden>
+          <h4 id="liveTitle">Live reply</h4>
+          <pre id="liveText" class="livetext"></pre>
+          <div id="valState" class="valstate"></div>
+        </div>
         <h4>Activity</h4>
         <ol id="log" class="log"></ol>
         <p id="today" class="note"></p>
@@ -66,6 +71,7 @@
   <script src="core.js"></script>
   <script src="matcher.js"></script>
   <script src="shared.js"></script>
+  <script src="schema.js"></script>
   <script src="prompts.js"></script>
   <script src="claude.js"></script>
   <script src="compare.js"></script>

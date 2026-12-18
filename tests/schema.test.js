@@ -1,0 +1,20 @@
+// node tests/schema.test.js
+const assert = require('assert');
+const S = require('../schema.js');
+require('../prompts.js');
+const schema = globalThis.PCPrompts.LLM_SCHEMA;
+const good = { sites: [{ site: 'flipkart', match_id: 'fk1', confidence: 'high', reason: 'same pack' }, { site: 'ajio', match_id: null, confidence: 'low', reason: 'none' }], summary: 'ok' };
+assert.deepStrictEqual(S.validate(schema, good), []);
+const bad = JSON.parse(JSON.stringify(good));
+bad.sites[0].confidence = 'very sure'; delete bad.sites[1].reason; bad.extra = 1; bad.sites[1].match_id = 5;
+const e = S.validate(schema, bad);
+assert(e.some((x) => x.includes('sites[0].confidence must be one of')), e);
+assert(e.some((x) => x.includes('missing required field "reason"')), e);
+assert(e.some((x) => x.includes('unexpected field "extra"')), e);
+assert(e.some((x) => x.includes('sites[1].match_id must be string or null')), e);
+assert.deepStrictEqual(S.parseReply('```json\n{"a":1}\n```').value, { a: 1 });
+assert(S.parseReply('Sure! {"a":').error.includes('no JSON') || S.parseReply('Sure! {"a":').error.includes('not valid'));
+assert(S.parseReply('').error);
+assert.deepStrictEqual(S.partialPicks('{"sites":[{"site":"flipkart","match_id":"fk3","conf'), { flipkart: 'fk3' });
+assert.deepStrictEqual(S.partialPicks('{"site":"meesho", "match_id": null'), { meesho: null });
+console.log('schema tests passed:', e.length, 'errors found in the bad reply');

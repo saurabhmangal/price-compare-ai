@@ -27,7 +27,7 @@ import threading
 import time
 import uuid
 
-HOST_VERSION = "1.0.0"
+HOST_VERSION = "2.0.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.environ.get("PC_HOST_CONFIG") or os.path.join(HERE, "host_config.json")
 LOG_FILE = os.path.join(tempfile.gettempdir(), "price-compare-ai-host.log")
@@ -249,6 +249,15 @@ def clip(s, n):
 def compact_event(ev):
     """Shrink a stream-json event to what the extension shows (activity log, live token meter, result)."""
     t = ev.get("type")
+    if t == "stream_event":   # v2: --include-partial-messages; forward only the new text of the reply
+        e = ev.get("event") or {}
+        d = e.get("delta") or {}
+        if e.get("type") == "content_block_delta" and not ev.get("parent_tool_use_id"):
+            if d.get("type") == "text_delta" and d.get("text"):
+                return {"kind": "delta", "text": d["text"]}
+            if d.get("type") == "input_json_delta" and d.get("partial_json"):
+                return {"kind": "delta", "text": d["partial_json"], "json": True}
+        return None
     if t == "system":
         out = {"kind": "system", "subtype": ev.get("subtype")}
         if ev.get("subtype") == "init":
@@ -332,6 +341,8 @@ class Run:
             a += ["--max-budget-usd", "%.4f" % float(m["maxBudgetUsd"])]
         if m.get("fallbackModel"):
             a += ["--fallback-model", m["fallbackModel"]]
+        if m.get("partialMessages"):
+            a += ["--include-partial-messages"]
         if m.get("jsonSchema"):
             a += ["--json-schema", json.dumps(m["jsonSchema"], separators=(",", ":"))]
         if mode == "agent" and m.get("tools"):

@@ -71,7 +71,8 @@ Kore PVC Dumbbells 5kg | Sports
 Parker Vector Pen | Stationery</textarea></label>
         <div class="opts">
           <label><input type="checkbox" id="mLlm" checked> LLM pick mode</label>
-          <label><input type="checkbox" id="mAgent" checked> Agent mode</label>
+          <label>LLM pick models <input type="text" id="llmModels" value="haiku, sonnet" size="18"></label>
+          <label><input type="checkbox" id="mAgent"> Agent mode</label>
           <label>Agent on the first <input type="number" id="agentN" min="1" value="50"> products</label>
           <label>Pause between searches <input type="number" id="delay" min="0" value="4"> s</label>
           <label>Stop the test at <input type="number" id="budget" min="0.5" step="0.5" value="10"> USD (CLI estimate)</label>
@@ -90,7 +91,7 @@ Parker Vector Pen | Stationery</textarea></label>
     <p id="status" class="statusline"></p>
     <section class="panel">
       <header><h3>Results</h3><span id="count" class="note"></span></header>
-      <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>Product</th><th>Mode</th><th>Result</th>
+      <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>Product</th><th>Mode</th><th>Result</th><th>JSON</th>
         <th>Flipkart</th><th>Myntra</th><th>Meesho</th><th>Ajio</th><th class="n">Tokens</th><th class="n">Cost</th><th class="n">Time</th></tr></thead>
         <tbody></tbody></table></div>
     </section>

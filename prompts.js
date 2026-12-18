@@ -71,6 +71,25 @@ ${MATCH_RULES}`;
     additionalProperties: false
   };
 
+
+  // v2: the reply is plain JSON text, streamed as it is written, then checked by the extension (schema.js).
+  const LLM_SYSTEM_JSON = `You help an Indian shopper compare prices. A browser extension searched Indian shopping sites for one
+product and read each site's search results. For each site, decide which listing, if any, is exactly the product searched for.
+
+${MATCH_RULES}
+
+Reply with ONE JSON object and nothing else: no markdown, no code fences, no text before or after it.
+It must follow this JSON Schema exactly:
+` + JSON.stringify(LLM_SCHEMA) + `
+Give one entry in "sites" per site listed in the request, in the order listed. Put "site" first and "match_id" second in each
+entry. Keep each "reason" under 25 words and "summary" to one sentence.`;
+
+  function retryPrompt(prompt, badReply, errors) {
+    return prompt + '\n\nYour previous reply was rejected by the validator:\n- ' + errors.slice(0, 12).join('\n- ') +
+      '\n\nYour previous reply was:\n' + String(badReply || '').slice(0, 4000) +
+      '\n\nReply again with ONE corrected JSON object that follows the schema. No other text.';
+  }
+
   function agentTools(sites) {
     return [
       {
@@ -200,7 +219,7 @@ ${MATCH_RULES}`;
   }
 
   root.PCPrompts = {
-    SITE_NAMES, PREFIX, LLM_SYSTEM, AGENT_SYSTEM, LLM_SCHEMA, agentTools,
+    SITE_NAMES, PREFIX, LLM_SYSTEM, LLM_SYSTEM_JSON, retryPrompt, AGENT_SYSTEM, LLM_SCHEMA, agentTools,
     buildLlmPrompt, buildAgentPrompt, listingJson, fullTitle, statusNote
   };
 })(globalThis);

@@ -37,9 +37,14 @@ function newTest() {
   if ($('#mLlm').checked) modes.push('llm');
   if ($('#mAgent').checked) modes.push('agent');
   const agentN = Math.max(1, parseInt($('#agentN').value, 10) || products.length);
+  // v2: LLM pick can run on several models; each product goes through every model before the next product
+  const models = $('#llmModels').value.split(',').map((x) => x.trim()).filter((x) => /^[a-z0-9.-]+$/i.test(x));
   const plan = [];
   for (const mode of modes) {
-    products.forEach((p, i) => { if (mode === 'llm' || i < agentN) plan.push({ i, mode }); });
+    products.forEach((p, i) => {
+      if (mode === 'llm') (models.length ? models : [null]).forEach((model) => plan.push({ i, mode, model }));
+      else if (i < agentN) plan.push({ i, mode });
+    });
   }
   return {
     id: 't' + Date.now().toString(36), createdAt: Date.now(), products, plan, next: 0, results: [],
@@ -48,14 +53,26 @@ function newTest() {
   };
 }
 
+const groupOf = (r) => (r.mode === 'llm' ? 'llm:' + (r.requestedModel || r.model || '?') : 'agent');
+const blank = () => ({ n: 0, ok: 0, tokens: 0, cost: 0, ms: 0, checked: 0, valid1: 0, valid: 0, retried: 0, ttft: 0, ttftN: 0 });
+
 function totals() {
-  const t = { llm: { n: 0, ok: 0, tokens: 0, cost: 0, ms: 0 }, agent: { n: 0, ok: 0, tokens: 0, cost: 0, ms: 0 } };
+  const t = { llm: blank(), agent: blank(), groups: {} };
   for (const r of T.results) {
-    const m = t[r.mode];
-    m.n += 1;
-    if (r.status === 'ok') m.ok += 1;
-    if (r.usage) { m.tokens += r.usage.total || 0; m.cost += r.usage.costUsd || 0; }
-    m.ms += r.durationMs || 0;
+    for (const m of [t[r.mode], t.groups[groupOf(r)] || (t.groups[groupOf(r)] = blank())]) {
+      m.n += 1;
+      if (r.status === 'ok') m.ok += 1;
+      if (r.usage) { m.tokens += r.usage.total || 0; m.cost += r.usage.costUsd || 0; }
+      m.ms += r.durationMs || 0;
+      const v = r.validation;
+      if (v && v.length) {
+        m.checked += 1;
+        if (v[0].ok) m.valid1 += 1;
+        if (v[v.length - 1].ok) m.valid += 1;
+        if (v.length > 1) m.retried += 1;
+        if (v[0].ttftMs != null) { m.ttft += v[0].ttftMs; m.ttftN += 1; }
+      }
+    }
   }
   t.cost = t.llm.cost + t.agent.cost;
   t.tokens = t.llm.tokens + t.agent.tokens;
@@ -98,8 +115,9 @@ function exportData() {
 // ------------------------------------------------------------------ one search
 async function runOne(step) {
   const p = T.products[step.i];
-  const token = T.id + '-' + step.i + '-' + step.mode + '-' + T.attempts;
-  const url = chrome.runtime.getURL('compare.html') + '?q=' + encodeURIComponent(p.q) + '&mode=' + step.mode + '&test=' + token;
+  const token = T.id + '-' + step.i + '-' + step.mode + (step.model ? '-' + step.model : '') + '-' + T.attempts;
+  const url = chrome.runtime.getURL('compare.html') + '?q=' + encodeURIComponent(p.q) + '&mode=' + step.mode + '&test=' + token +
+    (step.model ? '&model=' + encodeURIComponent(step.model) : '');
   const me = await chrome.tabs.getCurrent();
   const tab = await chrome.tabs.create({ url, active: false, windowId: me && me.windowId });
   const key = 'pcaiTest:' + token;
@@ -125,7 +143,7 @@ async function runOne(step) {
   await chrome.tabs.remove(tab.id).catch(() => {});
   await chrome.storage.local.remove(key);
   if (!rec) rec = { status: 'timeout', failure: 'No result within ' + Math.round(TIMEOUT[step.mode] / 60000) + ' minutes.' };
-  return Object.assign({ i: step.i, q: p.q, cat: p.cat, mode: step.mode, attempt: T.attempts, at: new Date().toISOString() }, rec);
+  return Object.assign({ i: step.i, q: p.q, cat: p.cat, mode: step.mode, requestedModel: step.model || null, attempt: T.attempts, at: new Date().toISOString() }, rec);
 }
 
 /** When to try again after a usage/rate limit: the reset time Claude reported, else a growing back-off. */
@@ -165,7 +183,8 @@ async function loop() {
   if (!T.settings) {
     const s = await PCAI.getSettings();
     T.settings = { llmModel: s.llmModel, agentModel: s.agentModel, llmMaxTurns: s.llmMaxTurns, agentMaxTurns: s.agentMaxTurns,
-      llmBudgetUsd: s.llmBudgetUsd, agentBudgetUsd: s.agentBudgetUsd, listingsPerSite: s.listingsPerSite, sites: s.sites };
+      llmBudgetUsd: s.llmBudgetUsd, agentBudgetUsd: s.agentBudgetUsd, listingsPerSite: s.listingsPerSite, sites: s.sites,
+      jsonMode: s.jsonMode, streamReply: s.streamReply };
   }
   await persist();
   await ensureBridge();
@@ -176,7 +195,7 @@ async function loop() {
     if (T.waitUntil) { T.waitUntil = 0; await persist(); }
     if (totals().cost >= T.budgetUsd) { T.stopReason = 'Test budget of ' + usd(T.budgetUsd) + ' reached.'; break; }
     const step = T.plan[T.next];
-    setStatus('Running ' + (T.next + 1) + ' of ' + T.plan.length + ': ' + T.products[step.i].q + ' (' + (step.mode === 'llm' ? 'LLM pick' : 'Agent') + ')');
+    setStatus('Running ' + (T.next + 1) + ' of ' + T.plan.length + ': ' + T.products[step.i].q + ' (' + (step.mode === 'llm' ? 'LLM pick' + (step.model ? ' · ' + step.model : '') : 'Agent') + ')');
     const rec = await runOne(step);
     if (rec.status === 'paused') break;
     const failure = rec.failure || '';
@@ -239,6 +258,14 @@ function siteCell(r, site) {
   return el('td', { class: 's', title: s.title || s.reason || '' }, main, el('span', { class: 't', text: s.title || '' }));
 }
 
+function jsonCell(r) {
+  const v = r.validation;
+  if (!v || !v.length) return el('td', { class: 's', text: '—' });
+  const last = v[v.length - 1];
+  const text = v[0].ok ? '✓ first try' : last.ok ? '↻ valid after retry' : '✗ invalid';
+  return el('td', { class: 's', title: v.filter((x) => !x.ok).map((x) => 'Reply ' + x.attempt + ': ' + x.errors.join('; ')).join('\n') }, text);
+}
+
 function render() {
   if (!T) { $('#state').textContent = 'Idle'; return; }
   const t = totals();
@@ -249,8 +276,13 @@ function render() {
   tiles.textContent = '';
   const tile = (h, b, p) => tiles.append(el('div', { class: 'tile' }, el('h4', { text: h }), el('b', { text: b }), el('p', { text: p })));
   tile('Progress', T.next + ' / ' + T.plan.length, T.products.length + ' products · ' + T.limitWaits + ' limit waits');
-  tile('LLM pick', t.llm.n ? usd(t.llm.cost / t.llm.n) + ' / search' : '—',
-    t.llm.n + ' done · ' + t.llm.ok + ' ok · ' + num(t.llm.n ? t.llm.tokens / t.llm.n : 0) + ' tokens · ' + dur(t.llm.n ? t.llm.ms / t.llm.n : null));
+  const pct = (a, b) => (b ? Math.round(1000 * a / b) / 10 + '%' : '—');
+  for (const [g, m] of Object.entries(t.groups)) {
+    if (!g.startsWith('llm:')) continue;
+    tile('LLM pick · ' + g.slice(4), m.n ? usd(m.cost / m.n) + ' / search' : '—',
+      m.n + ' done · ' + m.ok + ' ok · valid JSON ' + pct(m.valid1, m.checked) + ' first try, ' + pct(m.valid, m.checked) + ' after retry · ' +
+      dur(m.n ? m.ms / m.n : null) + (m.ttftN ? ' · first words ' + dur(m.ttft / m.ttftN) : ''));
+  }
   tile('Agent', t.agent.n ? usd(t.agent.cost / t.agent.n) + ' / search' : '—',
     t.agent.n + ' done · ' + t.agent.ok + ' ok · ' + num(t.agent.n ? t.agent.tokens / t.agent.n : 0) + ' tokens · ' + dur(t.agent.n ? t.agent.ms / t.agent.n : null));
   tile('Spent', usd(t.cost), num(t.tokens) + ' tokens · stops at ' + usd(T.budgetUsd));
@@ -263,7 +295,8 @@ function render() {
   for (const r of T.results.slice().reverse().slice(0, 300)) {
     const [label, cls] = STATUS[r.status] || [r.status, 'mid'];
     tb.append(el('tr', { title: r.failure || '' }, el('td', { text: r.i + 1 }), el('td', { class: 'q', title: r.q, text: r.q }),
-      el('td', { text: r.mode === 'llm' ? 'LLM' : 'Agent' }), el('td', null, el('span', { class: 'st ' + cls, text: label })),
+      el('td', { text: r.mode === 'llm' ? 'LLM · ' + (r.requestedModel || r.model || '') : 'Agent' }), el('td', null, el('span', { class: 'st ' + cls, text: label })),
+      jsonCell(r),
       siteCell(r, 'flipkart'), siteCell(r, 'myntra'), siteCell(r, 'meesho'), siteCell(r, 'ajio'),
       el('td', { class: 'n', text: r.usage ? num(r.usage.total) : '—' }), el('td', { class: 'n', text: r.usage ? usd(r.usage.costUsd) : '—' }),
       el('td', { class: 'n', text: dur(r.durationMs) })));

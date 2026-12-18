@@ -5,7 +5,7 @@
   const DEFAULTS = {
     sites: { flipkart: true, myntra: true, meesho: true, ajio: true },
     mode: 'llm',                 // 'llm' = extension reads the pages, Claude picks; 'agent' = Claude drives the searches
-    llmModel: 'sonnet', agentModel: 'sonnet',
+    llmModel: 'haiku', agentModel: 'sonnet',
     llmMaxTurns: 4, agentMaxTurns: 16,
     llmBudgetUsd: 0.10, agentBudgetUsd: 0.75,   // hard cap per search, passed to --max-budget-usd
     dailyBudgetUsd: 2.00,                       // 0 = no daily limit
@@ -14,7 +14,11 @@
     keepTabs: false,
     isolate: true,               // --setting-sources project in an empty folder: skip your hooks, plugins, CLAUDE.md
     bare: false,                 // --bare: fastest, but needs ANTHROPIC_API_KEY
-    claudePath: ''
+    claudePath: '',
+    // v2
+    jsonMode: 'text',            // 'text' = Claude writes JSON as text (streams live, checked by the extension); 'cli' = --json-schema
+    streamReply: true,           // --include-partial-messages: show the reply while it arrives
+    testBreakFirstReply: false   // demo/test only: spoil the first reply so the validator rejects it and the retry runs
   };
 
   const MODELS = [

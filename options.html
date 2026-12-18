@@ -57,6 +57,12 @@
 
     <section class="panel">
       <header><h3>Cost limits</h3></header>
+      <h4>Reply format (v2)</h4>
+      <div class="row"><label>How LLM pick returns JSON</label>
+        <select data-key="jsonMode"><option value="text">JSON as text – streams live, checked here, one retry with the error (recommended)</option>
+          <option value="cli">Claude CLI --json-schema – CLI enforces the schema, still checked here</option></select></div>
+      <div class="row"><label><input type="checkbox" data-key="streamReply" data-bool> <span>Show Claude's reply while it arrives (streaming)</span></label></div>
+      <div class="row"><label><input type="checkbox" data-key="testBreakFirstReply" data-bool> <span>Test the retry: spoil the first reply on purpose so validation fails once</span></label></div>
       <div class="row"><label>Max cost per search – LLM pick (USD)</label><input type="number" min="0.005" step="0.01" data-key="llmBudgetUsd" data-num></div>
       <div class="row"><label>Max cost per search – Agent (USD)</label><input type="number" min="0.01" step="0.05" data-key="agentBudgetUsd" data-num></div>
       <div class="row"><label>Daily limit for all searches (USD, 0 = none)</label><input type="number" min="0" step="0.5" data-key="dailyBudgetUsd" data-num></div>

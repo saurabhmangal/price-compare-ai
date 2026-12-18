@@ -10,7 +10,7 @@ const S = {
   query: '', mode: 'llm', settings: null, sites: [], cards: {}, raw: {}, idMap: {}, answer: {}, phase: {},
   tabIds: {}, oldTabs: [], me: null, bridge: null, hello: null, runId: null, live: null, startTs: 0, timer: null,
   toolCalls: 0, searches: {}, opens: 0, counters: {}, finished: false, usage: null, summaryText: '',
-  test: null, queries: []
+  test: null, queries: [], stream: null, validation: [], modelOverride: null
 };
 
 // ------------------------------------------------------------------ accuracy-test reporting (aitest.html)
@@ -45,6 +45,8 @@ async function reportTest(status, failure) {
       costUsd: u.costUsd, turns: u.turns, apiMs: u.apiMs, partial: u.partial } : null,
     durationMs: S.endTs && S.startTs ? S.endTs - S.startTs : null, toolCalls: S.toolCalls, queries: S.queries,
     summary: S.summaryText || null, sites, listings,
+    requestedModel: S.mode === 'llm' ? (S.modelOverride || S.settings.llmModel) : null,
+    validation: S.mode === 'llm' ? S.validation.map((v) => ({ attempt: v.attempt, ok: v.ok, errors: v.errors.slice(0, 6), ms: v.ms, ttftMs: v.ttftMs })) : null,
     log: [...document.querySelectorAll('#log li')].map((li) => li.innerText.replace(/\s+/g, ' ')).slice(-60)
   };
   await chrome.storage.local.set({ ['pcaiTest:' + S.test]: rec });
@@ -331,6 +333,8 @@ function onEvent(ev) {
     }
   } else if (ev.kind === 'system' && ev.subtype === 'api_retry') {
     log('API busy or unreachable (' + (ev.error || ev.error_status || 'retry') + '), retrying – attempt ' + ev.attempt, 'warn');
+  } else if (ev.kind === 'delta') {
+    if (S.mode === 'llm') onDelta(ev.text || '');
   } else if (ev.kind === 'assistant') {
     if (S.live.add(ev)) renderMeter();
     for (const b of ev.blocks || []) {
@@ -452,7 +456,7 @@ function claudeRequest(extra) {
   return Object.assign({
     runId: 'r' + Date.now().toString(36),
     mode: S.mode,
-    model: llm ? st.llmModel : st.agentModel,
+    model: S.modelOverride || (llm ? st.llmModel : st.agentModel),
     maxTurns: llm ? st.llmMaxTurns : st.agentMaxTurns,
     maxBudgetUsd: llm ? st.llmBudgetUsd : st.agentBudgetUsd,
     isolate: st.isolate, bare: st.bare, claudePath: st.claudePath || undefined
@@ -480,23 +484,126 @@ async function runLlm() {
   for (const s of usable) sitesRaw[s] = S.raw[s];
   const { prompt, idMap } = PCPrompts.buildLlmPrompt(S.query, sitesRaw, S.settings.listingsPerSite);
   Object.assign(S.idMap, idMap);
-  log('Sending ' + Object.keys(idMap).length + ' listings to Claude (' + S.settings.llmModel + ')');
+  log('Sending ' + Object.keys(idMap).length + ' listings to Claude (' + (S.modelOverride || S.settings.llmModel) + ')');
   for (const s of usable) setPhase(s, 'thinking', (S.raw[s].items || []).length + ' listings read · Claude is choosing…');
-  const done = await S.bridge.run(claudeRequest({ prompt, systemPrompt: PCPrompts.LLM_SYSTEM, jsonSchema: PCPrompts.LLM_SCHEMA }),
-    { onEvent, onStarted: (m) => { S.runId = m.runId; $('#stop').hidden = false; } });
-  let out = done.result && done.result.structured_output;
-  if (!out && done.result && typeof done.result.result === 'string') {
-    const m = done.result.result.match(/\{[\s\S]*\}/);
-    try { out = m && JSON.parse(m[0]); } catch (e) { out = null; }
+
+  // 3. v2: stream the reply, check it against the schema, and retry once with the validator's errors
+  const cliSchema = S.settings.jsonMode === 'cli';
+  const runs = [];
+  let attemptPrompt = prompt, out = null;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    startLiveReply(attempt);
+    const t0 = Date.now();
+    const done = await S.bridge.run(claudeRequest({
+      prompt: attemptPrompt,
+      systemPrompt: cliSchema ? PCPrompts.LLM_SYSTEM : PCPrompts.LLM_SYSTEM_JSON,
+      jsonSchema: cliSchema ? PCPrompts.LLM_SCHEMA : undefined,
+      partialMessages: S.settings.streamReply !== false
+    }), { onEvent, onStarted: (m) => { S.runId = m.runId; $('#stop').hidden = false; } });
+    runs.push(done);
+    if (done.cancelled || !done.result || done.result.is_error) break;
+    const r = done.result;
+    let text = r.structured_output ? JSON.stringify(r.structured_output) : String(r.result || '');
+    if (!S.stream.text && text) S.stream.text = text;           // no partial messages: show the whole reply at once
+    if (attempt === 1 && S.settings.testBreakFirstReply && !S.test) {
+      text = text.replace(/"confidence"\s*:\s*"(high|medium|low)"/, '"confidence":"very sure"');
+      log('Test setting: the first reply was changed on purpose so the validator rejects it', 'warn');
+    }
+    const parsed = PCSchema.parseReply(text);
+    const errors = parsed.error ? [parsed.error] : PCSchema.validate(PCPrompts.LLM_SCHEMA, parsed.value).concat(checkAgainstRequest(parsed.value, usable));
+    S.validation.push({ attempt, ok: !errors.length, errors, ms: Date.now() - t0, ttftMs: S.stream.firstAt ? S.stream.firstAt - t0 : null });
+    renderValidation();
+    if (!errors.length) { out = parsed.value; log('Reply ' + attempt + ' passed validation', 'ok'); break; }
+    log('Reply ' + attempt + ' failed validation: ' + errors.slice(0, 3).join('; ') + (errors.length > 3 ? ' …' : ''), attempt === 1 ? 'warn' : 'err');
+    if (attempt === 1) {
+      log('Retrying once, with the validator\'s errors in the prompt', 'warn');
+      attemptPrompt = PCPrompts.retryPrompt(prompt, text, errors);
+    }
   }
-  if (out && Array.isArray(out.sites)) {
-    const { next, problems } = applyAnswer(out.sites, 'match_id');
-    if (problems.length) log('Ignored: ' + problems.join('; '), 'warn');
+  if (out) {
+    const { next } = applyAnswer(out.sites, 'match_id');
     for (const s of usable) S.answer[s] = next[s] || { item: null, reason: 'Claude did not answer for this site.' };
     S.summaryText = String(out.summary || '').slice(0, 300);
     log('Claude picked the listings');
+  } else if (S.validation.length) {
+    for (const s of usable) S.answer[s] = { item: null, reason: 'Claude\'s reply was still invalid after one retry, so nothing is shown.' };
   }
-  return done;
+  return mergeRuns(runs);
+}
+
+// v2: problems the JSON Schema cannot see: wrong sites, made-up or cross-site listing ids, duplicates
+function checkAgainstRequest(v, usable) {
+  const errors = [];
+  const seen = new Set();
+  (v.sites || []).forEach((r, i) => {
+    if (!r || typeof r !== 'object') return;
+    if (!usable.includes(r.site)) errors.push('sites[' + i + '].site "' + r.site + '" was not in the request (sites: ' + usable.join(', ') + ')');
+    if (seen.has(r.site)) errors.push('sites[' + i + '] repeats site "' + r.site + '"');
+    seen.add(r.site);
+    if (r.match_id != null) {
+      const e = S.idMap[r.match_id];
+      if (!e) errors.push('sites[' + i + '].match_id "' + r.match_id + '" is not a listing id from the request');
+      else if (e.site !== r.site) errors.push('sites[' + i + '].match_id "' + r.match_id + '" belongs to ' + e.site + ', not ' + r.site);
+    }
+  });
+  for (const s of usable) if (!seen.has(s)) errors.push('sites has no entry for "' + s + '"');
+  return errors;
+}
+
+// add up two CLI runs (first reply + retry) so tokens, cost and time cover both
+function mergeRuns(runs) {
+  if (runs.length < 2) return runs[0] || null;
+  const last = runs[runs.length - 1];
+  const rs = runs.map((d) => d.result).filter(Boolean);
+  if (!rs.length) return last;
+  const r = Object.assign({}, rs[rs.length - 1]);
+  const add = (k) => rs.reduce((a, x) => a + (x[k] || 0), 0);
+  r.total_cost_usd = add('total_cost_usd'); r.duration_api_ms = add('duration_api_ms'); r.num_turns = add('num_turns');
+  r.modelUsage = {};
+  for (const x of rs) {
+    for (const [m, u] of Object.entries(x.modelUsage || {})) {
+      const t = r.modelUsage[m] || (r.modelUsage[m] = {});
+      for (const [k, v] of Object.entries(u)) if (typeof v === 'number') t[k] = (t[k] || 0) + v;
+    }
+  }
+  return Object.assign({}, last, { result: r });
+}
+
+// ------------------------------------------------------------------ v2: live reply + validation panel
+function startLiveReply(attempt) {
+  S.stream = { text: '', firstAt: 0, attempt };
+  $('#liveBox').hidden = false;
+  $('#liveTitle').textContent = attempt === 1 ? 'Live reply' : 'Live reply · retry';
+  $('#liveText').textContent = '';
+  $('#liveText').classList.add('typing');
+}
+
+function onDelta(text) {
+  if (!S.stream) return;
+  if (!S.stream.firstAt) { S.stream.firstAt = Date.now(); log('First words of the reply arrived', 'claude'); }
+  S.stream.text += text;
+  const box = $('#liveText');
+  box.textContent = S.stream.text;
+  box.scrollTop = box.scrollHeight;
+  const picks = PCSchema.partialPicks(S.stream.text);
+  for (const [site, id] of Object.entries(picks)) {
+    if (!S.sites.includes(site) || S.answer[site]) continue;
+    const e = id && S.idMap[id];
+    setPhase(site, 'thinking', e ? 'Claude is choosing ' + id + ' · ₹' + Number(e.item.price || 0).toLocaleString('en-IN') + ' (checking…)'
+      : 'Claude found no match (checking…)');
+  }
+}
+
+function renderValidation() {
+  $('#liveText').classList.remove('typing');
+  const box = $('#valState');
+  box.textContent = '';
+  for (const v of S.validation) {
+    box.append(el('div', { class: 'val ' + (v.ok ? 'ok' : 'bad') },
+      el('b', { text: (v.ok ? '✓ Reply ' : '✗ Reply ') + v.attempt + (v.ok ? ' valid' : ' invalid') }),
+      el('span', { text: ' · ' + dur(v.ms) + (v.ttftMs != null ? ' · first words after ' + dur(v.ttftMs) : '') }),
+      v.ok ? '' : el('ul', null, ...v.errors.slice(0, 4).map((e) => el('li', { text: e })))));
+  }
 }
 
 async function runRules() {
@@ -686,6 +793,7 @@ window.addEventListener('beforeunload', () => { if (S.bridge && S.runId && !S.fi
   S.settings = settings;
   const q = (params.get('q') || '').trim();
   S.test = params.get('test') || null;
+  S.modelOverride = /^[a-z0-9.-]+$/i.test(params.get('model') || '') ? params.get('model') : null;
   if (q) {
     start(q, mode).catch(async (e) => {
       log('Unexpected error: ' + (e && e.message || e), 'err');

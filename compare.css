@@ -54,3 +54,19 @@
 .log .claude span { color: var(--accent); }
 .log .warn span { color: var(--warn); }
 .log .err span { color: var(--bad); font-weight: 600; }
+
+/* v2: streamed reply + validation result */
+.live { margin: 10px 0 4px; }
+.livetext { margin: 0; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-word; font: 11.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 8px 10px; }
+.livetext.typing::after { content: '▍'; color: #7dd3fc; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.valstate { display: grid; gap: 6px; margin-top: 6px; font-size: 12px; }
+.val { border-radius: 8px; padding: 6px 8px; border: 1px solid var(--line); }
+.val.ok { background: #ecfdf3; border-color: #abefc6; }
+.val.ok b { color: #067647; }
+.val.bad { background: #fef3f2; border-color: #fecdca; }
+.val.bad b { color: #b42318; }
+.val span { color: var(--muted); }
+.val ul { margin: 4px 0 0 16px; padding: 0; }
+.log .ok span { color: #067647; }

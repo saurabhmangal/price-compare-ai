@@ -11,12 +11,15 @@ Token counts are rough (characters / 4) so the CLI's cost estimate has realistic
 Usage: python3 mock_api.py PORT [LOGFILE]
 """
 import json
+import os
 import re
 import sys
+import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG = sys.argv[2] if len(sys.argv) > 2 else None
+CHUNK_DELAY = float(os.environ.get("MOCK_CHUNK_DELAY", "0.02"))
 
 
 def log(*a):
@@ -93,11 +96,40 @@ def pick(product, listings):
     return None
 
 
+def llm_sites(prompt, product):
+    sites = []
+    for site, prefix in (("flipkart", "fk"), ("myntra", "my"), ("meesho", "ms"), ("ajio", "aj")):
+        lines = re.findall(r"\[(" + prefix + r"\d+)\]\s*(.+)", prompt)
+        listings = [{"id": i, "title": t.split(" | ")[0]} for i, t in lines]
+        hit = pick(product, listings)
+        if lines or site in prompt.lower():
+            sites.append({"site": site, "match_id": hit["id"] if hit else None,
+                          "confidence": "high" if hit else "medium",
+                          "reason": ("Title names every searched word: " + hit["title"][:80]) if hit
+                          else "No listing is this exact product.",
+                          "caveat": ""})
+    return sites
+
+
+def system_text(body):
+    s = body.get("system")
+    return s if isinstance(s, str) else " ".join(b.get("text", "") for b in s or [] if isinstance(b, dict))
+
+
 def respond(body):
     """Return (content_blocks, stop_reason) for this request."""
     names = [t.get("name") for t in body.get("tools") or []]
     prompt = first_user_text(body)
     product = product_of(prompt)
+    if "Reply with ONE JSON object" in system_text(body) and not names:   # v2: JSON as plain text
+        retry = "rejected by the validator" in prompt
+        out = {"sites": llm_sites(prompt, product), "summary": "Mock comparison for " + product}
+        if "badjson" in product.lower() and not retry and out["sites"]:     # first reply breaks the schema on purpose
+            out["sites"][0]["confidence"] = "very sure"
+            out["sites"][-1]["price"] = 999
+        if "brokenjson" in product.lower() and not retry:
+            return [{"type": "text", "text": "Here you go: " + json.dumps(out)[:-3]}], "end_turn"
+        return [{"type": "text", "text": json.dumps(out, indent=1)}], "end_turn"
     if "StructuredOutput" in names:
         if tool_uses(body):
             return [{"type": "text", "text": "Done."}], "end_turn"
@@ -199,7 +231,6 @@ class H(BaseHTTPRequestHandler):
                 return
         blocks, stop = respond(body)
         if "slowtest" in json.dumps(body.get("messages", []))[:4000]:
-            import time
             time.sleep(8)   # lets the end-to-end test press Stop while a request is in flight
         in_tok = max(50, len(json.dumps(body.get("messages", [])) + json.dumps(body.get("system", ""))) // 4)
         out_tok = max(10, len(json.dumps(blocks)) // 4)
@@ -229,8 +260,11 @@ class H(BaseHTTPRequestHandler):
             if b["type"] == "text":
                 ev("content_block_start", {"type": "content_block_start", "index": i,
                                            "content_block": {"type": "text", "text": ""}})
-                ev("content_block_delta", {"type": "content_block_delta", "index": i,
-                                           "delta": {"type": "text_delta", "text": b["text"]}})
+                t = b["text"]
+                for k in range(0, len(t), 24):      # small chunks with a pause, so streaming is visible
+                    ev("content_block_delta", {"type": "content_block_delta", "index": i,
+                                               "delta": {"type": "text_delta", "text": t[k:k + 24]}})
+                    time.sleep(CHUNK_DELAY)
             else:
                 ev("content_block_start", {"type": "content_block_start", "index": i, "content_block": {
                     "type": "tool_use", "id": b["id"], "name": b["name"], "input": {}}})
