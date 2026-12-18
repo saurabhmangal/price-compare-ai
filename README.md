@@ -15,7 +15,7 @@ Companion code for the article *AI Strategy — Without AI?*
 
 ## What's new in version 2
 
-Version 1 is tagged [`v1.0.0`](../../tree/v1.0.0). Version 2 changes how LLM pick talks to the model:
+Version 1 is kept on the [`v1` branch](../../tree/v1). Version 2 changes how LLM pick talks to the model:
 
 - **Streaming.** The helper runs the Claude CLI with `--include-partial-messages` and passes each new piece of text to the page.
   A *Live reply* panel shows the JSON as it is written, and each site card shows its pick as soon as that part arrives
