@@ -288,9 +288,12 @@ function renderMeta(extra) {
     add('Model', (extra && extra.model) || (S.mode === 'llm' ? S.settings.llmModel : S.settings.agentModel));
   }
   if (S.hello) {
-    add('Claude CLI', S.hello.claudeVersion || '—');
     const a = S.hello.auth;
-    add('Signed in', a ? (a.loggedIn ? 'yes · ' + (a.authMethod || '') : 'no') : '—');
+    if (S.useApi) add('Connection', (a && /gemini/.test(a.authMethod) ? 'Gemini' : 'Anthropic') + ' API · your key');
+    else {
+      add('Claude CLI', S.hello.claudeVersion || '—');
+      add('Signed in', a ? (a.loggedIn ? 'yes · ' + (a.authMethod || '') : 'no') : '—');
+    }
   }
   if (S.mode !== 'rules') {
     add('Limits', (S.mode === 'llm' ? S.settings.llmMaxTurns : S.settings.agentMaxTurns) + ' turns · ' +
@@ -324,6 +327,7 @@ function renderMeter() {
   $('#costLabel').textContent = meaning.billed === false ? 'API-equivalent cost' : 'Estimated cost';
   $('#costNote').textContent = meaning.billed === false
     ? 'You are signed in with a Claude plan, so this run is covered by your plan’s usage limits; the dollar figure is what it would cost on the API. Figures come from the Claude CLI and are estimates.'
+    : S.useApi ? 'Cost is worked out here from the token counts the API returns and list prices; your bill can differ slightly.'
     : 'Cost is the Claude CLI’s estimate from token counts and list prices; your bill can differ slightly.';
 }
 

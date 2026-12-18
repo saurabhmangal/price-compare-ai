@@ -94,6 +94,7 @@ document.addEventListener('change', async (e) => {
 async function showProvider() {
   const s = await PCAI.getSettings();
   for (const d of document.querySelectorAll('.apiOnly')) d.hidden = !d.dataset.for.split(' ').includes(s.provider);
+  $('#conn').hidden = s.provider !== 'cli';   // the Claude Code panel matters only for that connection (and Agent mode)
   const st = $('#provState');
   const key = s.provider === 'anthropic' ? s.anthropicApiKey : s.provider === 'gemini' ? s.geminiApiKey : null;
   st.className = 'state' + (s.provider === 'cli' ? '' : key ? ' ok' : ' missing');

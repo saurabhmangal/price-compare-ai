@@ -68,6 +68,11 @@ off when you compare two models, so each model answers every site.
   (Sparx sandals, Aurelia kurta, American Tourister backpack, Lavie handbag, Plum face wash). The 50-product set is one
   click away. Models can be mixed, e.g. `haiku, gemini-flash-latest`.
 
+**v2.2 demo video (simulated):** [docs/price-compare-ai-v2.2-demo-simulated.mp4](docs/price-compare-ai-v2.2-demo-simulated.mp4)
+shows the API-key setup, a streamed LLM pick, a failed validation with its retry, the 5-product Haiku-vs-Sonnet test and the
+usage page. It runs the real extension, but the AI is the stand-in from `tests/mock_api.py` and the shop pages are samples
+(`tests/demo/`), so its numbers are not real results.
+
 Settings → *Reply format (v2)* lets you switch to the CLI's own `--json-schema` mode (the reply is still validated here),
 turn streaming off, or spoil the first reply on purpose to watch the retry happen.
 Version 2 works with the version 1 helper too, but then the reply appears only when it is complete; run the installer
