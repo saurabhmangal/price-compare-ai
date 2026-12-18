@@ -82,9 +82,9 @@ again to get streaming.
 
 ## Demo
 
-[![Watch the v2.2 real run](docs/real-run-poster.jpg)](docs/price-compare-ai-v2.2-real-run.mp4)
+[![Watch the v2.2 real run](docs/real-run-poster.jpg)](https://youtu.be/NGAuZxyLoXc)
 
-**Version 2.2, real run (98 s):** [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4). Recorded on
+**Version 2.2, real run (98 s):** [watch on YouTube](https://youtu.be/NGAuZxyLoXc) or [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4). Recorded on
 my own Chrome on 18 Dec 2026 with the live Flipkart, Myntra, Meesho and Ajio pages and real Claude answers: a streamed LLM
 pick on Claude Haiku, a validation failure fixed by the one retry, the 5-product Haiku vs Sonnet test, and its results
 (see [RESULTS.md](RESULTS.md)).
