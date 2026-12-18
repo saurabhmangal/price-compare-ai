@@ -1,3 +1,5 @@
+# Builds the real-run video from screenshots of my Chrome taken during the 18 Dec 2026 run. Kept for reference:
+# the screenshot paths point to the session that recorded them, so it does not run elsewhere.
 # Real demo: screenshots of the user's own Chrome during the 18 Dec two-model run, cropped below the tab strip and bookmarks bar.
 import os, subprocess, json
 from PIL import Image, ImageDraw, ImageFont

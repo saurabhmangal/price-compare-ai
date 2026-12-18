@@ -82,10 +82,15 @@ again to get streaming.
 
 ## Demo
 
-[![Watch the 70-second demo](docs/demo-poster.jpg)](docs/price-compare-ai-demo.mp4)
+[![Watch the v2.2 real run](docs/real-run-poster.jpg)](docs/price-compare-ai-v2.2-real-run.mp4)
 
-[Watch the 70-second demo](docs/price-compare-ai-demo.mp4): the toolbar popup, Rules mode on four sites, Agent mode with its
-live token and cost meter, and the Usage & cost page. The demo replays listings and an agent run recorded on 8 Dec 2026.
+**Version 2.2, real run (98 s):** [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4). Recorded on
+my own Chrome on 18 Dec 2026 with the live Flipkart, Myntra, Meesho and Ajio pages and real Claude answers: a streamed LLM
+pick on Claude Haiku, a validation failure fixed by the one retry, the 5-product Haiku vs Sonnet test, and its results
+(see [RESULTS.md](RESULTS.md)).
+
+Version 1 (70 s): [docs/price-compare-ai-demo.mp4](docs/price-compare-ai-demo.mp4): the toolbar popup, Rules mode on four
+sites, Agent mode with its live token and cost meter, and the Usage & cost page (replays listings recorded on 8 Dec 2026).
 
 ## Quick start (Rules mode, no AI)
 
