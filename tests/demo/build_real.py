@@ -56,14 +56,39 @@ add(card([('h', 'Price Compare AI · v2.2'), ('s', 'Chrome extension · LLM pick
           ('p', 'Streaming replies  ·  JSON Schema validation with one retry  ·  two-model test'),
           ('p', 'Recorded on my own Chrome: live Flipkart, Myntra, Meesho and Ajio, real Claude answers')], 'comp/title.jpg'), 5)
 add(framed(1797610515355, 1, 'Connected to Claude Haiku', 'Settings: Claude Code on this computer · LLM pick model = Haiku · JSON as text, streamed, validated', out='comp/settings.jpg'), 5.5)
+STREAM = [(1797611570510, 'Sites read; Rules is sure on Ajio, the other three go to Claude Haiku', 2.6),
+          (1797611575969, 'Waiting for the first words…', 1.6),
+          (1797611578036, 'The JSON reply streams in; each card already shows its pick (checking…)', 3.4),
+          (1797611581374, 'Whole reply checked against the JSON Schema: ✓ Reply 1 valid', 3.4),
+          (1797611623917, 'Result: lowest price ₹577 on Myntra; Meesho kept out (brand not verified)', 4.5)]
+for i, (ms, sub, secs) in enumerate(STREAM):
+    add(framed(ms, 2, 'Streaming: LLM pick on Claude Haiku, live', sub, out=f'comp/stream{i}.jpg'), secs, fade=(i == 0))
+    if i == 2:
+        add(framed(ms, 2, 'Streaming: LLM pick on Claude Haiku, live', 'Close-up: the reply as it arrives, while the cards show the picks',
+                   crop=(200, 110, 995, 500), out='comp/stream_zoom.jpg'), 3.6, fade=False)
+    if i == 3:
+        add(framed(ms, 2, 'Streaming: LLM pick on Claude Haiku, live', 'Close-up: validated · 11.1 s · first words after 9.1 s',
+                   crop=(790, 200, 995, 600), out='comp/stream_zoom2.jpg'), 3.2, fade=False)
+RETRY = [(1797611653924, 'Same search with the test setting that spoils the first reply on purpose', 2.4),
+         (1797611663299, 'Reply 1 streams in…', 2.4),
+         (1797611668820, '✗ Reply 1 invalid: "confidence must be one of high, medium, low" → retry once with that error', 4.2),
+         (1797611680855, '✓ Reply 2 valid: the model fixed it; both calls counted in tokens and cost', 4.5)]
+for i, (ms, sub, secs) in enumerate(RETRY):
+    add(framed(ms, 3, 'Validation fails → one retry with the error message', sub, out=f'comp/retry{i}.jpg'), secs, fade=(i == 0))
+    if i == 2:
+        add(framed(ms, 3, 'Validation fails → one retry with the error message', 'Close-up: the validator\u2019s error goes back to the model',
+                   crop=(790, 260, 995, 600), out='comp/retry_zoom.jpg'), 4.5, fade=False)
+    if i == 3:
+        add(framed(ms, 3, 'Validation fails → one retry with the error message', 'Close-up: ✗ Reply 1 invalid → ✓ Reply 2 valid',
+                   crop=(790, 370, 995, 580), out='comp/retry_zoom2.jpg'), 4, fade=False)
 TEST = [1797610815077, 1797610842449, 1797610876578, 1797610914722, 1797610967420, 1797611020260, 1797611106651, 1797611144445]
 for i, ms in enumerate(TEST):
-    add(framed(ms, 2, 'Two-model test: 5 products × Claude Haiku and Claude Sonnet',
+    add(framed(ms, 4, 'Two-model test: 5 products × Claude Haiku and Claude Sonnet',
                'Each search opens the four sites, streams the model\u2019s JSON reply, validates it · one screenshot about every 30 s',
                out=f'comp/test{i}.jpg'), 2.6 if i < len(TEST) - 1 else 4, fade=(i == 0))
 # zoom on the final tiles and table
 im = Image.open(src(1797611144445)); sc = im.width / 1209
-add(framed(1797611144445, 3, 'Finished: 10 of 10, every reply valid JSON on the first try',
+add(framed(1797611144445, 5, 'Finished: 10 of 10, every reply valid JSON on the first try',
            'Live tiles: cost per search, valid-JSON rate, latency, time to first streamed words',
            crop=(round(205 * sc), round(450 * sc), round(1000 * sc), round(650 * sc)), out='comp/zoom.jpg'), 6)
 d = json.load(open('/tmp/real-results.json'))['meta']['totals']['groups']

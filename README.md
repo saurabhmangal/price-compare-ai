@@ -68,7 +68,7 @@ off when you compare two models, so each model answers every site.
   (Sparx sandals, Aurelia kurta, American Tourister backpack, Lavie handbag, Plum face wash). The 50-product set is one
   click away. Models can be mixed, e.g. `haiku, gemini-flash-latest`.
 
-**v2.2 real run video:** [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4): screenshots of my own Chrome during the 18 Dec two-model test (live sites, real Claude Haiku and Sonnet) and its results; the numbers are in [RESULTS.md](RESULTS.md).
+**v2.2 real run video:** [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4): screenshots of my own Chrome on 18 Dec: a live streamed LLM pick on Haiku, a validation failure fixed by the retry, the two-model test (live sites, real Claude Haiku and Sonnet) and its results; the numbers are in [RESULTS.md](RESULTS.md).
 
 **v2.2 demo video (simulated):** [docs/price-compare-ai-v2.2-demo-simulated.mp4](docs/price-compare-ai-v2.2-demo-simulated.mp4)
 shows the API-key setup, a streamed LLM pick, a failed validation with its retry, the 5-product Haiku-vs-Sonnet test and the
