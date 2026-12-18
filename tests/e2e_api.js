@@ -171,6 +171,17 @@ async function snapshot(page) {
     checks.geminiStreams = g.st === 'Done' && g.mid > 0 && /Reply 1 valid/.test(g.val);
     checks.geminiCost = /gemini-flash-latest/.test(rg.model) && rg.costUsd > 0;
 
+    // 2b. Gemini 4 Hydrogen through the Interactions API, then the older streamGenerateContent endpoint
+    await setS({ geminiModelName: 'gemini-4-hydrogen', geminiPriceIn: 1.5, geminiPriceOut: 7.5, geminiEndpoint: 'interactions' });
+    const h = await search('boAt Airdopes 141');
+    const rh = await lastRun();
+    console.log('HYDROGEN', h.st, '| streamed mid-run', h.mid, '/', h.live.length, '|', h.val.replace(/\n/g, ' '), '| ledger', JSON.stringify({ model: rh.model, cost: rh.costUsd }));
+    checks.hydrogenStreams = h.st === 'Done' && h.mid > 0 && /Reply 1 valid/.test(h.val) && /gemini-4-hydrogen/.test(rh.model) && rh.costUsd > 0;
+    await setS({ geminiEndpoint: 'generateContent' });
+    const h2 = await search('boAt Airdopes 141');
+    checks.generateContentFallback = h2.st === 'Done' && /Reply 1 valid/.test(h2.val);
+    await setS({ geminiEndpoint: 'interactions' });
+
     // 3. retry over the API
     await setS({ provider: 'anthropic' });
     const b = await search('badjson boAt Airdopes 141');

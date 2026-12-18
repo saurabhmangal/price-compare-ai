@@ -75,12 +75,13 @@ off when you compare two models, so each model answers every site.
 ### Version 2.2: your own API key, and a 5-product test
 
 - **Bring your own key.** Anyone can use LLM pick with their own **Anthropic** (Claude Haiku / Sonnet) or **Google Gemini**
-  (Gemini Flash) API key, set in Settings. `api.js` calls the Messages API / `streamGenerateContent` directly from the
+  (Gemini 4 Hydrogen by default) API key, set in Settings. `api.js` calls the Anthropic Messages API, or Gemini's
+  Interactions API (`POST /v1beta/interactions`, falling back to `streamGenerateContent`), directly from the
   extension with `stream: true`, so the JSON appears token by token in the *Live reply* panel; the same schema check and
   one retry apply. Cost is worked out from the token counts the API returns. Agent mode still runs through Claude Code.
 - **5-product test set.** The Accuracy test page now starts with 5 products that the 8 Dec test found on all four sites
   (Sparx sandals, Aurelia kurta, American Tourister backpack, Lavie handbag, Plum face wash). The 50-product set is one
-  click away. Models can be mixed, e.g. `haiku, gemini-flash-latest`.
+  click away. Models can be mixed, e.g. `haiku, gemini-4-hydrogen` (or the short name `hydrogen`).
 
 **v2.2 real run video:** [docs/price-compare-ai-v2.2-real-run.mp4](docs/price-compare-ai-v2.2-real-run.mp4): screenshots of my own Chrome on 18 Dec: a live streamed LLM pick on Haiku, a validation failure fixed by the retry, the two-model test (live sites, real Claude Haiku and Sonnet) and its results; the numbers are in [RESULTS.md](RESULTS.md).
 
@@ -158,7 +159,7 @@ Not needed for Rules mode. There are two ways to reach the model:
 reaches the AI model**, choose *My Anthropic API key* or *My Google Gemini API key*, paste the key and press **Check key**
 (a free call that only lists models). No Python, helper or Claude Code is needed. Replies stream straight from the API.
 Get a key at console.anthropic.com (Claude Haiku 5.5: about $0.10 / $0.50 per million input / output tokens) or
-aistudio.google.com (Gemini Flash; enter its current price in Settings for the cost estimate). The key stays in this
+aistudio.google.com (Gemini 4 Hydrogen: free tier, or $1.50 / $7.50 per million tokens on the paid tier). The key stays in this
 Chrome profile's local storage and is sent only to that provider.
 
 **B. Claude Code on this computer (needed for Agent mode).**

@@ -2,7 +2,9 @@
    ApiBridge has the same shape as ClaudeBridge (claude.js): hello(), run(req, { onEvent, onStarted }), cancel(), disconnect(),
    and run() resolves with { exitCode, result } where result looks like the Claude CLI's final "result" message, so the
    rest of the extension (usage ledger, validation, retry) does not care which way the model was reached.
-   Providers: Anthropic Messages API (Claude Haiku / Sonnet) and Google Gemini API (Gemini Flash).
+   Providers: Anthropic Messages API (Claude Haiku / Sonnet) and Google Gemini API (Gemini 4 Hydrogen, Gemini Flash).
+   Gemini goes through the Interactions API (POST /v1beta/interactions, stream: true), Google's recommended API for new
+   apps; if that endpoint is not available it falls back to models/{model}:streamGenerateContent.
    The key is kept in chrome.storage.local on this computer and sent only to the provider's own API host. */
 (function (root) {
   'use strict';
@@ -11,13 +13,17 @@
   const GEMINI_URL = 'https://generativelanguage.googleapis.com';
   const ANTHROPIC_MODELS = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5' };
   // USD per million tokens (input, output), Anthropic list prices for prompts up to 100K tokens (Dec 2026)
-  const PRICES = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+  const PRICES = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20],
+    // Gemini API paid-tier list prices (Dec 2026); Hydrogen also has a free tier
+    'gemini-4-hydrogen': [1.5, 7.5], 'gemini-4-neon': [3, 15], 'gemini-4-carbon': [4, 20] };
+  const GEMINI_ALIASES = { hydrogen: 'gemini-4-hydrogen', neon: 'gemini-4-neon', carbon: 'gemini-4-carbon' };
 
   /** Which provider and model id a run uses: a model named gemini-* always goes to Gemini. */
   function resolve(settings, requested) {
-    const m = String(requested || '').trim();
+    let m = String(requested || '').trim();
+    if (GEMINI_ALIASES[m.toLowerCase()]) m = GEMINI_ALIASES[m.toLowerCase()];
     if (/^gemini/i.test(m)) return { provider: 'gemini', model: m };
-    if (settings.provider === 'gemini') return { provider: 'gemini', model: settings.geminiModelName || 'gemini-flash-latest' };
+    if (settings.provider === 'gemini') return { provider: 'gemini', model: settings.geminiModelName || 'gemini-4-hydrogen' };
     return { provider: 'anthropic', model: ANTHROPIC_MODELS[m.toLowerCase()] || m || ANTHROPIC_MODELS.haiku };
   }
 
@@ -96,6 +102,49 @@
     return out;
   }
 
+  /** Gemini Interactions API, streamed: step.delta events carry the text, interaction.completed carries the usage. */
+  async function streamGeminiInteractions(o) {
+    const res = await fetch((o.baseUrl || GEMINI_URL) + '/v1beta/interactions', {
+      method: 'POST', signal: o.signal,
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': o.key },
+      body: JSON.stringify({
+        model: o.model, input: o.prompt, system_instruction: o.system, stream: true,
+        response_format: { type: 'text', mime_type: 'application/json' },
+        generation_config: { max_output_tokens: o.maxTokens || 4000 }
+      })
+    });
+    if (res.status === 404) { const e = new Error('interactions endpoint not found'); e.fallback = true; throw e; }
+    if (!res.ok) throw new Error(friendlyHttpError('gemini', res.status, await res.text()));
+    const out = { text: '', input: 0, output: 0, cacheRead: 0, cacheWrite: 0, model: o.model, stop: null, id: null };
+    await readSse(res, (ev, j) => {
+      const type = j.event_type || ev;
+      if (type === 'error' || j.error) throw new Error('Gemini stream error: ' + ((j.error && (j.error.message || j.error.code)) || 'unknown'));
+      if (type === 'step.delta' && j.delta && j.delta.type === 'text' && j.delta.text) {
+        out.text += j.delta.text; o.onDelta(j.delta.text);
+      }
+      const it = j.interaction;
+      if (it) {
+        if (it.id) out.id = it.id;
+        if (it.model) out.model = it.model;
+        if (it.status && it.status !== 'in_progress') out.stop = it.status;
+        const u = it.usage;
+        if (u) {
+          out.input = u.total_input_tokens || out.input;
+          out.cacheRead = u.total_cached_tokens || 0;
+          out.output = (u.total_output_tokens || 0) + (u.total_thought_tokens || 0);   // thinking tokens are billed as output
+        }
+      }
+    });
+    if (out.stop === 'incomplete') out.stop = 'MAX_TOKENS';
+    return out;
+  }
+
+  /** Interactions API first; models/{model}:streamGenerateContent if the endpoint is missing or turned off in Settings. */
+  async function streamGeminiAny(o) {
+    if (o.geminiEndpoint === 'generateContent') return streamGemini(o);
+    try { return await streamGeminiInteractions(o); } catch (e) { if (e && e.fallback) return streamGemini(o); throw e; }
+  }
+
   async function streamGemini(o) {
     const url = (o.baseUrl || GEMINI_URL) + '/v1beta/models/' + encodeURIComponent(o.model) + ':streamGenerateContent?alt=sse';
     const res = await fetch(url, {
@@ -151,9 +200,9 @@
         result: cancelled ? null : { type: 'result', subtype: 'error_api', is_error: true, result: text, num_turns: 1, duration_api_ms: Date.now() - t0 } });
       if (!key) { this.runs.delete(runId); return Promise.resolve(fail('No ' + (provider === 'gemini' ? 'Gemini' : 'Anthropic') + ' API key is set. Add one in Settings.')); }
       ev({ kind: 'system', subtype: 'init', model, api: provider });
-      const go = provider === 'gemini' ? streamGemini : streamAnthropic;
+      const go = provider === 'gemini' ? streamGeminiAny : streamAnthropic;
       return go({
-        key, model, system: req.systemPrompt, prompt: req.prompt, signal: ctl.signal, baseUrl: this.s.apiBaseUrl || '',
+        key, model, geminiEndpoint: this.s.geminiEndpoint, system: req.systemPrompt, prompt: req.prompt, signal: ctl.signal, baseUrl: this.s.apiBaseUrl || '',
         onDelta: (text) => ev({ kind: 'delta', text }),
         onUsage: (u) => ev({ kind: 'assistant', id: u.id, usage: u.usage, model })
       }).then((o) => {
@@ -187,11 +236,11 @@
     if (!res.ok) return { ok: false, text: friendlyHttpError(provider, res.status, body) };
     let ids = [];
     try { const j = JSON.parse(body); ids = provider === 'gemini' ? (j.models || []).map((m) => String(m.name).replace(/^models\//, '')) : (j.data || []).map((m) => m.id); } catch (e) { /* keep empty */ }
-    const want = provider === 'gemini' ? (settings.geminiModelName || 'gemini-flash-latest') : 'claude-haiku-5-5';
+    const want = provider === 'gemini' ? (settings.geminiModelName || 'gemini-4-hydrogen') : 'claude-haiku-5-5';
     return { ok: true, text: 'Key works. ' + ids.length + ' models available' + (ids.length && !ids.includes(want) ? '; "' + want + '" is not in the list, so pick another model' : '') + '.', ids };
   }
 
-  const PCApi = { ApiBridge, resolve, costOf, checkKey, PRICES, ANTHROPIC_MODELS };
+  const PCApi = { ApiBridge, resolve, costOf, checkKey, PRICES, ANTHROPIC_MODELS, GEMINI_ALIASES };
   if (typeof module === 'object' && module.exports) module.exports = PCApi;
   else root.PCApi = PCApi;
 })(typeof self !== 'undefined' ? self : this);

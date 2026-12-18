@@ -372,7 +372,7 @@ $('#export').addEventListener('click', () => {
   ticker = setInterval(() => { if (T && T.waitUntil > Date.now()) render(); }, 5000);
   const qp = new URLSearchParams(location.search);
   const auto = qp.get('autorun');
-  if (qp.get('models')) $('#llmModels').value = qp.get('models');           // e.g. ?autorun=new&models=haiku,gemini-flash-latest
+  if (qp.get('models')) $('#llmModels').value = qp.get('models');           // e.g. ?autorun=new&models=haiku,gemini-4-hydrogen
   if (qp.get('set') === '50') { $('#products').value = PRODUCTS_50; $('#agentN').value = 50; }
   if (auto === 'new' || (auto && !T)) { T = newTest(); await persist(); loop(); }
   else if (auto && T && T.next < T.plan.length) loop();

@@ -247,6 +247,38 @@ class H(BaseHTTPRequestHandler):
             time.sleep(CHUNK_DELAY)
         self.close_connection = True
 
+    def interactions(self, body):
+        """Gemini Interactions API (POST /v1beta/interactions, stream: true): step.delta events, then interaction.completed."""
+        model = body.get("model", "?")
+        system = body.get("system_instruction") or ""
+        prompt = body.get("input") if isinstance(body.get("input"), str) else json.dumps(body.get("input"))
+        blocks, _ = respond({"system": system, "messages": [{"role": "user", "content": prompt}]})
+        text = "".join(b.get("text", "") for b in blocks if b["type"] == "text")
+        in_tok = max(50, len(system + prompt) // 4)
+        log("gemini interactions request", model, "in", in_tok)
+        self.send_response(200)
+        self.send_header("content-type", "text/event-stream")
+        self.send_header("connection", "close")
+        self.end_headers()
+
+        def ev(name, data):
+            data["event_type"] = name
+            self.wfile.write(("event: %s\ndata: %s\n\n" % (name, json.dumps(data))).encode())
+            self.wfile.flush()
+        iid = "v1_mock%d" % int(time.time() * 1000)
+        ev("interaction.created", {"interaction": {"id": iid, "status": "in_progress", "object": "interaction", "model": model}})
+        ev("step.start", {"index": 0, "step": {"type": "model_output"}})
+        for k in range(0, len(text), 24):
+            ev("step.delta", {"index": 0, "delta": {"type": "text", "text": text[k:k + 24]}})
+            time.sleep(CHUNK_DELAY)
+        ev("step.stop", {"index": 0})
+        ev("interaction.completed", {"interaction": {"id": iid, "status": "completed", "object": "interaction", "model": model,
+            "usage": {"total_input_tokens": in_tok, "total_output_tokens": max(10, len(text) // 4), "total_thought_tokens": 0,
+                      "total_cached_tokens": 0, "total_tokens": in_tok + max(10, len(text) // 4)}}})
+        self.wfile.write(b"event: done\ndata: [DONE]\n\n")
+        self.wfile.flush()
+        self.close_connection = True
+
     def do_HEAD(self):
         self.send_response(200)
         self.send_header("content-length", "0")
@@ -260,6 +292,8 @@ class H(BaseHTTPRequestHandler):
             return self._json(401, {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})
         if ":streamGenerateContent" in path:
             return self.gemini(path, body)
+        if path.endswith("/v1beta/interactions"):
+            return self.interactions(body)
         if path.endswith("/count_tokens"):
             return self._json(200, {"input_tokens": len(json.dumps(body)) // 4})
         if not path.endswith("/v1/messages"):

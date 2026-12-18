@@ -25,8 +25,8 @@
     // v2.2: how LLM pick reaches the model
     provider: 'cli',             // 'cli' = Claude Code on this computer (local helper); 'anthropic' / 'gemini' = your own API key
     anthropicApiKey: '', geminiApiKey: '',   // kept in chrome.storage.local on this computer only
-    geminiModelName: 'gemini-flash-latest',
-    geminiPriceIn: 1.5, geminiPriceOut: 9,   // USD per million tokens, for the cost estimate; check Google's price page
+    geminiModelName: 'gemini-4-hydrogen', geminiEndpoint: 'interactions',
+    geminiPriceIn: 1.5, geminiPriceOut: 7.5,   // USD per million tokens, for the cost estimate; check Google's price page
     apiBaseUrl: ''               // tests only: send API calls to a stand-in server
   };
 
