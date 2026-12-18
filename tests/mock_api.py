@@ -65,8 +65,8 @@ def product_of(prompt):
 def sites_of(prompt):
     m = re.search(r"Sites(?: to check)?:\s*(.+)", prompt)
     if not m:
-        return ["flipkart", "myntra", "meesho"]
-    return [s for s in ("flipkart", "myntra", "meesho") if s in m.group(1).lower()]
+        return ["flipkart", "myntra", "meesho", "ajio"]
+    return [s for s in ("flipkart", "myntra", "meesho", "ajio") if s in m.group(1).lower()]
 
 
 def tool_uses(body):
@@ -134,7 +134,7 @@ def respond(body):
         if tool_uses(body):
             return [{"type": "text", "text": "Done."}], "end_turn"
         sites = []
-        for site, prefix in (("flipkart", "fk"), ("myntra", "my"), ("meesho", "ms")):
+        for site, prefix in (("flipkart", "fk"), ("myntra", "my"), ("meesho", "ms"), ("ajio", "aj")):
             lines = re.findall(r"\[(" + prefix + r"\d+)\]\s*(.+)", prompt)
             listings = [{"id": i, "title": t.split(" | ")[0]} for i, t in lines]
             hit = pick(product, listings)

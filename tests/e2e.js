@@ -37,6 +37,15 @@ setTimeout(function(){ document.getElementById('root').innerHTML =
  '<a href="/boat-airdopes-141-silicone-case-cover/p/def"><div><img alt="Case Cover"><p>Earbuds Case Cover</p><div><h5>₹149 </h5></div></div></a>'; }, 1200);
 </script></body></html>`;
 
+const ajio = `<!doctype html><html><head><title>AJIO</title></head><body><div class="grid">
+${[
+  ['469581234', 'boAt', 'Airdopes 141 TWS Earbuds with 42H Playtime', '₹999', '₹4,490'],
+  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599']
+].map(([id, b, n, p, m]) => `<div class="item rilrtl-products-list__item"><a class="rilrtl-products-list__link" href="/boat-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/p/${id}_black">
+ <div class="brand"><strong>${b}</strong></div><div class="nameCls">${n}</div>
+ <div class="price"><strong>${p}</strong></div><span class="orginal-price">${m}</span></a></div>`).join('\n')}
+</div></body></html>`;
+
 function startFixtureServer() {
   const https = require('https');
   const dir = process.env.CERTS || '/tmp/pwtest';
@@ -46,6 +55,7 @@ function startFixtureServer() {
     if (host === 'www.flipkart.com') body = /\/p\//.test(req.url) ? flipkartProduct : flipkart;
     else if (host === 'www.myntra.com') body = myntra;
     else if (host === 'www.meesho.com') body = meesho;
+    else if (host === 'www.ajio.com') body = ajio;
     res.writeHead(body ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' });
     res.end(body || 'not found');
   });
@@ -103,7 +113,7 @@ async function snapshot(page) {
     env: Object.assign({}, process.env, { PC_HOST_CONFIG: cfg }),
     args: ['--headless=new', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-sandbox',
       '--no-proxy-server', '--ignore-certificate-errors',
-      '--host-resolver-rules=MAP www.flipkart.com 127.0.0.1, MAP www.myntra.com 127.0.0.1, MAP www.meesho.com 127.0.0.1'],
+      '--host-resolver-rules=MAP www.flipkart.com 127.0.0.1, MAP www.myntra.com 127.0.0.1, MAP www.meesho.com 127.0.0.1, MAP www.ajio.com 127.0.0.1'],
     viewport: { width: 1360, height: 960 }
   });
   const errors = [];
@@ -199,7 +209,7 @@ async function snapshot(page) {
     results.file = fs.existsSync(resultsFile) ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')).results.length : -1;
     console.log('results file rows:', results.file);
 
-    const tabsLeft = ctx.pages().filter((p) => /flipkart|myntra|meesho/.test(p.url())).length;
+    const tabsLeft = ctx.pages().filter((p) => /flipkart|myntra|meesho|ajio/.test(p.url())).length;
     console.log('site tabs left open:', tabsLeft);
     console.log('errors:', errors.length ? errors : 'none');
 
@@ -212,11 +222,13 @@ async function snapshot(page) {
       llmFlipkart: has(L, 'Flipkart', /Found.*1,099/),
       llmMyntra: has(L, 'Myntra', /Lowest price.*849/),
       llmMeesho: has(L, 'Meesho', /Not found/),
+      llmAjio: has(L, 'Ajio', /999/),
       llmCost: /\$0\.\d+/.test(L.meter) && !/mIn=—/.test(L.meter),
       agentDone: A.state === 'Done',
       agentTools: A.log.some((l) => /Searching Flipkart/.test(l)) && A.log.some((l) => /Opening product page/.test(l)) && A.log.some((l) => /submitted/.test(l)),
       agentPagePrice: has(A, 'Flipkart', /Product page shows ₹1,049/),
       agentMyntra: has(A, 'Myntra', /Lowest price.*849/),
+      agentAjio: has(A, 'Ajio', /999/),
       stopped: /Stopped|Problem/.test(results.stop.state),
       ledger: results.usageRows.length === 3,
       dailyLimit: results.limit === 'Limit reached',

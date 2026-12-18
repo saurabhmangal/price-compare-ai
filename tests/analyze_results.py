@@ -8,7 +8,7 @@ import re
 import statistics
 import sys
 
-SITES = ['flipkart', 'myntra', 'meesho']
+SITES = ['flipkart', 'myntra', 'meesho', 'ajio']
 
 
 def words(s):

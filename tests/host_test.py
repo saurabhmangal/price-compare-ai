@@ -28,13 +28,14 @@ LISTINGS = {
                {"id": "fk2", "title": "boAt Airdopes 141 Bluetooth Headset", "brand": "boAt", "price": 1099, "in_stock": True}],
   'myntra': [{"id": "my1", "title": "boAt Airdopes 141 Gen 2 TWS Earbuds", "price": 849}],
   'meesho': [{"id": "ms1", "title": "Earbuds Case Cover", "price": 149}],
+  'ajio': [{"id": "aj1", "title": "boAt Airdopes 141 TWS Earbuds", "brand": "boAt", "price": 999}],
 }
 
 send({"type": "hello"})
 h = recv(); print('HELLO', json.dumps(h)[:400])
 
 # ---- LLM mode
-prompt = "Product searched: boAt Airdopes 141\nSites to check: Flipkart, Myntra, Meesho\n\n" + "\n".join(
+prompt = "Product searched: boAt Airdopes 141\nSites to check: Flipkart, Myntra, Meesho, Ajio\n\n" + "\n".join(
     "%s:\n" % s.title() + "\n".join("[%s] %s | ₹%s" % (l['id'], l['title'], l['price']) for l in ls) for s, ls in LISTINGS.items())
 schema = {"type": "object", "properties": {"sites": {"type": "array", "items": {"type": "object", "properties": {
     "site": {"type": "string"}, "match_id": {"type": ["string", "null"]}, "confidence": {"type": "string"},
@@ -61,7 +62,7 @@ while True:
 # ---- agent mode
 tools = [
   {"name": "search_site", "description": "Search a marketplace", "inputSchema": {"type": "object", "properties": {
-      "site": {"type": "string", "enum": ["flipkart", "myntra", "meesho"]}, "query": {"type": "string"}}, "required": ["site", "query"]},
+      "site": {"type": "string", "enum": ["flipkart", "myntra", "meesho", "ajio"]}, "query": {"type": "string"}}, "required": ["site", "query"]},
    "annotations": {"readOnlyHint": True, "openWorldHint": True}},
   {"name": "open_listing", "description": "Open a listing page", "inputSchema": {"type": "object", "properties": {
       "listing_id": {"type": "string"}}, "required": ["listing_id"]}},
@@ -70,7 +71,7 @@ tools = [
 ]
 t0 = time.time()
 send({"type": "run", "runId": "ag1", "mode": "agent", "model": "sonnet", "tools": tools,
-      "prompt": "Product: boAt Airdopes 141\nSites to check: Flipkart, Myntra, Meesho",
+      "prompt": "Product: boAt Airdopes 141\nSites to check: Flipkart, Myntra, Meesho, Ajio",
       "systemPrompt": "You are a shopping agent.", "maxTurns": 10, "maxBudgetUsd": 0.5})
 calls = []
 while True:

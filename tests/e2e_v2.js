@@ -38,6 +38,15 @@ setTimeout(function(){ document.getElementById('root').innerHTML =
  '<a href="/boat-airdopes-141-silicone-case-cover/p/def"><div><img alt="Case Cover"><p>Earbuds Case Cover</p><div><h5>₹149 </h5></div></div></a>'; }, 1200);
 </script></body></html>`;
 
+const ajio = `<!doctype html><html><head><title>AJIO</title></head><body><div class="grid">
+${[
+  ['469581234', 'boAt', 'Airdopes 141 TWS Earbuds with 42H Playtime', '₹999', '₹4,490'],
+  ['469581299', 'boAt', 'Airdopes 141 Silicone Case Cover', '₹249', '₹599']
+].map(([id, b, n, p, m]) => `<div class="item rilrtl-products-list__item"><a class="rilrtl-products-list__link" href="/boat-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/p/${id}_black">
+ <div class="brand"><strong>${b}</strong></div><div class="nameCls">${n}</div>
+ <div class="price"><strong>${p}</strong></div><span class="orginal-price">${m}</span></a></div>`).join('\n')}
+</div></body></html>`;
+
 function startFixtureServer() {
   const https = require('https');
   const dir = process.env.CERTS || '/tmp/pwtest';
@@ -47,6 +56,7 @@ function startFixtureServer() {
     if (host === 'www.flipkart.com') body = /\/p\//.test(req.url) ? flipkartProduct : flipkart;
     else if (host === 'www.myntra.com') body = myntra;
     else if (host === 'www.meesho.com') body = meesho;
+    else if (host === 'www.ajio.com') body = ajio;
     res.writeHead(body ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' });
     res.end(body || 'not found');
   });
@@ -106,7 +116,7 @@ async function snapshot(page) {
     env: Object.assign({}, process.env, { PC_HOST_CONFIG: cfg }),
     args: ['--headless=new', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-sandbox',
       '--no-proxy-server', '--ignore-certificate-errors',
-      '--host-resolver-rules=MAP www.flipkart.com 127.0.0.1, MAP www.myntra.com 127.0.0.1, MAP www.meesho.com 127.0.0.1'],
+      '--host-resolver-rules=MAP www.flipkart.com 127.0.0.1, MAP www.myntra.com 127.0.0.1, MAP www.meesho.com 127.0.0.1, MAP www.ajio.com 127.0.0.1'],
     viewport: { width: 1360, height: 960 }
   });
   const errors = [], checks = {};
@@ -115,7 +125,7 @@ async function snapshot(page) {
     const id = sw.url().split('/')[2];
     await sleep(1500);
     for (const p of ctx.pages()) if (/options\.html/.test(p.url())) await p.close();
-    await sw.evaluate(() => chrome.storage.local.set({ settings: { sites: { flipkart: true, myntra: true, meesho: true, ajio: false } } }));
+    await sw.evaluate(() => chrome.storage.local.set({ settings: { sites: { flipkart: true, myntra: true, meesho: true, ajio: true } } }));
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push('compare: ' + e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -147,7 +157,7 @@ async function snapshot(page) {
     checks.retryRan = /Reply 1 invalid/.test(s2.val) && /Reply 2 valid/.test(s2.val) && st2 === 'Done';
     checks.errorsNamed = /confidence must be one of/.test(s2.val) && /unexpected field "price"/.test(s2.val);
     const retryReq = fs.readFileSync('/tmp/pcai-mock.log', 'utf8');
-    checks.cardsAnswered = s2.cards.length === 3 && s2.cards.every((c) => !/waiting|choosing/i.test(c));
+    checks.cardsAnswered = s2.cards.length === 4 && s2.cards.every((c) => !/waiting|choosing/i.test(c));
 
     // 3. reply that is not even JSON -> retry
     await page.goto(`chrome-extension://${id}/compare.html?q=${encodeURIComponent('brokenjson boAt Airdopes 141')}&mode=llm`);
