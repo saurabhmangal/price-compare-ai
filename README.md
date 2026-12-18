@@ -13,6 +13,20 @@ It can match listings three ways, so you can compare plain code against AI on th
 
 Companion code for the article *AI Strategy — Without AI?*
 
+## Results: two-model test
+
+Real run on 18 Dec 2026: 5 products, each searched on live Flipkart, Myntra, Meesho and Ajio pages, LLM pick on each model.
+Every reply is validated against the JSON Schema; a failed reply gets one retry with the validator's errors.
+
+| Model | Success | Valid JSON, first try | Valid JSON, after retry | Retries | Latency / search | First words | Cost / 1,000 searches |
+|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 5/5 | 100% | 100% | 0 | 25.9 s | 8.7 s | $2.11 |
+| Claude Sonnet 5.5 | 5/5 | 100% | 100% | 0 | 24.6 s | 7.0 s | $33.30 |
+
+Both models returned valid JSON every time, so the retry was never needed (it is shown working in the demo video and in
+`tests/e2e_v2.js`). Haiku did the same job at about 1/16th of Sonnet's cost. Latency includes reading the four shopping
+sites; the model itself took about 11 s. Full table, per-site picks and notes: [RESULTS.md](RESULTS.md).
+
 ## What's new in version 2
 
 Version 1 is kept on the [`v1` branch](../../tree/v1). Version 2 changes how LLM pick talks to the model:
