@@ -13,19 +13,27 @@ It can match listings three ways, so you can compare plain code against AI on th
 
 Companion code for the article *AI Strategy — Without AI?*
 
-## Results: two-model test
+## Results: three-model test
 
-Real run on 18 Dec 2026: 5 products, each searched on live Flipkart, Myntra, Meesho and Ajio pages, LLM pick on each model.
+Real runs on 18 Dec 2026 (Claude Haiku 5.5 and Sonnet 5.5 through the Claude CLI) and 19 Dec 2026 (Gemini 4 Hydrogen through the
+Gemini API with my own key): the same 5 products, each searched on live Flipkart, Myntra, Meesho and Ajio pages, LLM pick on each model.
 Every reply is validated against the JSON Schema; a failed reply gets one retry with the validator's errors.
 
 | Model | Success | Valid JSON, first try | Valid JSON, after retry | Retries | Latency / search | First words | Cost / 1,000 searches |
 |---|---|---|---|---|---|---|---|
 | Claude Haiku 5.5 | 5/5 | 100% | 100% | 0 | 25.9 s | 8.7 s | $2.11 |
 | Claude Sonnet 5.5 | 5/5 | 100% | 100% | 0 | 24.6 s | 7.0 s | $33.30 |
+| Gemini 4 Hydrogen | 5/5 | 100% | 100% | 0 | 30.3 s | 13.1 s | $25.41 |
 
-Both models returned valid JSON every time, so the retry was never needed (it is shown working in the demo video and in
-`tests/e2e_v2.js`). Haiku did the same job at about 1/16th of Sonnet's cost. Latency includes reading the four shopping
-sites; the model itself took about 11 s. Full table, per-site picks and notes: [RESULTS.md](RESULTS.md).
+None of the three broke the JSON, so the retry was never needed on these runs (it is shown working in the demo video and in
+`tests/e2e_v2.js`). Haiku did the same job at about 1/16th of Sonnet's cost and about 1/12th of Hydrogen's. Latency includes
+reading the four shopping sites; the model itself took about 11 s (Haiku), 11 s (Sonnet) and 16 s (Hydrogen).
+Full table, per-site picks and notes: [RESULTS.md](RESULTS.md).
+
+**What did fail.** Hydrogen's first attempts on 19 Dec (Sparx sandals, then the Aurelia kurta) got no reply at all: one ended in an
+error after 2 min 29 s and one was stopped after 2 min 3 s. The cause was the free-tier daily limit on my Gemini key (16 of 20
+requests already used), not the JSON. Once the project was on a paid tier the same model answered in about 30 s, and the extension
+now stops any request that gets no reply for 90 seconds and says so. A model can also fail by not answering, not only by returning bad JSON.
 
 ## What's new in version 2
 

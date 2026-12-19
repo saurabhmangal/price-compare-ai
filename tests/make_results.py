@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """v2: turn the test runner's export (test-results/ai-test-results.json) into RESULTS.md.
 
-Usage:  python tests/make_results.py test-results/ai-test-results.json [RESULTS.md]
+Usage:  python tests/make_results.py RESULTS.md test-results/a.json [test-results/b.json ...]
+(or, as before, one export and an optional output name; more than one export are merged)
 
 Per model it reports:
   success        - the run finished and the final reply passed validation (schema + request checks)
@@ -31,19 +32,36 @@ def pct(a, b):
     return "—" if not b else f"{100 * a / b:.1f}% ({a}/{b})"
 
 
-def main(src, out):
-    data = json.load(open(src, encoding="utf-8"))
-    rows = [r for r in data["results"] if r.get("mode") == "llm"]
+def main(srcs, out):
+    datas = [json.load(open(src, encoding="utf-8")) for src in srcs]
+    data = datas[0]
+    rows, dropped = [], 0
+    for d in datas:
+        for r in d["results"]:
+            if r.get("mode") != "llm":
+                continue
+            req, ran = str(r.get("requestedModel") or ""), str(r.get("model") or "")
+            # A Claude model name asked for while Settings was on Gemini ran on Gemini: that row is not a row for that model.
+            if req and not req.lower().startswith("gemini") and ran.lower().startswith("gemini"):
+                dropped += 1
+                continue
+            rows.append(r)
     groups = defaultdict(list)
     for r in rows:
         groups[r.get("requestedModel") or r.get("model") or "?"].append(r)
 
     lines = []
     meta = data.get("meta", {})
-    lines.append("# Results: LLM pick on two models (v2)\n")
-    lines.append(f"Test `{meta.get('id')}` · {meta.get('createdAt', '')[:10]} · {meta.get('extension', '')} · "
-                 f"{meta.get('products')} products · reply format: "
-                 f"{(meta.get('settings') or {}).get('jsonMode', 'text')}\n")
+    lines.append(f"# Results: LLM pick on {len(groups)} models (v2)\n")
+    for d in datas:
+        m = d.get("meta", {})
+        lines.append(f"- Test `{m.get('id')}` · {m.get('createdAt', '')[:10]} · {m.get('products')} products · "
+                     f"reply format: {(m.get('settings') or {}).get('jsonMode', 'text')} · "
+                     f"models: {', '.join(sorted({str(r.get('requestedModel')) for r in d['results'] if r.get('mode') == 'llm'}))}")
+    lines.append(f"\n{meta.get('extension', '')}\n")
+    if dropped:
+        lines.append(f"*{dropped} rows from the 19 Dec run are left out: they asked for `haiku` while Settings was on Gemini, "
+                     "so they actually ran on Gemini 4 Hydrogen. Haiku and Sonnet come from the 18 Dec run.*\n")
     lines.append("| Model | Success | Valid JSON, first try | Valid JSON, after retry | Retries | Mean latency | Claude time | First words | Cost / search | Cost / 1,000 | Picks | Agrees with Rules |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for model, rs in sorted(groups.items()):
@@ -78,7 +96,8 @@ def main(src, out):
                  "When the first reply failed, the extension retried once with the validator's error messages in the prompt. "
                  "*Mean latency* is the whole search, including opening and reading the four shopping sites; "
                  "*Claude time* is only the model calls; *First words* is when the streamed reply started to appear. "
-                 "Cost is the Claude CLI's own estimate.\n")
+                 "Cost for Haiku and Sonnet is the Claude CLI's own estimate; for Gemini 4 Hydrogen it is worked out from the API's token counts "
+                 "at $1.50 in / $7.50 out per million tokens.\n")
     fails = [(m, r) for m, rs in groups.items() for r in rs if r.get("validation") and not r["validation"][0]["ok"]]
     if fails:
         lines.append("## Validation failures\n")
@@ -92,4 +111,8 @@ def main(src, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "RESULTS.md")
+    a = sys.argv[1:]
+    if a and a[0].lower().endswith(".md"):
+        main(a[1:], a[0])
+    else:
+        main(a[:1], a[1] if len(a) > 1 else "RESULTS.md")
