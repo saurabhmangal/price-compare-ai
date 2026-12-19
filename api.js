@@ -201,10 +201,15 @@
       if (!key) { this.runs.delete(runId); return Promise.resolve(fail('No ' + (provider === 'gemini' ? 'Gemini' : 'Anthropic') + ' API key is set. Add one in Settings.')); }
       ev({ kind: 'system', subtype: 'init', model, api: provider });
       const go = provider === 'gemini' ? streamGeminiAny : streamAnthropic;
+      // If nothing at all arrives for a while, stop and say so, instead of waiting for ever.
+      const waitSec = Number(this.s.apiFirstReplySeconds) || 90;
+      let timedOut = false;
+      let watchdog = setTimeout(() => { timedOut = true; ctl.abort(); }, waitSec * 1000);
+      const heard = () => { if (watchdog) { clearTimeout(watchdog); watchdog = null; } };
       return go({
         key, model, geminiEndpoint: this.s.geminiEndpoint, system: req.systemPrompt, prompt: req.prompt, signal: ctl.signal, baseUrl: this.s.apiBaseUrl || '',
-        onDelta: (text) => ev({ kind: 'delta', text }),
-        onUsage: (u) => ev({ kind: 'assistant', id: u.id, usage: u.usage, model })
+        onDelta: (text) => { heard(); ev({ kind: 'delta', text }); },
+        onUsage: (u) => { heard(); ev({ kind: 'assistant', id: u.id, usage: u.usage, model }); }
       }).then((o) => {
         const cost = costOf(this.s, provider, model, o.input + o.cacheRead, o.output);
         const usage = { inputTokens: o.input, outputTokens: o.output, cacheReadInputTokens: o.cacheRead, cacheCreationInputTokens: o.cacheWrite, costUSD: cost || 0 };
@@ -215,9 +220,10 @@
           usage: { input_tokens: o.input, output_tokens: o.output, cache_read_input_tokens: o.cacheRead, cache_creation_input_tokens: o.cacheWrite },
           modelUsage: { [o.model || model]: usage }, stop_reason: o.stop, truncated
         } };
-      }).catch((e) => (e && e.name === 'AbortError' ? fail('Stopped.', true)
+      }).catch((e) => (e && e.name === 'AbortError'
+        ? (timedOut ? fail('No reply from ' + model + ' after ' + waitSec + ' seconds, so the request was stopped. The model took the request but sent nothing back.') : fail('Stopped.', true))
         : fail(e && e.message ? e.message : String(e))))
-        .finally(() => this.runs.delete(runId));
+        .finally(() => { heard(); this.runs.delete(runId); });
     }
 
     cancel(runId) { const c = this.runs.get(runId); if (c) c.abort(); }
