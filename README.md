@@ -131,7 +131,7 @@ Live test on 8 Dec 2026: the same 50 everyday products, every answer checked by 
 | Mode | Correct | Checks | AI cost per 1,000 searches |
 |---|---|---|---|
 | Rules | **93.5%** (187/200) | 4 sites | ~$0 |
-| LLM pick (Sonnet) | **94.0%** (141/150) | Flipkart, Myntra, Meesho | $30.49 |
+| LLM pick (Haiku) | **94.0%** (141/150) | Flipkart, Myntra, Meesho | $1.53 |
 | Agent (Sonnet) | **96.0%** (144/150) | Flipkart, Myntra, Meesho | $41.85 |
 
 The 95% confidence intervals of all three overlap, so this test does not show one mode to be clearly more accurate.
