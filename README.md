@@ -34,6 +34,7 @@ Full table, per-site picks and notes: [RESULTS.md](RESULTS.md).
 error after 2 min 29 s and one was stopped after 2 min 3 s. The cause was the free-tier daily limit on my Gemini key (16 of 20
 requests already used), not the JSON. Once the project was on a paid tier the same model answered in about 30 s, and the extension
 now stops any request that gets no reply for 90 seconds and says so. A model can also fail by not answering, not only by returning bad JSON.
+Video of the 19 Dec run: [docs/price-compare-ai-v2.2-three-model-test.mp4](docs/price-compare-ai-v2.2-three-model-test.mp4).
 
 ## What's new in version 2
 
